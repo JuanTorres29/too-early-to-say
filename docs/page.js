@@ -150,6 +150,21 @@ PANELS.forEach(([crime, title], n) => onWidth($(`dots-${crime}`), (W) => {
 $('crimes').innerHTML = '<tr><th>The change from the year before</th><th>Times it was read</th><th>Too low</th><th>Points off, on average</th><th>Pointed the wrong way</th><th>At the same age: points off</th><th>Wrong way</th></tr>'
   + PANELS.map(([crime, title]) => { const s = D.summary[crime]; return `<tr><td>${title}</td><td>${s.comparisons}</td><td>${s.too_low}</td><td>${Math.abs(s.mean_miss).toFixed(1)}</td><td>${s.wrong_way}</td><td>${s.fair_size.toFixed(1)}</td><td>${s.fair_wrong_way} of ${s.fair_comparisons}</td></tr>`; }).join('');
 
+// --- The first half of 2026 ---
+
+const HALF = await (await fetch('half.json')).json(), ends = PANELS.flatMap(([crime]) => [...HALF.crimes[crime].usual, ...HALF.crimes[crime].fair]), floor = Math.min(...ends) - 3.5, ceiling = Math.max(...ends) + 3;
+$('half').innerHTML = PANELS.map(([crime, title]) => `<div><h3>${title}</h3><p class="small quiet">${HALF.crimes[crime].places} places</p><div id="half-${crime}"></div></div>`).join('');
+PANELS.forEach(([crime, title]) => onWidth($(`half-${crime}`), (W) => {
+  const { usual, fair } = HALF.crimes[crime], H = 236, L = 44, R = 8, T = 6, B = 26, n = HALF.days.length - 1, x = (k) => L + (k / n) * (W - L - R), y = (v) => T + ((ceiling - v) / (ceiling - floor)) * (H - T - B), pc = (v) => signed(v / 100);
+  const path = (list) => list.map((v, k) => `${k ? 'L' : 'M'}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join(''), at = (k, v, below, bold) => el('text', { x: x(k), y: y(v) + (below ? 20 : -10), 'text-anchor': k ? 'end' : 'start', class: `over ${bold ? 'say' : ''}` }, pc(v));
+  $(`half-${crime}`).innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${title}, January to June of 2026 against 2025. The usual comparison said ${pc(usual[0])} on July 10 and says ${pc(usual[n])} now. At the same age it was ${pc(fair[0])}, and it is ${pc(fair[n])}.">`
+    + [-15, -10, -5, 0, 5].map((v) => el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 }) + el('text', { x: L - 8, y: y(v) + 4.5, 'text-anchor': 'end' }, v ? signed(v / 100, 0) : '0')).join('')
+    + el('path', { d: path(usual), fill: 'none', stroke: 'var(--wet)', 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: path(fair), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' })
+    + at(0, usual[0], true) + at(n, usual[n], true) + at(0, fair[0], false, true) + at(n, fair[n], false, true)
+    + el('text', { x: L, y: H - 4, 'text-anchor': 'start' }, 'July 10') + el('text', { x: W - R, y: H - 4, 'text-anchor': 'end' }, long(HALF.days[n], false))
+    + HALF.days.map((d, k) => el('rect', { x: x(k) - (W - L - R) / n / 2, y: T, width: (W - L - R) / n, height: H - T - B, fill: 'transparent', 'data-tip': `Read on ${long(d)}: ${pc(usual[k])} the usual way, ${pc(fair[k])} at the same age.` })).join('') + '</svg>';
+}));
+
 // --- Where it is too early today ---
 
 const [W, PLACES] = await Promise.all(['watch.json', 'places.json'].map(async (file) => (await fetch(file)).json()));
@@ -181,7 +196,7 @@ function tell(button) {
   if (shut) return;
   const c = W.cells[button.dataset.cell], links = placeOf(c).links;
   button.setAttribute('aria-expanded', 'true');
-  button.closest('tr').insertAdjacentHTML('afterend', `<tr class="told"><td colspan="4">${story({ ...c, lastThen: c.then, fair: c.fair ?? NaN, past: [] }, { ...called(c), from: `${c.to.slice(0, 4)}-01-01`, to: c.to, asOf: c.asOf, off: c.off === null ? null : [c.off, c.offFair] })}
+  button.closest('tr').insertAdjacentHTML('afterend', `<tr class="told"><td colspan="4">${story({ ...c, lastThen: c.then, fair: c.fair ?? NaN, past: [], added: c.added ?? [] }, { ...called(c), from: `${c.to.slice(0, 4)}-01-01`, to: c.to, asOf: c.asOf, off: c.off === null ? null : [c.off, c.offFair] })}
     <p class="small quiet foot"><button type="button" class="again" data-again="${button.dataset.cell}">Ask the portal again now</button><span>From ${links.map((link, n) => `<a href="${link}">${n ? `and ${n + 1}` : new URL(link).hostname}</a>`).join(' ')}</span></p></td></tr>`);
 }
 $('watch').addEventListener('click', (e) => {
@@ -273,7 +288,7 @@ async function answer() {
 function result(c, o) {
   if (c.verdict === 'unknown' && source.data && source.span.first.slice(5) < '01-10') c.verdict = 'alone';          // a file that begins on January 1
   const tried = c.past.filter((p) => !Number.isNaN(p.fair)), mean = (key) => tried.reduce((s, p) => s + Math.abs(p[key] - p.now), 0) / tried.length;
-  $('answer').innerHTML = story(c, { ...o, what: $('what').value.trim() || 'cases', where: $('where').value.trim(), asOf: plusDays(source.span.reading, -1), first: source.span.first, off: tried.length > 1 ? [mean('read'), mean('fair')] : null });
+  $('answer').innerHTML = story(c, { ...o, what: $('what').value.trim() || 'cases', where: $('where').value.trim(), asOf: plusDays(source.span.reading, -1), first: c.start > plusDays(source.span.first, 30) ? c.start : source.span.first, off: tried.length > 1 ? [mean('read'), mean('fair')] : null });
 }
 
 /** What the numbers of a check say, for a person who has to write them. */
@@ -282,15 +297,17 @@ function story(c, o) {
   const whole = o.from === `${year}-01-01` && o.to === `${year}-12-31`, asOf = long(o.asOf), inside = whole ? `in ${year}` : `from ${long(o.from, o.from.slice(0, 4) !== year)} to ${long(o.to)}`;
   const usual = `${They} ${moved(c.usual)} ${inside}, compared with ${whole ? before : `the same dates of ${before}`}.`;
   const kept = !Number.isNaN(c.fair), alike = Math.abs(c.fair) < c.chance, versus = alike ? 'the two are about the same' : `this year is ${c.fair > 0 ? 'up' : 'down'} ${size(c.fair)}%`;
-  const fair = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}. A year earlier there were ${count(c.lastThen)} for ${whole ? before : 'the same dates'}, so ${versus}. More reports are still coming in for both years.`;
+  const added = c.added.map(([d, n]) => `${count(n)} on ${long(d)}`).join(' and ');
+  const fair = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}. A year earlier there were ${count(c.lastThen)} for ${whole ? before : 'the same dates'}${added ? `, counting the old cases that were added to the record all at once (${added})` : ''}, so ${versus}. More reports are still coming in for both years.`;
   const arrived = (digits) => `${(100 * c.arrived).toFixed(digits)}%`, line = (text) => `<p class="text">${text}</p>`;
   const luck = kept ? line(`With counts of this size, chance alone moves the change by up to ${(100 * c.chance).toFixed(0)} points either way${alike ? ', so this is neither a rise nor a fall' : ''}.`) : '';
   const missed = o.off ? line(`In the years before, the usual comparison ended ${(100 * o.off[0]).toFixed(1)} points away from what the data say now, on average. At the same age it was ${(100 * o.off[1]).toFixed(1)}.`) : '';
+  const bulk = added ? line(`This portal took in old cases of several years at once: ${added}, from ${whole ? before : `the same dates of ${before}`}. That is a change in the records and not people who reported late, so here they count from the first day.`) : '';
   const history = c.past.length ? `<div class="scroll"><table><tr><th>On the same day of</th><th>You would have printed</th><th>At the same age</th><th>The data say now</th></tr>${c.past.map((p) => `<tr><td>${+year - p.back}</td><td>${signed(p.read)}</td><td>${Number.isNaN(p.fair) ? 'not kept' : signed(p.fair)}</td><td>${signed(p.now)}</td></tr>`).join('')}</table></div>` : '';
   const steady = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}, about the same as the ${count(c.last)} ${whole ? `of ${before}` : `for the same dates of ${before}`}.`;
   const print = (good, bad) => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy the sentence</button></div>`;
   const parts = {
-    early: () => ['Too early to say', kept ? print(fair, usual) : '', line(`On this day of past years, only ${arrived(0)} of the cases that are now on record had come in. ${kept ? 'The year before has had twelve more months.' : 'The portal did not keep last year’s count at the same age, so give the count and no comparison.'}`) + luck + missed, history],
+    early: () => ['Too early to say', kept ? print(fair, usual) : '', line(`On this day of past years, only ${arrived(0)} of the cases that are now on record had come in. ${kept ? 'The year before has had twelve more months.' : 'The portal did not keep last year’s count at the same age, so give the count and no comparison.'}`) + bulk + luck + missed, history],
     settled: () => ['Good to print', print(alike ? steady : usual), line(`These cases come in almost at once: on this day of past years, ${arrived(1)} were already on record. The usual comparison works.`) + luck, history],
     few: () => ['Too few cases', '', line(`There are ${count(c.now)} ${escape(what)} now and ${count(c.last)} a year before. With fewer than ${FEW}, one or two cases change the story: give both counts and no percentage.`), ''],
     alone: () => ['Last year is not here', '', line(`There are ${count(c.now)} ${escape(what)} for these dates and ${count(c.last)} for the same dates of ${before}. Some cities keep each year in its own data set: paste the link of last year’s too, after this one.`), ''],

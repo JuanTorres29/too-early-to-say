@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ENTERED, address, caught, check, day, fromTable, guess, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
+import { ENTERED, address, caught, check, day, fromTable, guess, loads, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
 
 const rows = (path) => { const { header, body } = table(readFileSync(new URL(path, import.meta.url), 'utf8')); return body.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]]))); };
 
@@ -42,6 +42,33 @@ test('when every case comes in at once, it says that the number is good', () => 
 test('with a handful of cases, or without history, it does not decide', () => {
   assert.equal(check(slow(7, 60), '2026-01-01').verdict, 'few');
   assert.equal(check(slow(7, 1000), '2026-01-01', '2025-11-01').verdict, 'unknown');
+});
+
+test('old cases that a portal adds at once are not people who reported late', () => {
+  const day = '2025-09-09', list = slow(7, 1000).map((l) => [...l, [day, 80]]);           // the load has 80 cases of each year, this one included
+  const c = check(list, '2026-01-01');
+  assert.deepEqual(loads(list, '2026-01-01').map((l) => l.day), [day]);
+  assert.equal(c.now, 580);
+  assert.equal(c.last, 1080);
+  assert.equal(c.lastThen, 580);                                                              // 500 that were in by then, and the 80
+  assert.equal(c.fair, 0);
+  assert.deepEqual(c.added, [[day, 80]]);
+  assert.deepEqual(c.past.map((p) => [p.fair, p.now]), Array(5).fill([0, 0]));
+  assert.deepEqual(check(list, day).added, []);                                               // that morning nobody could know
+});
+
+test('many old cases of one year alone on a day are left as they are', () => {
+  const list = slow(7, 1000);
+  list[2].push(['2025-09-09', 80]);
+  assert.deepEqual(loads(list, '2026-01-01'), []);
+});
+
+test('when a portal loads everything again, it cannot tell what it had before', () => {
+  const again = slow(7, 1000).map((l) => [['2025-09-09', l.reduce((s, [, n]) => s + n, 0)]]);
+  const c = check(again, '2026-01-01');
+  assert.equal(c.verdict, 'unknown');
+  assert.equal(c.start, '2025-09-09');
+  assert.ok(Number.isNaN(c.fair));
 });
 
 test('a data set with only one year is not a rise', () => {
@@ -150,5 +177,18 @@ test('what the README says about December 26, 2026', () => {
   for (const crime of ['rape', 'fraud', 'robbery']) {
     const some = all.filter((r) => r.crime === crime), gap = (100 * some.reduce((s, r) => s + (r.same_age - r.usual), 0)) / some.length, turned = some.filter((r) => r.usual < 0 && r.same_age > 0).length;
     assert.ok(readme.includes(`| ${crime[0].toUpperCase() + crime.slice(1)} | ${some.length} | ${gap.toFixed(1)} | ${turned} |`), `${crime}: ${some.length}, ${gap.toFixed(1)}, ${turned}`);
+  }
+});
+
+test('what the README says about the first half of 2026', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8'), all = rows('../results/first-half-2026.csv');
+  const signed = (x) => `${+(100 * x).toFixed(1) > 0 ? '+' : ''}${(100 * x).toFixed(1)}%`;
+  for (const crime of ['rape', 'fraud', 'robbery']) {
+    const [july, now] = ['2026-07-10', '2026-12-25'].map((day) => { const some = all.filter((r) => r.crime === crime && r.as_of === day), sum = (key) => some.reduce((s, r) => s + +r[key], 0); return { places: some.length, usual: sum('this_year') / sum('last_year') - 1, fair: sum('this_year') / sum('last_year_then') - 1 }; });
+    const line = `| ${crime[0].toUpperCase() + crime.slice(1)} | ${july.places} | ${[july.usual, now.usual, july.fair, now.fair].map(signed).join(' | ')} |`;
+    assert.ok(readme.includes(line), line);
+    if (crime !== 'rape') continue;
+    const size = (x) => signed(Math.abs(x)).slice(1), page = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+    for (const text of [readme.replace(/\s+/g, ' '), page]) for (const part of [`fallen ${size(july.usual)}`, `now says ${signed(now.usual)}`, `up ${size(july.fair)} in July`, `up ${size(now.fair)} today`]) assert.ok(text.replace('now it says', 'now says').includes(part), part);
   }
 });

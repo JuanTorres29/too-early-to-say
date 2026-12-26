@@ -59,6 +59,21 @@ less. They move too, because cases are reclassified: Vital City found that
 from 2018 to 2025, were later revised up, by 2.7% on average. Its advice to reporters takes five minutes:
 look up what the press release of a year ago said.
 
+## The first half of 2026, read again every week
+
+The first reports on the year come out in July. On July 10, 2026, the usual comparison said that rapes in the
+14 places below had fallen 5.7% from the first half of 2025. All that has happened to those months
+since then is that more cases came in, and the fall is gone: the same comparison now says +0.3%. At the same
+age they were up 7.3% in July, and they are up 7.0% today.
+
+| January to June 2026 against 2025 | Places | Usual, on July 10 | Usual, now | Same age, on July 10 | Same age, now |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rape | 14 | -5.7% | +0.3% | +7.3% | +7.0% |
+| Fraud | 16 | -13.6% | -6.0% | -0.4% | -0.4% |
+| Robbery | 16 | -15.3% | -15.0% | -14.9% | -14.7% |
+
+[`results/first-half-2026.csv`](results/first-half-2026.csv) has the counts of each place and each week.
+
 ## Where it is too early today
 
 Every Monday the page reads the open police data of 17 places in 12 states and compares this year with the
@@ -67,7 +82,7 @@ also gives the sentence to print for each place. On December 26, 2026:
 
 | This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and at the same age it did not |
 | --- | ---: | ---: | ---: |
-| Rape | 13 | 10.5 | 3 |
+| Rape | 13 | 9.9 | 3 |
 | Fraud | 16 | 9.5 | 5 |
 | Robbery | 16 | 0.4 | 0 |
 
@@ -89,6 +104,10 @@ A city may keep each year in its own data set, as New York and Kansas City do: t
 at once and puts them together, even if their columns have other names. It also reads the portals that keep
 their dates as text.
 
+Sometimes a portal takes in old cases of several years on a single day, as Chicago did with 789 sexual assaults on
+September 9, 2026. That is a change in the records and not people who reported late. The check looks for those
+days, counts their cases as if they had been there from the start, and says so in the sentence.
+
 If the cases come in almost at once, it says that the number is good to print. With fewer than 50 cases, or
 when chance alone explains the change, it says that too. A city that is not on Socrata, or whose portal
 does not let other pages read it, can be checked with a CSV that has the two dates in each row. The file is
@@ -103,6 +122,9 @@ Chicago does not publish the day of the report: there it is the day each row ent
   readings of January were lower than these.
 - Cases that were removed or reclassified are not in the data any more. A past reading is rebuilt with the
   cases that are there today.
+- The 789 old sexual assaults that Chicago added in September 2026 are in the counts of today. Without them, rape
+  is still too low in 65 of 65 readings, by 7.2 points instead of 7.3, and the 65 weeks of the reports are 28
+  falls, 29 rises and 8 ties.
 - Not every city can be read this way. Some erase their data and load them again every day, so the day a row
   came in says nothing. Others only publish the day of the report, or leave out sexual crimes.
 - Rape is each city's own category. New York's law widened it in September 2024, so part of that year's
@@ -134,6 +156,7 @@ python -m study.page                        # what the page draws: docs/data.jso
 python -m pytest -q tests                   # the study
 node --test tests/early.test.mjs            # the check that runs in the browser
 node study/watch.mjs                        # the 17 places as they stand today: docs/watch.json and results/readings.csv
+node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
 python -m http.server --directory docs      # the page
 ```
 
