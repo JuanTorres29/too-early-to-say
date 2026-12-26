@@ -27,7 +27,8 @@ jobs:
           python -m study.summary
           python -m study.weekly
           python -m study.page
-          git diff --exit-code results docs/data.json
+          python -m study.printed
+          git diff --exit-code results docs/data.json docs/printed.json
 
       - name: The study against a made-up city, and the words against the results
         run: pip install pytest==9.2.0 && python -m pytest -q tests

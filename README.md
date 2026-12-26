@@ -37,6 +37,9 @@ the weekly report set an unfinished count of 2024 beside a finished count of 202
 against 26,903. The report of a year earlier, for almost the same dates, had 24,244, so at the same age the
 fall was 26%. The Chronicle thought that the real one could be 20% or less.
 
+The report is still made in the same way. The one of August 23, 2026, had crime down 20% for the year, and beside
+[the one of a year earlier](#when-the-police-only-publish-a-report) it was down 13%.
+
 ## It is not one city, and it is not every crime
 
 We rebuilt the same comparison in seven cities: the year that just ended against the one before, read on
@@ -114,6 +117,49 @@ In New York, rapes from January to September were down 14.3% the usual way and 0
 Each reading is added to [`results/readings.csv`](results/readings.csv), so in a year anybody can see how
 each number ended.
 
+## When the police only publish a report
+
+Many departments give no open data, only a report that replaces the one of last week. The count of last year that
+it prints has had twelve more months to grow, and the report does not say so. The number to compare with is in the
+report of a year ago, if somebody kept it. We found 2,272 old reports of 17 departments, on their own sites and
+in the Internet Archive, and put each one beside the one of a year later. This is the last comparison of each
+department in each year:
+
+| | Comparisons | The count of last year had grown | By how much, on average | Change, as printed | Change, at the same age | Pointed the wrong way |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rape | 47 | 43 | +5.9% | -7.5% | -2.3% | 5 |
+| Aggravated assault | 49 | 44 | +1.5% | -2.1% | -0.6% | 3 |
+| Burglary | 43 | 38 | +1.4% | -8.2% | -7.0% | 2 |
+| Robbery | 49 | 38 | +0.6% | -8.7% | -8.2% | 0 |
+| All in the report | 36 | 30 | +1.4% | -5.3% | -4.0% | 3 |
+
+The count of rapes is the one that moves. The count of robberies hardly does, so its printed change can be trusted.
+
+On December 19, 2026, the Los Angeles police printed that rapes were down 4.7%, with 1,264 since January 1. Their
+own reports of a year earlier had about 1,199 for the same dates, so they were up 5.4%.
+[The page](https://juantorres29.github.io/too-early-to-say/#printed) does the same for each department, with the newest
+report that has another one to stand beside.
+
+It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
+10 reports that we could compare, from 2022 to 2026, the total is the same as in the report of a year
+before, or one case less. That department is not in the table.
+
+- A row is kept only if the change that the report prints agrees with its own two counts. A count that falls from
+  one report to the next is left out, because it is a typing error or comes from another table.
+- When there is no report of the same day, the count of a year earlier is the point between the reports before and
+  after it, if they are at most 35 days apart. If there is only one, at most three days away, its count is adjusted
+  in proportion to the days.
+- The reports of January and February are not in the table, and neither are the counts under 50.
+- A department that changes its categories cannot be compared with what it had printed. Baltimore did it in 2025, and
+  in July 2024 for rape. Los Angeles did it in 2026 for all but rape, robbery and aggravated assault.
+- A count can also move because cases are reclassified, and the reports do not say how many were. In Baltimore the
+  count of rapes went down when it was printed again.
+
+Every Monday the newest report of 13 of them is read and its counts are added to
+[`data/printed.csv`](data/printed.csv). The link of each report is in
+[`data/printed_reports.csv`](data/printed_reports.csv), and each comparison in
+[`results/printed.csv`](results/printed.csv).
+
 ## The check
 
 [`docs/early.js`](docs/early.js) does the arithmetic, in the browser and with no dependencies. It asks the
@@ -180,6 +226,8 @@ python -m study.summary                     # the seven cities: results/comparis
 python -m study.weekly                      # the 65 reports: results/weekly.csv
 python -m study.page                        # what the page draws: docs/data.json
 python -m pytest -q tests                   # the study
+python -m study.printed                     # the printed reports: results/printed.csv and docs/printed.json
+python -m study.printed fetch               # adds the newest report of each department to data/printed.csv
 node --test tests/early.test.mjs            # the check that runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
@@ -188,7 +236,7 @@ python -m http.server --directory docs      # the page
 ```
 
 It needs Python 3.11 or later and Node 18 or later, with nothing else for the study. `python -m study.download` reads the
-portals again, and `python -m study.reports` the PDFs of Chicago, with `pdfplumber`.
+portals again. `python -m study.reports`, which reads the weekly PDFs of Chicago, and `python -m study.printed fetch` need `pdfplumber`.
 
 The code is under the [MIT license](LICENSE). The counts come from public data, and each city sets its terms.
 The fonts are Libre Franklin and Newsreader, under the SIL Open Font License.

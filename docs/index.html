@@ -71,6 +71,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 #watch { margin-top: 18px; } #watch th, #watch td { padding: 0 0 0 20px; vertical-align: middle; white-space: nowrap; } #watch thead th { padding-bottom: 4px; } #watch th:first-child { padding-left: 0; } #watch td.lane, #watch th.lane { width: 62%; } #watch td.none { text-align: left; height: 44px; white-space: normal; }
 #watch tbody th { border-top: 1px solid var(--rule); font-size: 16px; color: var(--ink); } #watch tbody th button { border: 0; padding: 0; min-height: 44px; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 4px; } #watch tbody th button:hover { background: none; color: var(--wet); } #watch tbody th span { margin-left: 8px; font-weight: 400; }
 #watch .told td { border: 0; padding: 14px 0 34px; text-align: left; white-space: normal; } #watch .verdict { font-size: 26px; letter-spacing: -.02em; } #watch .proof { background: var(--sheet); margin-top: 14px; } #watch .why { margin-top: 18px; } .foot { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; margin-top: 12px; } .foot .again { border: 0; padding: 0; min-height: 32px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .foot .again:hover { background: none; color: var(--wet); }
+#beside .scroll { margin-top: 22px; max-width: 900px; } #beside td b { font-weight: 700; } #beside tr.on td { background: var(--tint); } #beside .proof { background: var(--sheet); }
 
 /* --- the check --- */
 .check { background: var(--sheet); padding: 72px 0; } section + .check, .check + section { padding-top: 72px; }
@@ -141,6 +142,18 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <p class="key small"><span class="p">the usual comparison</span><span class="n">both years at the same age</span></p>
   <table id="watch"></table>
   <p class="text small quiet" style="margin-top:14px"><span id="watch-when"></span> Every reading is saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/results/readings.csv">a table</a>, so that in a year anybody can see how each number ended.</p>
+</div></section>
+
+<section id="printed"><div class="wrap">
+  <h2>When the police only publish a report</h2>
+  <p class="text">Many departments give no open data, only a report that replaces the one of last week. The count of last year that it prints has had twelve more months to grow, and the report does not say so. The number to compare with is in the report of a year ago, if somebody kept it. We found <span id="printed-many"></span>, on their own sites and in the Internet Archive, and put each one beside the one of a year later.</p>
+  <p class="text" id="printed-says"></p>
+  <h3 style="margin-top:34px">How much the count of a year had grown when the same police printed it again, a year later</h3>
+  <div id="grew" style="margin-top:14px"></div>
+  <p class="text small quiet" style="margin-top:14px">Each dot is a department in one year, with the last report of that year. The filled ones pointed the wrong way: the report printed a fall, and beside its own report of a year before it was a rise.</p>
+  <div class="pick" style="margin-top:44px"><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
+  <div id="beside" aria-live="polite"></div>
+  <p class="text small quiet" style="margin-top:22px">Every Monday the newest report of 13 of them is read, and its counts are saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/printed.csv">a table</a>. If nobody keeps what is printed this year, nobody can compare with it in the next one.</p>
 </div></section>
 
 <div class="check" id="check"><div class="wrap">

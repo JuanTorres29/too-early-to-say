@@ -24,9 +24,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
 
       - name: Read the places
         run: node study/watch.mjs
+
+      - name: Read the newest report of each department
+        run: |                       # one that does not answer stays as it was
+          pip install pdfplumber==0.11.11
+          python -m study.printed fetch
 
       - name: The numbers agree with each other
         run: node --test tests/early.test.mjs
@@ -35,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/watch.json results/readings.csv
+          git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json
           git diff --cached --quiet && exit 0
           git commit -m "The reading of $(date -u +%F)"
           git push
