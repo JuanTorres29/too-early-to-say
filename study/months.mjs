@@ -1,12 +1,12 @@
 // Rapes month by month, January to June of 2026 against 2025, as the usual comparison read them on July 10 and as it reads them now.
-// It asks the places of docs/places.json and writes results/first-half-2026-by-month.csv.
+// It asks the places of docs/places.json that are on Socrata and writes results/first-half-2026-by-month.csv.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { before, change, open, periods, plusDays, span } from '../docs/early.js';
 import { patient } from './patient.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url), JULY = '2026-07-11', LAST = [31, 28, 31, 30, 31, 30];
 const rows = [];
-for (const p of JSON.parse(readFileSync(file('docs/places.json'), 'utf8')).filter((place) => place.crimes.rape)) {
+for (const p of JSON.parse(readFileSync(file('docs/places.json'), 'utf8')).filter((place) => place.crimes.rape && !place.links[0].includes('arcgis'))) {
   const data = await patient(() => open(p.links.join(' '))), s = await patient(() => span(data, p.happened, p.reported));
   for (const [n, last] of LAST.entries()) {
     const month = `2026-0${n + 1}`, [now, old] = await patient(() => periods(data, { ...p, words: p.crimes.rape.words.split(', '), from: `${month}-01`, to: `${month}-${last}`, years: 1 }));

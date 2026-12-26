@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Read the 17 places
+      - name: Read the places
         run: node study/watch.mjs
 
       - name: The numbers agree with each other

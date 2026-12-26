@@ -19,7 +19,7 @@ for (const p of PLACES) {
     const to = s.lastCase < s.reading ? s.lastCase : plusDays(s.reading, -1), from = `${to.slice(0, 4)}-01-01`;
     for (const [crime, { words }] of Object.entries(p.crimes)) {
       const lists = await patient(() => periods(data, { ...p, words: words.split(', '), from, to }));
-      const c = check(lists, s.reading, plusDays(s.first, 30)), tried = c.past.filter((q) => !Number.isNaN(q.fair));
+      const c = check(lists, s.reading, plusDays(s.first, 30), from), tried = c.past.filter((q) => !Number.isNaN(q.fair));
       const off = (key) => (tried.length > 1 ? mean(tried.map((q) => Math.abs(q[key] - q.now))) : NaN);
       found.push({ place: p.place, crime, to, asOf: plusDays(s.reading, -1), verdict: c.verdict, now: c.now, last: c.last, then: c.lastThen, usual: round(c.usual), fair: round(c.fair), chance: round(c.chance), arrived: round(c.arrived), off: round(off('read')), offFair: round(off('fair')), ...(c.added.length && { added: c.added }) });
       console.log(p.place, crime, to, c.verdict, c.now, c.last, c.lastThen, 'usual', round(100 * c.usual, 1), 'same age', round(100 * c.fair, 1));

@@ -127,14 +127,15 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 <section><div class="wrap">
   <h2>The first half of 2026, read again every week</h2>
   <p class="text">The first reports on the year come out in July. On July 10, the usual comparison said that rapes in 14 places had fallen 5.7% from the first half of 2025. All that has happened to those months since then is that more cases came in, and the fall is gone: now it says +0.3%. At the same age they were up 7.3% in July, and they are up 7.0% today. June, the newest month, moved the most: it was down 11.2%, and now it is down 0.3%.</p>
+  <p class="text">We found the pattern in those places, so we tried it again in 14 more that we had not read. In the 8 of them that publish rapes, the usual comparison said −11.1% on July 10 and it says −6.3% now. At the same age it said −1.9% that day, and it still says −1.9%.</p>
   <p class="key small" style="margin-top:26px"><span class="p">the usual comparison</span><span class="n">both years at the same age</span></p>
   <div class="three even" id="half"></div>
-  <p class="text small quiet" style="margin-top:18px">January to June of 2026 against the same months of 2025, in all the places of the next table together. New York publishes its cases every three months, and the last ones here are from September 30.</p>
+  <p class="text small quiet" style="margin-top:18px">January to June of 2026 against the same months of 2025, in the first 17 places we read, together. New York publishes its cases every three months, and the last ones here are from September 30.</p>
 </div></section>
 
 <section id="today"><div class="wrap">
   <h2>Where it is too early today</h2>
-  <p class="text">Every Monday this page reads the open police data of 17 places in 12 states and compares this year with the last one, both ways. Where the two marks are far apart, the usual comparison is not ready to print. Pick a place to get a sentence that is.</p>
+  <p class="text">Every Monday this page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares this year with the last one, both ways. Where the two marks are far apart, the usual comparison is not ready to print. Pick a place to get a sentence that is.</p>
   <div class="kinds"><button type="button" data-crime="rape">Rape</button><button type="button" data-crime="fraud">Fraud</button><button type="button" data-crime="robbery">Robbery</button></div>
   <p class="text" id="watch-says" aria-live="polite"></p>
   <p class="key small"><span class="p">the usual comparison</span><span class="n">both years at the same age</span></p>
@@ -144,7 +145,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <div class="check" id="check"><div class="wrap">
   <h2>Check a number before it runs</h2>
-  <p class="text">Paste the link of a data set from a city, county or state that publishes on Socrata, as many do. If they keep each year in its own data set, paste all the links. This page asks the portal how late its cases come in, tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.</p>
+  <p class="text">Paste the link of a data set from a city, county or state that publishes on Socrata or ArcGIS, as many do. If they keep each year in its own data set, paste all the links. This page asks the portal how late its cases come in, tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.</p>
   <form class="ask" id="ask">
     <div class="link"><input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="link" placeholder="https://data.cityofchicago.org/…/ijzp-q8t2" aria-label="Link of the data set, or several" required><button class="main">Read it</button><label class="file">Open a CSV<input type="file" id="file" accept=".csv,text/csv" aria-label="Open a CSV from your computer"></label></div>
     <p class="small quiet" style="margin-top:10px">A CSV needs two dates in each row: the day it happened and the day it was reported. It is read on your computer and goes nowhere.</p>
