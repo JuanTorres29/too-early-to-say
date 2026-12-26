@@ -1,0 +1,36 @@
+name: Check the numbers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Every number and every drawing, built again from the counts
+        run: |
+          python -m study.summary
+          python -m study.weekly
+          python -m study.page
+          git diff --exit-code results docs/data.json
+
+      - name: The study against a made-up city, and the words against the results
+        run: pip install pytest==9.2.0 && python -m pytest -q tests
+
+      - name: The check that runs in the browser
+        run: node --test tests/early.test.mjs

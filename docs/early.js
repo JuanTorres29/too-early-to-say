@@ -1,0 +1,147 @@
+// The same comparison, read on different days. A day is a string like "2026-12-31": they sort like dates.
+
+export const iso = (time) => new Date(time).toISOString().slice(0, 10);
+export const plusDays = (day, n) => iso(Date.parse(day) + n * 864e5);
+export function plusYears(day, n) {
+  const year = +day.slice(0, 4) + n;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  return year + (day.slice(4) === '-02-29' && !leap ? '-02-28' : day.slice(4));
+}
+
+/** Cases reported before a day, in a list of [day reported, cases]. */
+export const before = (list, day) => list.reduce((sum, [reported, cases]) => sum + (reported < day ? cases : 0), 0);
+export const change = (now, then) => (then > 0 ? now / then - 1 : NaN);
+
+export const FEW = 50;                       // with fewer cases, chance decides
+const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+
+/**
+ * Reads one comparison the usual way and at the same age, and tries both on the years before.
+ * periods[k] has the cases of the same dates k years back; reading is the day after the last one in the data;
+ * start is the day from which the data keep the date each case came in.
+ */
+export function check(periods, reading, start = '') {
+  const on = (k, back) => before(periods[k], plusYears(reading, -back));
+  const kept = (back) => plusYears(reading, -back) > start;
+  const now = on(0, 0), last = on(1, 0), lastThen = kept(1) ? on(1, 1) : 0;
+  const usual = change(now, last), fair = change(now, lastThen);
+  const past = [];
+  for (let k = 1; k + 1 < periods.length; k++) {
+    if (!kept(k) || Math.min(on(k, k), on(k + 1, k)) < FEW) continue;
+    const same = kept(k + 1) && on(k + 1, k + 1) >= FEW ? change(on(k, k), on(k + 1, k + 1)) : NaN;
+    past.push({ back: k, read: change(on(k, k), on(k + 1, k)), fair: same, now: change(on(k, 0), on(k + 1, 0)) });
+  }
+  const old = periods.map((_, k) => k).filter((k) => k > 0 && kept(k) && on(k, 0) >= FEW);
+  const arrived = old.length ? old.reduce((s, k) => s + on(k, k), 0) / old.reduce((s, k) => s + on(k, 0), 0) : NaN;
+  const chance = 1.96 * Math.sqrt(1 / now + 1 / lastThen);
+  const miss = past.length ? mean(past.map((p) => p.read - p.now)) : NaN;
+  let verdict = 'early';
+  if (now < FEW || last < FEW) verdict = 'few';
+  else if (Number.isNaN(arrived)) verdict = 'unknown';
+  else if (arrived > 0.985 && !(Math.abs(miss) > 0.01)) verdict = 'settled';
+  return { now, last, lastThen, usual, fair, past, arrived, chance, miss, verdict };
+}
+
+// --- What an open data portal of a city answers. They run on Socrata, which has the same address in all of them. ---
+
+export const ENTERED = ':created_at';
+const column = (name) => (name === ENTERED ? "to_floating_timestamp(:created_at,'UTC')" : `\`${name}\``);
+const quote = (text) => text.replaceAll("'", "''");
+
+export function address(link) {
+  const found = link.trim().match(/^(?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,})\/.*?\b([a-z0-9]{4}-[a-z0-9]{4})\b/i);
+  return found && { domain: found[1].toLowerCase(), id: found[2].toLowerCase() };
+}
+
+async function get(url) {
+  const answer = await fetch(url);
+  if (!answer.ok) throw new Error(`The portal answered ${answer.status}`);
+  return answer.json();
+}
+const ask = ({ domain, id }, query) => get(`https://${domain}/resource/${id}.json?$query=${encodeURIComponent(query)}`);
+
+const HAPPENED = /occ|offen[cs]e|crash|incident|happen|cmplnt_fr|event|start|begin|from|injur|death|accident|collision|date_of/i;
+const REPORTED = /report|rptd|rpt|receiv|enter|creat|filed|record|notif|open|call/i;
+
+/** The two dates and the kind of case, by the names of the columns. A person can change them. */
+export function guess(dates, texts) {
+  const best = (list, points, floor) => list.map((c) => [points(`${c.field} ${c.name}`), c.field]).filter(([s]) => s > floor).sort((a, b) => b[0] - a[0])[0]?.[1];
+  const date = (yes, no) => (n) => (yes.test(n) ? 2 : 0) - (no.test(n) ? 1 : 0) - (/updat|modif|clear|clos|end|_to_/i.test(n) ? 3 : 0);
+  const reported = best(dates, date(REPORTED, /occ|offen[cs]e|happen|cmplnt_fr/i), 0);
+  const rest = dates.filter((c) => c.field !== reported);
+  const happened = best(rest, date(HAPPENED, REPORTED), 0) ?? best(rest, date(/date/i, REPORTED), -1) ?? rest[0]?.field;
+  const kind = (n) => (/desc/i.test(n) ? 3 : /type|nature|narrative|charge|cause|offense$|crime$/i.test(n) ? 2 : 0) + (/primary/i.test(n) ? 2 : 0) + (/ofns|offen[cs]e|crime/i.test(n) ? 1 : 0)
+    - (/against|locat|prem|place|weapon|status|street|day_of|(code|cd|id|no|number)$/i.test(n) ? 4 : 0);
+  return { happened, reported: reported ?? ENTERED, kind: best(texts, kind, 0) ?? texts[0]?.field };
+}
+
+export async function open(link) {
+  const place = address(link);
+  if (!place) throw new Error('That is not the link of a data set. It ends in two groups of four letters and numbers, like ijzp-q8t2');
+  const about = await get(`https://${place.domain}/api/views/${place.id}.json`);
+  const pick = (...types) => (about.columns ?? []).filter((c) => types.includes(c.dataTypeName)).map((c) => ({ field: c.fieldName, name: c.name }));
+  const dates = pick('calendar_date', 'floating_timestamp', 'date', 'fixed_timestamp'), texts = pick('text');
+  if (!dates.length) throw new Error('This data set has no column with a date');
+  return { ...place, name: about.name, dates, texts, guess: guess(dates, texts) };
+}
+
+const filter = (kind, words) => (kind && words.length ? ` AND (${words.map((w) => `upper(${column(kind)}) like '%${quote(w.toUpperCase())}%'`).join(' OR ')})` : '');
+
+/** The values that the words catch, with their cases, so that a person sees what is being counted. */
+export const caught = (data, kind, words) =>
+  ask(data, `SELECT ${column(kind)} AS value, count(*) AS cases WHERE 1=1${filter(kind, words)} GROUP BY value ORDER BY cases DESC LIMIT 40`)
+    .then((rows) => rows.map((r) => [r.value ?? '(blank)', +r.cases]));
+
+/** The last day with data and the first one from which the portal kept what came in. */
+export async function span(data, happened, reported) {
+  const today = iso(Date.now());
+  const [a] = await ask(data, `SELECT max(${column(reported)}) AS last, min(${column(reported)}) AS first WHERE ${column(reported)} <= '${today}T23:59:59'`);
+  const [b] = await ask(data, `SELECT max(${column(happened)}) AS last WHERE ${column(happened)} <= '${today}T23:59:59'`);
+  if (!a?.last || !b?.last) throw new Error('Those columns have no dates');
+  return { reading: plusDays(a.last.slice(0, 10), 1), lastCase: b.last.slice(0, 10), first: a.first.slice(0, 10) };
+}
+
+export function periods(data, { happened, reported, kind, words, from, to, years = 6 }) {
+  return Promise.all(Array.from({ length: years + 1 }, (_, k) =>
+    ask(data, `SELECT date_trunc_ymd(${column(reported)}) AS day, count(*) AS cases WHERE ${column(happened)} >= '${plusYears(from, -k)}' AND ${column(happened)} < '${plusDays(plusYears(to, -k), 1)}'${filter(kind, words)} GROUP BY day LIMIT 20000`)
+      .then((rows) => rows.filter((r) => r.day).map((r) => [r.day.slice(0, 10), +r.cases]))));
+}
+
+// --- A table from the reader's own computer. It is read here and goes nowhere. ---
+
+export function table(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = text.charCodeAt(0) === 0xfeff ? 1 : 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell.replace(/\r$/, '')); if (row.length > 1 || row[0]) rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [header = [], ...body] = rows;
+  return { header, body };
+}
+
+/** 2026-01-31, 1/31/2026 or 01/31/26, with or without the hour. Anything else is not a date. */
+export function day(value = '') {
+  let m = value.match(/^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) m = [m[1], m[2], m[3]];
+  else if ((m = value.match(/^\s*(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})\b/))) m = [m[3].length === 2 ? `20${m[3]}` : m[3], m[1], m[2]];
+  else return '';
+  const text = `${m[0]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  return Number.isNaN(Date.parse(text)) ? '' : text;
+}
+
+export function fromTable({ header, body }, { happened, reported, kind, words, from, to, years = 6 }) {
+  const h = header.indexOf(happened), r = header.indexOf(reported), k = header.indexOf(kind), upper = words.map((w) => w.toUpperCase());
+  const lists = Array.from({ length: years + 1 }, () => new Map()), limits = lists.map((_, n) => [plusYears(from, -n), plusYears(to, -n)]);
+  for (const row of body) {
+    const a = day(row[h]), b = day(row[r]);
+    if (!a || !b || (upper.length && k >= 0 && !upper.some((w) => (row[k] ?? '').toUpperCase().includes(w)))) continue;
+    limits.forEach(([start, end], n) => { if (a >= start && a <= end) lists[n].set(b, (lists[n].get(b) ?? 0) + 1); });
+  }
+  return lists.map((m) => [...m]);
+}

@@ -1,0 +1,78 @@
+{
+ "rape": {
+  "cities": 7,
+  "comparisons": 65,
+  "too_low": 65,
+  "mean_miss": -7.28,
+  "largest": -16.47,
+  "smallest": -1.96,
+  "wrong_way": 20,
+  "fair_comparisons": 64,
+  "fair_size": 2.52,
+  "fair_mean": 1.13,
+  "fair_wrong_way": 7
+ },
+ "fraud": {
+  "cities": 7,
+  "comparisons": 65,
+  "too_low": 64,
+  "mean_miss": -6.39,
+  "largest": -14.05,
+  "smallest": 0.25,
+  "wrong_way": 9,
+  "fair_comparisons": 64,
+  "fair_size": 2.87,
+  "fair_mean": 1.49,
+  "fair_wrong_way": 1
+ },
+ "robbery": {
+  "cities": 7,
+  "comparisons": 65,
+  "too_low": 51,
+  "mean_miss": -0.14,
+  "largest": -1.14,
+  "smallest": 0.12,
+  "wrong_way": 1,
+  "fair_comparisons": 64,
+  "fair_size": 0.12,
+  "fair_mean": -0.02,
+  "fair_wrong_way": 0
+ },
+ "rape_by_city": {
+  "New York": {
+   "years": 12,
+   "mean_miss": -9.6,
+   "wrong_way": 7
+  },
+  "Los Angeles": {
+   "years": 3,
+   "mean_miss": -6.69,
+   "wrong_way": 1
+  },
+  "Chicago": {
+   "years": 10,
+   "mean_miss": -5.5,
+   "wrong_way": 2
+  },
+  "Seattle": {
+   "years": 13,
+   "mean_miss": -6.03,
+   "wrong_way": 3
+  },
+  "Austin": {
+   "years": 13,
+   "mean_miss": -4.88,
+   "wrong_way": 3
+  },
+  "Colorado Springs": {
+   "years": 9,
+   "mean_miss": -11.33,
+   "wrong_way": 3
+  },
+  "Mesa": {
+   "years": 5,
+   "mean_miss": -7.79,
+   "wrong_way": 1
+  }
+ }
+}
