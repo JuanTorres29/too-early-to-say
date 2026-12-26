@@ -53,6 +53,23 @@ of 20 in 65. Then write the day of the reading, which keeps the sentence true wh
 
 The usual comparison would have said that fraud in Seattle fell 11%.
 
+## Where it is too early today
+
+Every Monday the page reads the open police data of 17 places in 12 states and compares this year with the
+last one, both ways. [See the last reading](https://juantorres29.github.io/too-early-to-say/#today), which
+also gives the sentence to print for each place. On December 26, 2026:
+
+| This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and at the same age it did not |
+| --- | ---: | ---: | ---: |
+| Rape | 13 | 10.5 | 3 |
+| Fraud | 16 | 9.5 | 5 |
+| Robbery | 16 | 0.4 | 0 |
+
+In New York, rapes from January to September were down 14.3% the usual way and 0.3% at the same age.
+
+Each reading is added to [`results/readings.csv`](results/readings.csv), so in a year anybody can see how
+each number ended.
+
 Some departments count a case on the day it was reported. Those numbers do not have this problem, so the
 first thing is to ask how they count.
 
@@ -64,6 +81,10 @@ and with that it does two things:
 
 - It compares this year with the last one the usual way and at the same age.
 - It tries both on the years before, to see how far each one ended from what the data say now.
+
+A city may keep each year in its own data set, as New York and Kansas City do: the check takes several links
+at once and puts them together, even if their columns have other names. It also reads the portals that keep
+their dates as text.
 
 If the cases come in almost at once, it says that the number is good to print. With fewer than 50 cases, or
 when chance alone explains the change, it says that too. A city that is not on Socrata, or whose portal
@@ -79,6 +100,8 @@ Chicago does not publish the day of the report: there it is the day each row ent
   readings of January were lower than these.
 - Cases that were removed or reclassified are not in the data any more. A past reading is rebuilt with the
   cases that are there today.
+- Not every city can be read this way. Some erase their data and load them again every day, so the day a row
+  came in says nothing. Others only publish the day of the report, or leave out sexual crimes.
 - Rape is each city's own category. New York's law widened it in September 2024, so part of that year's
   rise is the law.
 - Los Angeles stops in 2023, before its police changed their system, and its fraud is identity theft.
@@ -107,10 +130,11 @@ python -m study.weekly                      # the 65 reports: results/weekly.csv
 python -m study.page                        # what the page draws: docs/data.json
 python -m pytest -q tests                   # the study
 node --test tests/early.test.mjs            # the check that runs in the browser
+node study/watch.mjs                        # the 17 places as they stand today: docs/watch.json and results/readings.csv
 python -m http.server --directory docs      # the page
 ```
 
-It needs Python 3.11 or later, with nothing else for the study. `python -m study.download` reads the
+It needs Python 3.11 or later and Node 18 or later, with nothing else for the study. `python -m study.download` reads the
 portals again, and `python -m study.reports` the PDFs of Chicago, with `pdfplumber`.
 
 The code is under the [MIT license](LICENSE). The counts come from public data, and each city sets its terms.

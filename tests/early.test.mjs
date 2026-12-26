@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ENTERED, address, check, day, fromTable, guess, plusDays, plusYears, table } from '../docs/early.js';
+import { ENTERED, address, caught, check, day, fromTable, guess, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
 
 const rows = (path) => { const { header, body } = table(readFileSync(new URL(path, import.meta.url), 'utf8')); return body.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]]))); };
 
@@ -44,6 +44,10 @@ test('with a handful of cases, or without history, it does not decide', () => {
   assert.equal(check(slow(7, 1000), '2026-01-01', '2025-11-01').verdict, 'unknown');
 });
 
+test('a data set with only one year is not a rise', () => {
+  assert.equal(check([[['2026-01-05', 400]], [['2026-01-05', 3]], []], '2026-06-01').verdict, 'alone');
+});
+
 test('a reading from before the portal kept the dates is left out', () => {
   const c = check(slow(7, 1000), '2026-01-01', '2023-06-01');
   assert.deepEqual(c.past.map((p) => p.back), [1, 2]);
@@ -67,6 +71,9 @@ test('it finds the two dates by the names of the columns', () => {
   assert.equal(of(['Occurred', 'Reported'], ['Index Crime Category', 'CrimeCode', 'CrimeCodeDescription', 'Location Type']).kind, 'crimecodedescription');
   assert.deepEqual(of(['Date', 'Updated On'], ['Case Number', 'Description', 'Location Description', 'Primary Type']), { happened: 'date', reported: ENTERED, kind: 'primary_type' });
   assert.deepEqual(of(['CRASH DATE'], ['Borough']), { happened: 'crash_date', reported: ENTERED, kind: 'borough' });
+  assert.deepEqual(of(['incident_datetime', 'created_at', 'updated_at'], ['case_number', 'nibrs_code', 'nibrs_code_name', 'block_address', 'city']), { happened: 'incident_datetime', reported: 'created_at', kind: 'nibrs_code_name' });
+  assert.deepEqual(of(['Occurred From Date', 'Occurred Through Date', 'Date Reported', 'Disposition Date'], ['Case Number', 'Disposition', 'Index Crime Category', 'Statute or Ordinance Description', 'Crime Code', 'Crime Code Description', 'Crime Location']), { happened: 'occurred_from_date', reported: 'date_reported', kind: 'crime_code_description' });
+  assert.deepEqual(of(['Date Rptd', 'Date OCC'], ['CaseNo', 'AREA NAME', 'NIBR Code', 'NIBR Description', 'Crime Against', 'Premise Desc', 'Weapon Desc', 'Status Desc', 'Hate Crime']), { happened: 'date_occ', reported: 'date_rptd', kind: 'nibr_description' });
 });
 
 test('a table from the computer: quotes, commas, Windows line ends and dates of the United States', () => {
@@ -75,4 +82,73 @@ test('a table from the computer: quotes, commas, Windows line ends and dates of 
   assert.equal(t.body[0][2], 'Theft, "big"');
   assert.deepEqual(fromTable(t, { happened: 'happened', reported: 'reported', kind: 'kind', words: ['theft'], from: '2025-01-01', to: '2025-12-31', years: 1 }), [[['2025-01-06', 1]], [['2025-03-01', 1]]]);
   assert.deepEqual([day('02/29/2024'), day('12/31/26'), day('Jan 5'), day('')], ['2024-02-29', '2026-12-31', '', '']);
+});
+
+test('dates that a portal keeps as text', () => {
+  assert.equal(shape(['2026-12-24 00:00:00.0000000', '2025-01-02']), 'iso');
+  assert.equal(shape(['11/30/2026 22:05', '01/02/2026']), 'us');
+  assert.equal(shape(['11/30/2026', '2026-12-24']), undefined);
+  assert.equal(shape([]), undefined);
+});
+
+/** A portal with two data sets, one for each year. The second has other names, and its dates are text. */
+function portal() {
+  const column = (dataTypeName) => (name) => ({ name, fieldName: name.toLowerCase().replaceAll(' ', '_'), dataTypeName }), date = column('calendar_date'), text = column('text');
+  const sets = {
+    'aaaa-2026': { name: 'Crimes of 2026', columns: [date('Offense Date'), date('Report Date'), text('Offense')], sample: [], days: { 0: [['2026-02-01', 60]], 1: [['2026-01-03', 5]] }, span: ['2026-01-01', '2026-06-30'] },
+    'bbbb-2025': { name: 'Crimes of 2025', columns: [text('From Date'), text('Reported Date'), text('Crime')], sample: [{ from_date: '01/31/2025 10:00', reported_date: '02/01/2025', crime: 'Theft' }], days: { 1: [['2025-02-01', 80]] }, span: ['2025-01-01', '2025-12-31'] },
+  };
+  const asked = [];
+  globalThis.fetch = async (url) => {
+    const [, id] = url.match(/([a-z]{4}-\d{4})\.json/), set = sets[id], query = decodeURIComponent(url.split('$query=')[1] ?? ''), reply = (body) => ({ ok: true, json: async () => body });
+    if (url.includes('/api/views/')) return reply({ name: set.name, columns: set.columns });
+    if (!query) return reply(set.sample);
+    asked.push([id, query]);
+    if (query.includes('max(')) return reply([{ first: set.span[0], last: set.span[1] }]);
+    if (query.includes('AS value')) return reply([{ value: 'THEFT', cases: '7' }]);
+    const back = 2026 - +query.match(/>= '(\d{4})/)[1];
+    return reply((set.days[back] ?? []).map(([d, cases]) => ({ day: d, cases: String(cases) })));
+  };
+  return asked;
+}
+
+test('a city that keeps each year in its own data set, with other names for the columns', async () => {
+  const real = globalThis.fetch, asked = portal();
+  try {
+    const data = await open('https://data.city.gov/d/aaaa-2026, https://data.city.gov/d/bbbb-2025');
+    assert.deepEqual(data.sets.map((s) => s.name), ['Crimes of 2026', 'Crimes of 2025']);
+    assert.deepEqual(data.guess, { happened: 'offense_date', reported: 'report_date', kind: 'offense' });
+    assert.deepEqual(await span(data, 'offense_date', 'report_date'), { reading: '2026-07-01', lastCase: '2026-06-30', first: '2025-01-01' });
+    const lists = await periods(data, { happened: 'offense_date', reported: 'report_date', kind: 'offense', words: ['theft'], from: '2026-01-01', to: '2026-06-30', years: 1 });
+    assert.deepEqual(lists, [[['2026-02-01', 60]], [['2026-01-03', 5], ['2025-02-01', 80]]]);
+    const c = check(lists, '2026-07-01', '2025-01-31');
+    assert.deepEqual([c.now, c.last, c.lastThen], [60, 85, 80]);
+    assert.deepEqual(await caught(data, 'offense', ['theft']), [['THEFT', 14]]);
+    const second = asked.filter(([id]) => id === 'bbbb-2025').map(([, query]) => query);
+    assert.ok(second.every((query) => !/offense|report_date/.test(query)), 'the second data set is asked with its own columns');
+    assert.ok(second.some((query) => query.includes("substring(`from_date`,7,4) || '-' || substring(`from_date`,1,2)")));
+  } finally { globalThis.fetch = real; }
+});
+
+test('the table of each Monday: the numbers agree with each other, and the page says how many places it reads', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8'), places = JSON.parse(read('../docs/places.json')), watch = JSON.parse(read('../docs/watch.json'));
+  assert.ok(watch.cells.length > 30);
+  for (const c of watch.cells) {
+    assert.ok(places.find((p) => p.place === c.place)?.crimes[c.crime], `${c.place} ${c.crime}`);
+    if (c.usual !== null) assert.ok(Math.abs(c.usual - (c.now / c.last - 1)) < 1e-4);
+    if (c.fair !== null) assert.ok(Math.abs(c.fair - (c.now / c.then - 1)) < 1e-4 && c.then <= c.last, `${c.place} ${c.crime}`);
+    assert.ok(c.to <= c.asOf && c.asOf <= plusDays(watch.read, 1));
+  }
+  const text = `${places.length} places in ${new Set(places.map((p) => p.state)).size} states`;
+  for (const path of ['../docs/index.html', '../README.md']) assert.ok(read(path).replace(/\s+/g, ' ').includes(text), `${path} should say ${text}`);
+  const last = rows('../results/readings.csv').filter((r) => r.read === watch.read);
+  assert.deepEqual(last.map((r) => [r.place, r.crime, +r.this_year, +r.last_year, +r.last_year_then]), watch.cells.map((c) => [c.place, c.crime, c.now, c.last, c.then]));
+});
+
+test('what the README says about December 26, 2026', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8'), all = rows('../results/readings.csv').filter((r) => r.read === '2026-12-26' && r.this_year >= 50 && r.last_year >= 50);
+  for (const crime of ['rape', 'fraud', 'robbery']) {
+    const some = all.filter((r) => r.crime === crime), gap = (100 * some.reduce((s, r) => s + (r.same_age - r.usual), 0)) / some.length, turned = some.filter((r) => r.usual < 0 && r.same_age > 0).length;
+    assert.ok(readme.includes(`| ${crime[0].toUpperCase() + crime.slice(1)} | ${some.length} | ${gap.toFixed(1)} | ${turned} |`), `${crime}: ${some.length}, ${gap.toFixed(1)}, ${turned}`);
+  }
 });

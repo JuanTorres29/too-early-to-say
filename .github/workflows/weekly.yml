@@ -1,0 +1,67 @@
+name: The reading of each Monday
+
+on:
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly
+
+permissions: {}                      # each job asks only for what it needs
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write                # saves the reading
+      pages: write                   # asks for the page to be built again: a commit made here does not do it
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Read the 17 places
+        run: node study/watch.mjs
+
+      - name: The numbers agree with each other
+        run: node --test tests/early.test.mjs
+
+      - name: Save it and build the page again
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/watch.json results/readings.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "The reading of $(date -u +%F)"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  alert:
+    needs: read
+    if: always()                     # also when the reading breaks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write                  # keeps one alert open while it lasts
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      BROKEN: ${{ needs.read.result != 'success' }}
+    steps:
+      - run: |
+          open=$(gh issue list --label alert --state open --json number --jq '.[0].number // empty')
+          if [ "$BROKEN" = true ] && [ -z "$open" ]; then
+            gh label create alert --color C2410C --description "The reading of a Monday did not come out" --force
+            gh issue create --label alert --assignee "$GITHUB_REPOSITORY_OWNER" --title "The reading of this Monday did not come out" \
+              --body "The page keeps the last one. [This run]($RUN) says why."
+          elif [ "$BROKEN" = true ]; then
+            gh issue comment "$open" --body "Again. [This run]($RUN)"
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "It came out. [This run]($RUN)"
+          fi

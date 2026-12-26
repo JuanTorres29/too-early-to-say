@@ -36,7 +36,8 @@ export function check(periods, reading, start = '') {
   const chance = 1.96 * Math.sqrt(1 / now + 1 / lastThen);
   const miss = past.length ? mean(past.map((p) => p.read - p.now)) : NaN;
   let verdict = 'early';
-  if (now < FEW || last < FEW) verdict = 'few';
+  if (now >= FEW && last < now / 20) verdict = 'alone';
+  else if (now < FEW || last < FEW) verdict = 'few';
   else if (Number.isNaN(arrived)) verdict = 'unknown';
   else if (arrived > 0.985 && !(Math.abs(miss) > 0.01)) verdict = 'settled';
   return { now, last, lastThen, usual, fair, past, arrived, chance, miss, verdict };
@@ -45,8 +46,18 @@ export function check(periods, reading, start = '') {
 // --- What an open data portal of a city answers. They run on Socrata, which has the same address in all of them. ---
 
 export const ENTERED = ':created_at';
-const column = (name) => (name === ENTERED ? "to_floating_timestamp(:created_at,'UTC')" : `\`${name}\``);
 const quote = (text) => text.replaceAll("'", "''");
+const column = (name) => (name === ENTERED ? "to_floating_timestamp(:created_at,'UTC')" : `\`${name}\``);
+
+// Some portals keep their dates as text, like 2026-01-31 10:00 or 01/31/2026 10:00. Turned into 2026-01-31, they sort and compare as dates.
+const SHAPES = {
+  iso: [/^\d{4}-\d{2}-\d{2}/, (c) => `substring(${c},1,10)`],
+  us: [/^\d{2}\/\d{2}\/\d{4}/, (c) => `substring(${c},7,4) || '-' || substring(${c},1,2) || '-' || substring(${c},4,2)`],
+};
+export const shape = (values) => (values.length ? Object.keys(SHAPES).find((k) => values.every((v) => SHAPES[k][0].test(v))) : undefined);
+const moment = (set, field) => (set.shapes[field] ? SHAPES[set.shapes[field]][1](column(field)) : column(field));
+const dayOf = (set, field) => (set.shapes[field] ? moment(set, field) : `date_trunc_ymd(${column(field)})`);
+const between = (set, field, from, until) => `${moment(set, field)} >= '${from}' AND ${moment(set, field)} < '${until}'`;
 
 export function address(link) {
   const found = link.trim().match(/^(?:https?:\/\/)?([a-z0-9.-]+\.[a-z]{2,})\/.*?\b([a-z0-9]{4}-[a-z0-9]{4})\b/i);
@@ -66,45 +77,70 @@ const REPORTED = /report|rptd|rpt|receiv|enter|creat|filed|record|notif|open|cal
 /** The two dates and the kind of case, by the names of the columns. A person can change them. */
 export function guess(dates, texts) {
   const best = (list, points, floor) => list.map((c) => [points(`${c.field} ${c.name}`), c.field]).filter(([s]) => s > floor).sort((a, b) => b[0] - a[0])[0]?.[1];
-  const date = (yes, no) => (n) => (yes.test(n) ? 2 : 0) - (no.test(n) ? 1 : 0) - (/updat|modif|clear|clos|end|_to_/i.test(n) ? 3 : 0);
+  const date = (yes, no) => (n) => (yes.test(n) ? 2 : 0) - (no.test(n) ? 1 : 0) - (/updat|modif|clear|clos|(^|[^a-z])end|_to_|through|approv|dispos|status|due_|expir/i.test(n) ? 3 : 0);
   const reported = best(dates, date(REPORTED, /occ|offen[cs]e|happen|cmplnt_fr/i), 0);
   const rest = dates.filter((c) => c.field !== reported);
   const happened = best(rest, date(HAPPENED, REPORTED), 0) ?? best(rest, date(/date/i, REPORTED), -1) ?? rest[0]?.field;
-  const kind = (n) => (/desc/i.test(n) ? 3 : /type|nature|narrative|charge|cause|offense$|crime$/i.test(n) ? 2 : 0) + (/primary/i.test(n) ? 2 : 0) + (/ofns|offen[cs]e|crime/i.test(n) ? 1 : 0)
-    - (/against|locat|prem|place|weapon|status|street|day_of|(code|cd|id|no|number)$/i.test(n) ? 4 : 0);
+  const kind = (n) => (/desc/i.test(n) ? 3 : /type|nature|narrative|charge|cause|offense$|crime$/i.test(n) ? 2 : 0) + (/primary/i.test(n) ? 2 : 0) + (/ofns|offen[cs]e|crime|nibr/i.test(n) ? 1 : 0) + (/nibr/i.test(n) ? 1 : 0)
+    - (/against|locat|prem|place|weapon|status|street|day_of|report|hate|gang|statute|(code|cd|id|no|number)$/i.test(n) ? 4 : 0);
   return { happened, reported: reported ?? ENTERED, kind: best(texts, kind, 0) ?? texts[0]?.field };
 }
 
-export async function open(link) {
+async function openOne(link) {
   const place = address(link);
   if (!place) throw new Error('That is not the link of a data set. It ends in two groups of four letters and numbers, like ijzp-q8t2');
   const about = await get(`https://${place.domain}/api/views/${place.id}.json`);
   const pick = (...types) => (about.columns ?? []).filter((c) => types.includes(c.dataTypeName)).map((c) => ({ field: c.fieldName, name: c.name }));
-  const dates = pick('calendar_date', 'floating_timestamp', 'date', 'fixed_timestamp'), texts = pick('text');
+  const dates = pick('calendar_date', 'floating_timestamp', 'date', 'fixed_timestamp'), texts = pick('text'), shapes = {};
+  if (dates.length < 2) {
+    const sample = await get(`https://${place.domain}/resource/${place.id}.json?$limit=50`);
+    for (const c of texts) if (/date|time|occ|rep/i.test(`${c.field} ${c.name}`)) shapes[c.field] = shape(sample.map((r) => r[c.field]).filter(Boolean));
+    dates.push(...texts.filter((c) => shapes[c.field]));
+  }
   if (!dates.length) throw new Error('This data set has no column with a date');
-  return { ...place, name: about.name, dates, texts, guess: guess(dates, texts) };
+  const words = texts.filter((c) => !shapes[c.field]), found = guess(dates, words);
+  if (!found.happened) throw new Error('This data set only has the day of the report. Counts by that day do not keep growing, so they can be compared');
+  return { ...place, name: about.name, dates, texts: words, shapes, guess: found };
 }
+
+/** One link, or several when a city keeps each year in its own data set. The columns are those of the first one. */
+export async function open(links) {
+  const sets = await Promise.all(links.trim().split(/[\s,;]+/).map(openOne));
+  return { ...sets[0], sets };
+}
+
+/** The same column in another data set of the city, where it may have another name. */
+const own = (set, role, field) => (field === ENTERED || [...set.dates, ...set.texts].some((c) => c.field === field) ? field : set.guess[role]);
+const inAll = async (data, one) => (await Promise.all(data.sets.map(one))).flat();
 
 const filter = (kind, words) => (kind && words.length ? ` AND (${words.map((w) => `upper(${column(kind)}) like '%${quote(w.toUpperCase())}%'`).join(' OR ')})` : '');
 
 /** The values that the words catch, with their cases, so that a person sees what is being counted. */
-export const caught = (data, kind, words) =>
-  ask(data, `SELECT ${column(kind)} AS value, count(*) AS cases WHERE 1=1${filter(kind, words)} GROUP BY value ORDER BY cases DESC LIMIT 40`)
-    .then((rows) => rows.map((r) => [r.value ?? '(blank)', +r.cases]));
+export async function caught(data, kind, words) {
+  const all = new Map();
+  for (const r of await inAll(data, (set) => { const k = own(set, 'kind', kind); return ask(set, `SELECT ${column(k)} AS value, count(*) AS cases WHERE 1=1${filter(k, words)} GROUP BY value ORDER BY cases DESC LIMIT 40`); }))
+    all.set(r.value ?? '(blank)', (all.get(r.value ?? '(blank)') ?? 0) + +r.cases);
+  return [...all].sort((a, b) => b[1] - a[1]);
+}
 
 /** The last day with data and the first one from which the portal kept what came in. */
 export async function span(data, happened, reported) {
-  const today = iso(Date.now());
-  const [a] = await ask(data, `SELECT max(${column(reported)}) AS last, min(${column(reported)}) AS first WHERE ${column(reported)} <= '${today}T23:59:59'`);
-  const [b] = await ask(data, `SELECT max(${column(happened)}) AS last WHERE ${column(happened)} <= '${today}T23:59:59'`);
-  if (!a?.last || !b?.last) throw new Error('Those columns have no dates');
-  return { reading: plusDays(a.last.slice(0, 10), 1), lastCase: b.last.slice(0, 10), first: a.first.slice(0, 10) };
+  const tomorrow = plusDays(iso(Date.now()), 1);
+  const ends = (role, field) => inAll(data, async (set) => {
+    const c = own(set, role, field), [r] = await ask(set, `SELECT max(${moment(set, c)}) AS last, min(${moment(set, c)}) AS first WHERE ${between(set, c, '1900-01-01', tomorrow)}`);
+    return r?.last ? [r.last.slice(0, 10), r.first.slice(0, 10)] : [];
+  });
+  const [came, was] = (await Promise.all([ends('reported', reported), ends('happened', happened)])).map((days) => days.sort());
+  if (!came.length || !was.length) throw new Error('Those columns have no dates');
+  return { reading: plusDays(came.at(-1), 1), lastCase: was.at(-1), first: came[0] };
 }
 
 export function periods(data, { happened, reported, kind, words, from, to, years = 6 }) {
-  return Promise.all(Array.from({ length: years + 1 }, (_, k) =>
-    ask(data, `SELECT date_trunc_ymd(${column(reported)}) AS day, count(*) AS cases WHERE ${column(happened)} >= '${plusYears(from, -k)}' AND ${column(happened)} < '${plusDays(plusYears(to, -k), 1)}'${filter(kind, words)} GROUP BY day LIMIT 20000`)
-      .then((rows) => rows.filter((r) => r.day).map((r) => [r.day.slice(0, 10), +r.cases]))));
+  return Promise.all(Array.from({ length: years + 1 }, (_, k) => inAll(data, async (set) => {
+    const dates = between(set, own(set, 'happened', happened), plusYears(from, -k), plusDays(plusYears(to, -k), 1));
+    const rows = await ask(set, `SELECT ${dayOf(set, own(set, 'reported', reported))} AS day, count(*) AS cases WHERE ${dates}${filter(kind && own(set, 'kind', kind), words)} GROUP BY day LIMIT 20000`);
+    return rows.filter((r) => r.day).map((r) => [r.day.slice(0, 10), +r.cases]);
+  })));
 }
 
 // --- A table from the reader's own computer. It is read here and goes nowhere. ---
