@@ -5,6 +5,7 @@ import pathlib
 import re
 from datetime import date
 
+from study import printed
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -100,3 +101,52 @@ def test_the_page_draws_the_same_counts():
         for crime, years in c["crimes"].items():
             for year, series in years.items():
                 assert sum(series) == on_record(counts[city, crime], int(year), date(2100, 1, 1))
+
+
+# --- The printed reports ---
+
+def test_a_row_is_kept_only_if_the_printed_change_agrees_with_its_two_counts():
+    assert printed.agrees(1231, 1261, "-2.4%") and printed.agrees(109, 100, "9%")
+    assert printed.agrees(90, 100, "10.0")           # an arrow instead of the sign
+    assert not printed.agrees(1231, 1261, "-4.2%") and not printed.agrees(110, 100, "-10%") and not printed.agrees(5, 0, "N/C")
+    assert printed.a_day("12/5/26") == printed.a_day("12/05/2026") == printed.a_day("December 5, 2026") == date(2026, 12, 5)
+
+
+def test_what_was_printed_a_year_before():
+    counts = {date(2025, 11, 29): 1100, date(2025, 12, 13): 1170, date(2025, 2, 28): 200}
+    assert printed.printed_then(counts, date(2026, 12, 13)) == (1170, [date(2025, 12, 13)])
+    assert printed.printed_then(counts, date(2026, 12, 6)) == (1135, [date(2025, 11, 29), date(2025, 12, 13)])
+    assert printed.printed_then(counts, date(2026, 7, 1)) is None and printed.printed_then(counts, date(2026, 12, 20)) is None      # too far apart, and after the last one
+    assert printed.printed_then({date(2023, 2, 28): 9}, date(2024, 2, 29)) == (9, [date(2023, 2, 28)])
+    assert printed.printed_then({date(2025, 8, 24): 236}, date(2026, 8, 23)) == (235, [date(2025, 8, 24)])      # one day more
+
+
+def test_a_count_that_falls_is_a_typing_error():
+    some = [(date(2026, 3, 7), 100, 90), (date(2026, 3, 14), 10, 9), (date(2026, 3, 21), 120, 110)]
+    assert printed.in_order(some) == [some[0], some[2]]
+
+
+def test_no_comparison_crosses_a_change_of_categories():
+    rows = {(name, day, "robbery"): counts for name in ("Baltimore", "Detroit") for day, counts in ((date(2024, 12, 28), (200, 220)), (date(2025, 12, 28), (180, 210)))}
+    assert [(p["department"], p["last_year_then"], round(p["grew"], 3)) for p in printed.pairs(rows)] == [("Detroit", 200, 0.05)]
+
+
+def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    words = README.replace("\n", " ")
+    rows, reports = printed.load()
+    old = {key for key, (_, read) in reports.items() if read <= "2026-12-26"}          # each Monday adds more
+    some = list(printed.pairs({key: counts for key, counts in rows.items() if key[:2] in old}))
+    assert f"We found {len(old):,} old reports of {len({name for name, _ in old})} departments" in words
+    for crime, name in (("rape", "Rape"), ("aggravated assault", "Aggravated assault"), ("burglary", "Burglary"), ("robbery", "Robbery"), ("total", "All in the report")):
+        s = printed.summary(some, crime)
+        assert f"| {name} | {s['years']} | {s['up']} | {100 * s['grew']:+.1f}% | {100 * s['printed']:+.1f}% | {100 * s['same_age']:+.1f}% | {s['wrong_way']} |" in README
+    oakland = next(p for p in some if (p["department"], p["crime"], p["through"]) == ("Oakland", "total", date(2026, 8, 23)))
+    assert f"had crime down {-100 * oakland['printed']:.0f}% for the year" in words and f"it was down {-100 * oakland['same_age']:.0f}%" in words
+    ours = next(p for p in some if (p["department"], p["crime"], p["through"]) == ("Los Angeles", "rape", date(2026, 12, 19)))
+    assert f"rapes were down {-100 * ours['printed']:.1f}%, with {ours['this_year']:,} since January 1" in words
+    assert f"about {ours['last_year_then']:,.0f} for the same dates, so they were up {100 * ours['same_age']:.1f}%" in words
+    sheriff = [p for p in some if p["department"] == "Los Angeles County" and p["crime"] == "total"]
+    assert f"in the {len(sheriff)} reports that we could compare" in words and all(0 <= p["last_year_then"] - p["last_year"] <= 1 for p in sheriff)
+    for text in (words, PAGE):
+        assert f"the newest report of {len(printed.NEWEST)} of them is read" in text

@@ -211,6 +211,47 @@ $('watch').addEventListener('click', (e) => {
 document.querySelector('.kinds').addEventListener('click', (e) => { if (e.target.dataset.crime) { picked = e.target.dataset.crime; watch(); } });
 $('watch-when').textContent = `Read on ${long(W.read)}.${W.silent.length ? ` ${W.silent.join(' and ')} did not answer that day.` : ''}`;
 
+// --- What the police had printed a year before ---
+
+const P = await (await fetch('printed.json')).json(), GREW = [['rape', 'Rape'], ['aggravated assault', 'Aggravated assault'], ['burglary', 'Burglary'], ['robbery', 'Robbery'], ['total', 'All in the report']].filter(([crime]) => P.summary[crime]);
+const THEM = { rape: 'rapes', robbery: 'robberies', 'aggravated assault': 'aggravated assaults', murder: 'murders', burglary: 'burglaries', larceny: 'larcenies', 'car theft': 'car thefts', violent: 'violent crimes', property: 'property crimes', total: 'crimes' };
+const upper = (s) => s[0].toUpperCase() + s.slice(1);
+$('printed-many').textContent = `${count(P.reports)} old reports of ${P.places.length} departments`;
+{ const r = P.summary.rape, b = P.summary.robbery;
+  $('printed-says').textContent = `In ${r.up} of ${r.years} comparisons, the count of rapes was higher when the same police printed it again a year later: ${size(r.grew)}% higher, on average over all of them. As printed, rapes were ${r.printed < 0 ? 'down' : 'up'} ${size(r.printed)}%. Beside what the same police had printed a year before, they were ${r.same_age < 0 ? 'down' : 'up'} ${size(r.same_age)}%. The count of robberies grew ${size(b.grew)}%, so there the printed change can be trusted.`; }
+onWidth($('grew'), (W) => {
+  const side = W < 640 ? 0 : 200, row = side ? 58 : 82, H = row * GREW.length + 26, low = -0.2, high = 0.26, x = (v) => side + 10 + ((Math.max(low, Math.min(high, v)) - low) / (high - low)) * (W - side - 24);
+  $('grew').innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="How much the count of a year had grown when the same department printed it again a year later, by crime. ${GREW.map(([crime, title]) => `${title}: ${signed(P.summary[crime].grew)} on average`).join('. ')}.">`
+    + [-0.2, -0.1, 0, 0.1, 0.2].map((v) => el('line', { x1: x(v), x2: x(v), y1: 0, y2: H - 24, stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 }) + el('text', { x: x(v), y: H - 4, 'text-anchor': 'middle' }, v ? signed(v, 0) : '0')).join('')
+    + GREW.map(([crime, title], k) => {
+      const middle = row * k + (side ? row / 2 : row / 2 + 12), placed = [], levels = [0, 1, -1, 2, -2, 3, -3, 4, -4];
+      const dots = P.grew[crime].slice().sort((a, b) => a[2] - b[2]).map(([place, year, grew, printed, same]) => {
+        const level = levels.find((l) => !placed.some((q) => q[1] === l && Math.abs(q[0] - x(grew)) < 7.6)) ?? 0, wrong = printed < 0 && same >= 0;
+        placed.push([x(grew), level]);
+        return el('circle', { cx: x(grew), cy: middle + level * 6.4, r: 3.9, fill: wrong ? 'var(--ink)' : 'var(--paper)', 'fill-opacity': wrong ? 1 : 0.4, stroke: 'var(--ink)', 'stroke-width': 1.3, 'data-tip': `${place}, ${year}. The count of the year before had moved ${signed(grew)} when it was printed again. As printed, the change of the year was ${signed(printed)}. At the same age it was ${signed(same)}.` });
+      }).join('');
+      const label = `${title} <tspan style="font-weight:500;fill:var(--quiet)">${signed(P.summary[crime].grew)}</tspan>`;
+      return el('text', { x: 0, y: side ? middle + 5 : row * k + 13, class: 'say over' }, label) + dots;
+    }).join('') + '</svg>';
+});
+
+function beside() {
+  const p = P.places.find((q) => q.name === $('department').value), rows = Object.entries(p.crimes), day0 = long(p.through), [now, last, then, ...from] = p.crimes[$('printed-crime').value];
+  const crime = $('printed-crime').value, what = p.calls?.[crime] ?? THEM[crime], few = (c) => c[1] < FEW || c[2] < FEW, between = from.length > 1, near = from.length === 1 && from[0].slice(5) !== p.through.slice(5), a = then ? now / last - 1 : 0, b = then ? now / then - 1 : 0;
+  const verb = (v) => (Math.abs(v) < 0.0005 ? 'the same as' : `${v > 0 ? 'up' : 'down'} ${size(v)}% from`);
+  const good = then && `As of ${day0}, ${p.who} had counted ${count(now)} ${what} since January 1. Their ${between ? 'reports of a year earlier had about ' : `report of a year earlier had ${near ? 'about ' : ''}`}${count(Math.round(then))} for the same dates, so the count is ${Math.abs(b) < 0.0005 ? 'the same' : `${b > 0 ? 'up' : 'down'} ${size(b)}%`}.`;
+  const cells = rows.map(([c, v]) => `<tr${c === crime ? ' class="on"' : ''}><td>${upper(p.calls?.[c] ?? THEM[c])}</td><td>${count(v[0])}</td><td>${count(v[1])}</td><td>${v[2] ? count(Math.round(v[2])) : ''}</td>${v[2] && !few(v) ? `<td class="quiet">${signed(v[0] / v[1] - 1)}</td><td><b>${signed(v[0] / v[2] - 1)}</b></td>` : `<td colspan="2" class="quiet small">${v[2] ? 'too few cases' : 'not comparable'}</td>`}</tr>`).join('');
+  $('beside').innerHTML = `<div class="scroll"><table><tr><th>January 1 to ${long(p.through)}</th><th>This year</th><th>Last year, as printed now</th><th>Last year, as printed then</th><th>Change, as printed</th><th>At the same age</th></tr>${cells}</table></div>`
+    + (then && !few([now, last, then]) ? `<div class="proof">${Math.abs(a - b) >= 0.01 ? `<p class="cut"><s>${escape(`${upper(what)} are ${verb(a)} last year.`)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy the sentence</button></div>` : '')
+    + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints last year’s count as it stood then, so its change can be printed as it is.</p>` : '') + `<p class="text small quiet" style="margin-top:16px">From <a href="${escape(p.report)}">the report of ${day0}</a>${p.before.length ? ` and ${p.before.map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`).join(' and ')}${between ? '. No report was found for the same day, so the count is the point between those two' : near ? '. No report was found for the same day, so the count of that one was adjusted in proportion to the days' : ''}` : ''}.${rows.some(([, v]) => !v[2]) ? ` ${p.why ?? 'Where a cell is empty, the report of a year ago was not found.'}` : ''}</p>`;
+}
+options($('department'), P.places.filter((p) => Object.values(p.crimes).some((v) => v[2])).map((p) => [p.name, `${p.name}, ${p.state}`]), 'Los Angeles');
+let wanted = 'rape';
+function crimes() { const list = Object.entries(P.places.find((q) => q.name === $('department').value).crimes).filter(([, v]) => v[2]).map(([c]) => c); options($('printed-crime'), list.map((c) => [c, upper(THEM[c])]), list.includes(wanted) ? wanted : list[0]); beside(); }
+$('department').addEventListener('change', crimes);
+$('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); });
+crimes();
+
 // --- The check ---
 
 const TRIES = [
