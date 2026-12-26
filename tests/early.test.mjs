@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ENTERED, address, caught, check, day, fromTable, guess, loads, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
+import { ENTERED, address, caught, check, day, fromTable, guess, layer, loads, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
 
 const rows = (path) => { const { header, body } = table(readFileSync(new URL(path, import.meta.url), 'utf8')); return body.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]]))); };
 
@@ -75,6 +75,16 @@ test('a data set with only one year is not a rise', () => {
   assert.equal(check([[['2026-01-05', 400]], [['2026-01-05', 3]], []], '2026-06-01').verdict, 'alone');
 });
 
+test('a year that the data only have in part is not compared, and one that came in with the first load is', () => {
+  const steady = (year, first, cases) => Array.from({ length: cases }, (_, n) => [plusDays(`${year}-01-01`, first + Math.floor((n * (365 - first)) / cases)), 1]);
+  const cut = [steady(2026, 0, 300), steady(2025, 0, 300), steady(2024, 0, 300), steady(2023, 340, 60)];                    // the file begins on December 7, 2023
+  assert.deepEqual(check(cut, '2027-01-01', '2024-01-06').past.map((p) => p.back), [1, 2]);
+  assert.deepEqual(check(cut, '2027-01-01', '2024-01-06', '2026-01-01').past.map((p) => p.back), [1]);
+  assert.equal(check([cut[0], steady(2025, 200, 200)], '2027-01-01', '2025-08-19', '2026-01-01').verdict, 'alone');          // last year is not whole
+  const loaded = [cut[0], cut[1], [['2024-06-01', 150], ...steady(2024, 152, 150)]];                                          // the first half of 2024 came in with the first load
+  assert.deepEqual(check(loaded, '2027-01-01', '2024-07-01', '2026-01-01').past.map((p) => [p.back, p.now]), [[1, 0]]);
+});
+
 test('a reading from before the portal kept the dates is left out', () => {
   const c = check(slow(7, 1000), '2026-01-01', '2023-06-01');
   assert.deepEqual(c.past.map((p) => p.back), [1, 2]);
@@ -86,6 +96,19 @@ test('the link of a data set, in the ways people copy it', () => {
   for (const link of ['https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2/about_data', 'data.cityofchicago.org/d/ijzp-q8t2', ' https://data.cityofchicago.org/resource/ijzp-q8t2.json?$limit=5 '])
     assert.deepEqual(address(link), chicago);
   assert.equal(address('https://example.org/crime'), null);
+});
+
+test('the links of ArcGIS: the service, its page in ArcGIS Online and its page in the hub of a city', () => {
+  const id = '68c6de8cf6a047e888ceb6f507010851';
+  assert.deepEqual(layer('https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Crime_Data/FeatureServer/0'), { service: 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Crime_Data/FeatureServer', number: '0' });
+  assert.deepEqual(layer('http://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/MapServer/41/query?where=1%3D1'), { service: 'https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/MPD/MapServer', number: '41' });
+  assert.deepEqual(layer('gis.city.gov/arcgis/rest/services/Police/FeatureServer/'), { service: 'https://gis.city.gov/arcgis/rest/services/Police/FeatureServer', number: undefined });
+  assert.deepEqual(layer(`https://www.arcgis.com/home/item.html?id=${id}`), { item: id, number: undefined });
+  assert.deepEqual(layer(`https://www.arcgis.com/home/item.html?id=${id}&sublayer=3#data`), { item: id, number: '3' });
+  assert.deepEqual(layer(`https://opendata.city.gov/datasets/${id}_2/explore?location=44.9,-93.2`), { item: id, number: '2' });
+  assert.deepEqual(layer('https://opendata.dc.gov/datasets/DCGIS::crime-incidents-in-2026/about'), { hub: 'opendata.dc.gov', page: 'crime-incidents-in-2026' });
+  assert.deepEqual(layer('https://data-city.hub.arcgis.com/maps/datasets/crime-data-2025'), { hub: 'data-city.hub.arcgis.com', page: 'crime-data-2025' });        // data-2025 looks like an address of Socrata
+  for (const socrata of ['https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2/about_data', 'https://data.cityofnewyork.us/d/5uac-w243', 'crime in my city']) assert.equal(layer(socrata), null);
 });
 
 test('it finds the two dates by the names of the columns', () => {
@@ -157,6 +180,49 @@ test('a city that keeps each year in its own data set, with other names for the 
   } finally { globalThis.fetch = real; }
 });
 
+/** A city on ArcGIS: this year in its hub, and last year in a server of its own that has other names and sends two groups at a time. */
+function arcgis() {
+  const time = Date.parse, asked = [], hosted = 'https://services.arcgis.com/abc/arcgis/rest/services/Crimes/FeatureServer', own = 'https://gis.city.gov/arcgis/rest/services/Police/MapServer';
+  const field = (name, type, alias = name) => ({ name, type: `esriFieldType${type}`, alias });
+  const sets = {
+    [`${hosted}/4`]: { name: 'Crimes of 2026', objectIdField: 'FID', fields: [field('FID', 'OID'), field('Rep_Date', 'Date', 'Date reported'), field('Occ_Date', 'Date', 'Date occurred'), field('Offense', 'String')], days: { 2026: [['2026-02-01', 60]], 2025: [['2026-01-03', 5]] }, ends: ['2026-01-01T12:00Z', '2026-07-01T03:00Z'], zone: { timeZoneIANA: 'America/New_York' }, names: ['EXPR_1', 'EXPR_2', 'EXPR_3', 'cases'] },
+    [`${own}/7`]: { name: 'Crimes of 2025', fields: [field('OBJECTID', 'OID'), field('REPORTDATE', 'Date'), field('FROMDATE', 'Date'), field('CRIME', 'String')], days: { 2025: [['2025-02-01', 80], ['2025-03-01', 7], ['2026-01-05', 3]] }, ends: ['2025-01-01T12:00Z', '2026-01-05T12:00Z'], names: ['EXPR1', 'EXPR2', 'EXPR3', 'CASES'] },
+  };
+  globalThis.fetch = async (url) => {
+    const { origin, pathname, searchParams: q } = new URL(url), path = origin + pathname, reply = (body) => ({ ok: true, json: async () => body }), where = q.get('where') ?? '';
+    if (pathname.startsWith('/api/search')) return reply({ features: [{ properties: { title: 'A map of crimes', url: null } }, { properties: { title: 'Crimes of 2024', url: `${hosted}/9` } }, { properties: { title: 'Crimes of 2026', url: hosted } }] });
+    if (path === hosted) return reply({ layers: [{ id: 0, name: 'Beats' }, { id: 4, name: 'Crimes of 2026' }], tables: [] });
+    if (path.endsWith('/closed/FeatureServer/0')) return reply({ error: { code: 499, message: 'Token Required' } });
+    const [base] = path.split('/query'), set = sets[base];
+    if (base === path) return reply({ ...set, dateFieldsTimeReference: set.zone });
+    asked.push([base.at(-1), where, q.get('groupByFieldsForStatistics') ?? '', q.get('outStatistics')]);
+    if (q.get('outStatistics').includes('max')) return reply({ features: [{ attributes: { MIN_DAY: time(set.ends[0]), MAX_DAY: time(set.ends[1]) } }] });
+    if (!q.get('groupByFieldsForStatistics').includes('EXTRACT')) return reply({ features: [{ attributes: { [set.names[3]]: 7, Kind: 'THEFT' } }] });
+    const limits = [...where.matchAll(/REPORTDATE (>=|<) DATE '([\d-]+)'/g)], days = (set.days[where.match(/>= DATE '(\d{4})/)[1]] ?? []).filter(([d]) => limits.every(([, sign, day]) => (sign === '<' ? d < day : d >= day)));
+    return reply({ exceededTransferLimit: set.names[3] === 'CASES' && !limits.length && days.length > 2, features: days.slice(0, limits.length ? 9 : 2).map(([d, cases]) => ({ attributes: Object.fromEntries([[set.names[3], cases], ...d.split('-').map((v, n) => [set.names[n], +v])]) })) });
+  };
+  return asked;
+}
+
+test('a city on ArcGIS, by the page of its hub and by the address of its own server', async () => {
+  const real = globalThis.fetch, asked = arcgis();
+  try {
+    const data = await open('https://opendata.city.gov/datasets/CITY::crimes-of-2026/about https://gis.city.gov/arcgis/rest/services/Police/MapServer/7');
+    assert.deepEqual(data.sets.map((s) => [s.name, s.domain, s.zone]), [['Crimes of 2026', 'services.arcgis.com', 'America/New_York'], ['Crimes of 2025', 'gis.city.gov', 'UTC']]);
+    assert.deepEqual(data.guess, { happened: 'Occ_Date', reported: 'Rep_Date', kind: 'Offense' });
+    assert.deepEqual(await span(data, 'Occ_Date', 'Rep_Date'), { reading: '2026-07-01', lastCase: '2026-06-30', first: '2025-01-01' });       // three in the morning in London is still June 30 there
+    const lists = await periods(data, { happened: 'Occ_Date', reported: 'Rep_Date', kind: 'Offense', words: ["driver's"], from: '2026-01-01', to: '2026-06-30', years: 1 });
+    assert.deepEqual(lists, [[['2026-02-01', 60]], [['2026-01-03', 5], ['2025-02-01', 80], ['2025-03-01', 7], ['2026-01-05', 3]]]);          // the server sent two of three: it is asked year by year
+    assert.deepEqual(await caught(data, 'Offense', ['theft']), [['THEFT', 14]]);
+    const second = asked.filter(([set]) => set === '7');
+    assert.ok(second.every(([, where, groups]) => !/Occ_Date|Rep_Date|Offense/.test(where + groups)), 'the second is asked with its own columns');
+    assert.ok(second.some(([, where]) => where === "FROMDATE >= DATE '2025-01-01' AND FROMDATE < DATE '2025-07-01' AND (upper(CRIME) like '%DRIVER''S%')"));
+    assert.ok(asked.filter(([set, , groups]) => set === '4' && groups).every(([, , , count]) => count.includes('"FID"')), 'it counts the column that identifies each row');
+    await assert.rejects(open('https://gis.city.gov/arcgis/rest/services/closed/FeatureServer/0'), /answered 499/);
+    await assert.rejects(open('https://www.city.gov/police/crime-statistics'), /not the link of a data set/);
+  } finally { globalThis.fetch = real; }
+});
+
 test('the table of each Monday: the numbers agree with each other, and the page says how many places it reads', () => {
   const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8'), places = JSON.parse(read('../docs/places.json')), watch = JSON.parse(read('../docs/watch.json'));
   assert.ok(watch.cells.length > 30);
@@ -166,7 +232,8 @@ test('the table of each Monday: the numbers agree with each other, and the page 
     if (c.fair !== null) assert.ok(Math.abs(c.fair - (c.now / c.then - 1)) < 1e-4 && c.then <= c.last, `${c.place} ${c.crime}`);
     assert.ok(c.to <= c.asOf && c.asOf <= plusDays(watch.read, 1));
   }
-  const text = `${places.length} places in ${new Set(places.map((p) => p.state)).size} states`;
+  const text = `${places.length} places, in ${new Set(places.map((p) => p.state)).size - 1} states and Washington, D.C.`;
+  assert.ok(places.some((p) => p.state === 'District of Columbia'));
   for (const path of ['../docs/index.html', '../README.md']) assert.ok(read(path).replace(/\s+/g, ' ').includes(text), `${path} should say ${text}`);
   const last = rows('../results/readings.csv').filter((r) => r.read === watch.read);
   assert.deepEqual(last.map((r) => [r.place, r.crime, +r.this_year, +r.last_year, +r.last_year_then]), watch.cells.map((c) => [c.place, c.crime, c.now, c.last, c.then]));
@@ -188,13 +255,18 @@ test('what the README and the page say about June', () => {
 
 test('what the README says about the first half of 2026', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8'), all = rows('../results/first-half-2026.csv');
-  const signed = (x) => `${+(100 * x).toFixed(1) > 0 ? '+' : ''}${(100 * x).toFixed(1)}%`;
-  for (const crime of ['rape', 'fraud', 'robbery']) {
-    const [july, now] = ['2026-07-10', '2026-12-25'].map((day) => { const some = all.filter((r) => r.crime === crime && r.as_of === day), sum = (key) => some.reduce((s, r) => s + +r[key], 0); return { places: some.length, usual: sum('this_year') / sum('last_year') - 1, fair: sum('this_year') / sum('last_year_then') - 1 }; });
+  const signed = (x) => `${+(100 * x).toFixed(1) > 0 ? '+' : ''}${(100 * x).toFixed(1)}%`, page = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+  for (const portal of ['Socrata', 'ArcGIS']) for (const crime of ['rape', 'fraud', 'robbery']) {
+    const [july, now] = ['2026-07-10', '2026-12-25'].map((day) => { const some = all.filter((r) => r.portal === portal && r.crime === crime && r.as_of === day), sum = (key) => some.reduce((s, r) => s + +r[key], 0); return { places: some.length, usual: sum('this_year') / sum('last_year') - 1, fair: sum('this_year') / sum('last_year_then') - 1 }; });
     const line = `| ${crime[0].toUpperCase() + crime.slice(1)} | ${july.places} | ${[july.usual, now.usual, july.fair, now.fair].map(signed).join(' | ')} |`;
     assert.ok(readme.includes(line), line);
     if (crime !== 'rape') continue;
-    const size = (x) => signed(Math.abs(x)).slice(1), page = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
+    if (portal === 'ArcGIS') {
+      const minus = (x) => signed(x).replace('-', '−');
+      for (const part of [`In the ${july.places} of them`, `said ${minus(july.usual)} on July 10 and it says ${minus(now.usual)} now`, `said ${minus(july.fair)} that day, and it still says ${minus(now.fair)}`]) assert.ok(page.includes(part), part);
+      continue;
+    }
+    const size = (x) => signed(Math.abs(x)).slice(1);
     for (const text of [readme.replace(/\s+/g, ' '), page]) for (const part of [`fallen ${size(july.usual)}`, `now says ${signed(now.usual)}`, `up ${size(july.fair)} in July`, `up ${size(now.fair)} today`]) assert.ok(text.replace('now it says', 'now says').includes(part), part);
   }
 });

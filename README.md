@@ -5,8 +5,8 @@ after the year is over. Every January the year that just ended is compared with 
 had twelve more months to fill up, and it looks better than it was.
 
 **[Watch a headline change its mind](https://juantorres29.github.io/too-early-to-say/)**, and then check
-your own number: the page reads the open data of a city that publishes on Socrata, or a CSV, tells you
-whether this year can be compared yet, and gives you a sentence that will still be true next year.
+your own number: the page reads the open data of a city that publishes on Socrata or ArcGIS, or a CSV,
+tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.
 
 [![Rapes in New York fell 7.2% in 2017, read in January 2018. Read now, they rose 2.4%.](docs/card.png)](https://juantorres29.github.io/too-early-to-say/)
 
@@ -84,20 +84,30 @@ age they were up 7.3% in July, and they are up 7.0% today.
 The newest month moved the most. On July 10, rapes in June were down 11.2% from June of 2025, and now they are
 down 0.3%.
 
+Those places publish on Socrata, and it is there that we found the pattern. So we tried it again in 14 more, all
+the ones we found on ArcGIS that keep both dates and have enough cases. The usual comparison moved there too, and
+the one at the same age stayed where it was:
+
+| January to June 2026 against 2025 | New places | Usual, on July 10 | Usual, now | Same age, on July 10 | Same age, now |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rape | 8 | -11.1% | -6.3% | -1.9% | -1.9% |
+| Fraud | 13 | -10.1% | -3.5% | -0.1% | -0.3% |
+| Robbery | 11 | -16.6% | -16.5% | -16.4% | -16.4% |
+
 [`results/first-half-2026.csv`](results/first-half-2026.csv) has the counts of each place and each week, and
-[`first-half-2026-by-month.csv`](results/first-half-2026-by-month.csv) those of rape by month.
+[`first-half-2026-by-month.csv`](results/first-half-2026-by-month.csv) those of rape by month in the first 14.
 
 ## Where it is too early today
 
-Every Monday the page reads the open police data of 17 places in 12 states and compares this year with the
-last one, both ways. [See the last reading](https://juantorres29.github.io/too-early-to-say/#today), which
+Every Monday the page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares
+this year with the last one, both ways. [See the last reading](https://juantorres29.github.io/too-early-to-say/#today), which
 also gives the sentence to print for each place. On December 26, 2026:
 
 | This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and at the same age it did not |
 | --- | ---: | ---: | ---: |
-| Rape | 13 | 9.9 | 3 |
-| Fraud | 16 | 9.5 | 5 |
-| Robbery | 16 | 0.4 | 0 |
+| Rape | 21 | 8.8 | 7 |
+| Fraud | 29 | 8.5 | 10 |
+| Robbery | 27 | 0.2 | 0 |
 
 In New York, rapes from January to September were down 14.3% the usual way and 0.3% at the same age.
 
@@ -113,18 +123,21 @@ and with that it does two things:
 - It compares this year with the last one the usual way and at the same age.
 - It tries both on the years before, to see how far each one ended from what the data say now.
 
-A city may keep each year in its own data set, as New York and Kansas City do: the check takes several links
-at once and puts them together, even if their columns have other names. It also reads the portals that keep
-their dates as text.
+A city may keep each year in its own data set, as New York and Louisville do: the check takes several links
+at once and puts them together, even if their columns have other names. When the data begin in the middle of a
+year, that year is left out.
+
+It counts rows. In most places a row is a case, or one of the crimes of a case. In Nashville there is one for each
+victim, so the page says robbery victims there. We left out rape in Fairfax County, where a single case has 75 rows.
 
 Sometimes a portal takes in old cases of several years on a single day, as Chicago did with 789 sexual assaults on
 September 9, 2026. That is a change in the records and not people who reported late. The check looks for those
 days, counts their cases as if they had been there from the start, and says so in the sentence.
 
 If the cases come in almost at once, it says that the number is good to print. With fewer than 50 cases, or
-when chance alone explains the change, it says that too. A city that is not on Socrata, or whose portal
-does not let other pages read it, can be checked with a CSV that has the two dates in each row. The file is
-read on your computer and goes nowhere.
+when chance alone explains the change, it says that too. A city that is not on Socrata or ArcGIS, or whose
+portal does not let other pages read it, can be checked with a CSV that has the two dates in each row. The file
+is read on your computer and goes nowhere.
 
 ## How the counts were rebuilt
 
@@ -168,7 +181,7 @@ python -m study.weekly                      # the 65 reports: results/weekly.csv
 python -m study.page                        # what the page draws: docs/data.json
 python -m pytest -q tests                   # the study
 node --test tests/early.test.mjs            # the check that runs in the browser
-node study/watch.mjs                        # the 17 places as they stand today: docs/watch.json and results/readings.csv
+node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
 node study/months.mjs                       # rapes by month: results/first-half-2026-by-month.csv
 python -m http.server --directory docs      # the page

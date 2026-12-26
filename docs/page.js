@@ -217,6 +217,7 @@ const TRIES = [
   ['Rape in New York', 'https://data.cityofnewyork.us/d/5uac-w243 https://data.cityofnewyork.us/d/qgea-i56i', { words: 'rape', what: 'rapes', where: 'in New York' }],
   ['Sexual assault in Chicago', 'https://data.cityofchicago.org/d/ijzp-q8t2', { words: 'sexual assault', what: 'sexual assaults', where: 'in Chicago' }],
   ['Fraud in Seattle', 'https://cos-data.seattle.gov/d/tazs-3rd5', { words: 'fraud, identity theft, swindle, impersonation', what: 'fraud cases', where: 'in Seattle' }],
+  ['Fraud in Minneapolis', 'https://opendata.minneapolismn.gov/datasets/cityoflakes::crime-data/about', { words: 'fraud, identity theft, swindle, impersonation', what: 'fraud cases', where: 'in Minneapolis' }],
   ['Robbery in Austin', 'https://datahub.austintexas.gov/d/fdj4-gpfu', { words: 'robbery', what: 'robberies', where: 'in Austin' }],
   ['Drivers in crashes in Montgomery County, Maryland', 'https://data.montgomerycountymd.gov/d/mmzv-x632', { kind: '', words: '', what: 'drivers in crashes', where: 'in Montgomery County' }],
 ];
@@ -226,11 +227,11 @@ let source = null, turn = 0;
 const words = () => $('words').value.split(',').map((w) => w.trim()).filter(Boolean);
 const fail = (text) => { $('error').textContent = text; $('error').hidden = !text; };
 const busy = (on, text = '') => { document.querySelectorAll('.check button').forEach((b) => { b.disabled = on; }); if (on) $('answer').innerHTML = `<p class="quiet">${text}</p>`; };
-const explain = (e) => (e instanceof TypeError ? 'The portal did not answer. If it is not on Socrata, download the table as a CSV and open it here.' : /40[13]/.test(e.message) ? `${e.message}: it does not let other pages read it. Download the table as a CSV and open it here.` : /404/.test(e.message) ? `${e.message}: it has no data set with that link.` : `${e.message}.`);
+const explain = (e) => (e instanceof TypeError ? 'The portal did not answer. If it is not on Socrata or ArcGIS, download the table as a CSV and open it here.' : /429/.test(e.message) ? `${e.message}: it has had too many questions. Wait a minute and try again.` : /40[13]|49[89]/.test(e.message) ? `${e.message}: it does not let other pages read it. Download the table as a CSV and open it here.` : /404/.test(e.message) ? `${e.message}: it has no data set with that link.` : `${e.message}.`);
 
 function fields(dates, texts, picked, more) {
   options($('happened'), dates.map((c) => [c.field, c.name]), more.happened ?? picked.happened);
-  options($('reported'), dates.map((c) => [c.field, c.name]).concat(source.data ? [[ENTERED, 'The day the row entered the portal']] : []), more.reported ?? picked.reported);
+  options($('reported'), dates.map((c) => [c.field, c.name]).concat(source.data?.portal.enters ? [[ENTERED, 'The day the row entered the portal']] : []), more.reported ?? picked.reported);
   options($('kind'), [['', 'All the cases']].concat(texts.map((c) => [c.field, c.name])), more.kind ?? picked.kind ?? '');
   for (const key of ['words', 'what', 'where']) $(key).value = more[key] ?? '';
   $('columns').hidden = false;
@@ -281,7 +282,7 @@ async function answer() {
     if (!(o.from <= o.to)) throw new Error('The first day comes after the last one');
     if (o.happened === o.reported) throw new Error('The two dates are the same column');
     const [lists] = await Promise.all([source.data ? periods(source.data, o) : fromTable(source.table, o), match().catch(() => {})]);
-    result(check(lists, source.span.reading, plusDays(source.span.first, 30)), o);
+    result(check(lists, source.span.reading, plusDays(source.span.first, 30), o.from), o);
   } catch (e) { $('answer').innerHTML = ''; fail(explain(e)); } finally { busy(false); }
 }
 

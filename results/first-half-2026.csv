@@ -1,1151 +1,1951 @@
-as_of,place,crime,this_year,last_year,last_year_then
-2026-07-10,New York,rape,784,911,760
-2026-07-17,New York,rape,796,913,769
-2026-07-24,New York,rape,806,915,780
-2026-07-31,New York,rape,811,915,790
-2026-08-07,New York,rape,816,915,791
-2026-08-14,New York,rape,821,915,795
-2026-08-21,New York,rape,824,916,801
-2026-08-28,New York,rape,828,917,805
-2026-09-04,New York,rape,831,918,812
-2026-09-11,New York,rape,835,918,815
-2026-09-18,New York,rape,838,919,821
-2026-09-25,New York,rape,840,920,824
-2026-10-02,New York,rape,841,921,825
-2026-10-09,New York,rape,841,921,825
-2026-10-16,New York,rape,841,921,825
-2026-10-23,New York,rape,841,921,825
-2026-10-30,New York,rape,841,921,825
-2026-11-06,New York,rape,841,921,825
-2026-11-13,New York,rape,841,921,825
-2026-11-20,New York,rape,841,921,825
-2026-11-27,New York,rape,841,921,825
-2026-12-04,New York,rape,841,921,825
-2026-12-11,New York,rape,841,921,825
-2026-12-18,New York,rape,841,921,825
-2026-12-25,New York,rape,841,921,825
-2026-07-10,New York,fraud,3623,4164,3808
-2026-07-17,New York,fraud,3677,4167,3849
-2026-07-24,New York,fraud,3709,4169,3868
-2026-07-31,New York,fraud,3734,4170,3893
-2026-08-07,New York,fraud,3756,4173,3921
-2026-08-14,New York,fraud,3776,4174,3941
-2026-08-21,New York,fraud,3797,4176,3952
-2026-08-28,New York,fraud,3818,4178,3963
-2026-09-04,New York,fraud,3836,4178,3974
-2026-09-11,New York,fraud,3850,4181,3982
-2026-09-18,New York,fraud,3858,4186,3992
-2026-09-25,New York,fraud,3878,4188,4003
-2026-10-02,New York,fraud,3882,4189,4007
-2026-10-09,New York,fraud,3882,4189,4007
-2026-10-16,New York,fraud,3882,4189,4007
-2026-10-23,New York,fraud,3882,4189,4007
-2026-10-30,New York,fraud,3882,4189,4007
-2026-11-06,New York,fraud,3882,4189,4007
-2026-11-13,New York,fraud,3882,4189,4007
-2026-11-20,New York,fraud,3882,4189,4007
-2026-11-27,New York,fraud,3882,4189,4007
-2026-12-04,New York,fraud,3882,4189,4007
-2026-12-11,New York,fraud,3882,4189,4007
-2026-12-18,New York,fraud,3882,4189,4007
-2026-12-25,New York,fraud,3882,4189,4007
-2026-07-10,New York,robbery,6407,7247,7220
-2026-07-17,New York,robbery,6409,7247,7223
-2026-07-24,New York,robbery,6410,7247,7225
-2026-07-31,New York,robbery,6411,7247,7227
-2026-08-07,New York,robbery,6412,7247,7230
-2026-08-14,New York,robbery,6414,7247,7230
-2026-08-21,New York,robbery,6414,7247,7232
-2026-08-28,New York,robbery,6415,7247,7232
-2026-09-04,New York,robbery,6416,7247,7232
-2026-09-11,New York,robbery,6416,7247,7232
-2026-09-18,New York,robbery,6416,7247,7233
-2026-09-25,New York,robbery,6416,7247,7233
-2026-10-02,New York,robbery,6416,7247,7233
-2026-10-09,New York,robbery,6416,7247,7233
-2026-10-16,New York,robbery,6416,7247,7233
-2026-10-23,New York,robbery,6416,7247,7233
-2026-10-30,New York,robbery,6416,7247,7233
-2026-11-06,New York,robbery,6416,7247,7233
-2026-11-13,New York,robbery,6416,7247,7233
-2026-11-20,New York,robbery,6416,7247,7233
-2026-11-27,New York,robbery,6416,7247,7233
-2026-12-04,New York,robbery,6416,7247,7233
-2026-12-11,New York,robbery,6416,7247,7233
-2026-12-18,New York,robbery,6416,7247,7233
-2026-12-25,New York,robbery,6416,7247,7233
-2026-07-10,Los Angeles,rape,589,643,558
-2026-07-17,Los Angeles,rape,595,644,561
-2026-07-24,Los Angeles,rape,603,644,561
-2026-07-31,Los Angeles,rape,608,647,566
-2026-08-07,Los Angeles,rape,611,649,571
-2026-08-14,Los Angeles,rape,616,649,576
-2026-08-21,Los Angeles,rape,617,649,580
-2026-08-28,Los Angeles,rape,618,649,582
-2026-09-04,Los Angeles,rape,618,650,584
-2026-09-11,Los Angeles,rape,619,650,584
-2026-09-18,Los Angeles,rape,621,650,590
-2026-09-25,Los Angeles,rape,624,651,590
-2026-10-02,Los Angeles,rape,626,652,591
-2026-10-09,Los Angeles,rape,627,653,594
-2026-10-16,Los Angeles,rape,627,653,596
-2026-10-23,Los Angeles,rape,634,654,597
-2026-10-30,Los Angeles,rape,636,654,601
-2026-11-06,Los Angeles,rape,639,655,603
-2026-11-13,Los Angeles,rape,642,655,604
-2026-11-20,Los Angeles,rape,643,655,605
-2026-11-27,Los Angeles,rape,643,656,608
-2026-12-04,Los Angeles,rape,645,657,608
-2026-12-11,Los Angeles,rape,646,657,608
-2026-12-18,Los Angeles,rape,646,657,609
-2026-12-25,Los Angeles,rape,646,657,609
-2026-07-10,Los Angeles,fraud,4000,4706,3700
-2026-07-17,Los Angeles,fraud,4071,4710,3770
-2026-07-24,Los Angeles,fraud,4128,4713,3812
-2026-07-31,Los Angeles,fraud,4172,4721,3860
-2026-08-07,Los Angeles,fraud,4201,4728,3904
-2026-08-14,Los Angeles,fraud,4230,4737,3934
-2026-08-21,Los Angeles,fraud,4257,4747,3958
-2026-08-28,Los Angeles,fraud,4280,4750,3980
-2026-09-04,Los Angeles,fraud,4308,4754,3997
-2026-09-11,Los Angeles,fraud,4329,4758,4014
-2026-09-18,Los Angeles,fraud,4360,4763,4036
-2026-09-25,Los Angeles,fraud,4375,4766,4058
-2026-10-02,Los Angeles,fraud,4395,4770,4079
-2026-10-09,Los Angeles,fraud,4413,4780,4096
-2026-10-16,Los Angeles,fraud,4433,4783,4108
-2026-10-23,Los Angeles,fraud,4453,4786,4133
-2026-10-30,Los Angeles,fraud,4473,4791,4156
-2026-11-06,Los Angeles,fraud,4497,4794,4173
-2026-11-13,Los Angeles,fraud,4507,4801,4198
-2026-11-20,Los Angeles,fraud,4524,4806,4214
-2026-11-27,Los Angeles,fraud,4532,4811,4225
-2026-12-04,Los Angeles,fraud,4539,4815,4240
-2026-12-11,Los Angeles,fraud,4550,4817,4256
-2026-12-18,Los Angeles,fraud,4554,4818,4268
-2026-12-25,Los Angeles,fraud,4555,4818,4268
-2026-07-10,Los Angeles,robbery,3389,3541,3513
-2026-07-17,Los Angeles,robbery,3393,3541,3516
-2026-07-24,Los Angeles,robbery,3397,3541,3517
-2026-07-31,Los Angeles,robbery,3398,3541,3518
-2026-08-07,Los Angeles,robbery,3399,3541,3519
-2026-08-14,Los Angeles,robbery,3400,3541,3519
-2026-08-21,Los Angeles,robbery,3402,3541,3520
-2026-08-28,Los Angeles,robbery,3402,3541,3521
-2026-09-04,Los Angeles,robbery,3402,3541,3521
-2026-09-11,Los Angeles,robbery,3402,3541,3524
-2026-09-18,Los Angeles,robbery,3403,3541,3524
-2026-09-25,Los Angeles,robbery,3404,3541,3524
-2026-10-02,Los Angeles,robbery,3404,3541,3524
-2026-10-09,Los Angeles,robbery,3405,3541,3525
-2026-10-16,Los Angeles,robbery,3405,3541,3525
-2026-10-23,Los Angeles,robbery,3405,3541,3526
-2026-10-30,Los Angeles,robbery,3405,3541,3526
-2026-11-06,Los Angeles,robbery,3406,3541,3526
-2026-11-13,Los Angeles,robbery,3407,3541,3526
-2026-11-20,Los Angeles,robbery,3409,3541,3526
-2026-11-27,Los Angeles,robbery,3409,3541,3526
-2026-12-04,Los Angeles,robbery,3409,3541,3526
-2026-12-11,Los Angeles,robbery,3409,3541,3526
-2026-12-18,Los Angeles,robbery,3409,3541,3526
-2026-12-25,Los Angeles,robbery,3409,3541,3526
-2026-07-10,Chicago,rape,793,825,762
-2026-07-17,Chicago,rape,799,825,768
-2026-07-24,Chicago,rape,802,825,771
-2026-07-31,Chicago,rape,803,825,779
-2026-08-07,Chicago,rape,804,825,783
-2026-08-14,Chicago,rape,804,825,784
-2026-08-21,Chicago,rape,807,825,787
-2026-08-28,Chicago,rape,809,825,793
-2026-09-04,Chicago,rape,809,825,793
-2026-09-11,Chicago,rape,880,901,872
-2026-09-18,Chicago,rape,883,901,875
-2026-09-25,Chicago,rape,883,901,876
-2026-10-02,Chicago,rape,884,902,876
-2026-10-09,Chicago,rape,886,902,877
-2026-10-16,Chicago,rape,887,902,878
-2026-10-23,Chicago,rape,888,902,879
-2026-10-30,Chicago,rape,890,902,879
-2026-11-06,Chicago,rape,892,903,879
-2026-11-13,Chicago,rape,892,904,880
-2026-11-20,Chicago,rape,896,905,882
-2026-11-27,Chicago,rape,899,905,883
-2026-12-04,Chicago,rape,902,906,884
-2026-12-11,Chicago,rape,907,907,885
-2026-12-18,Chicago,rape,908,908,886
-2026-12-25,Chicago,rape,908,909,888
-2026-07-10,Chicago,fraud,6326,7792,6892
-2026-07-17,Chicago,fraud,6405,7801,6979
-2026-07-24,Chicago,fraud,6477,7803,7040
-2026-07-31,Chicago,fraud,6534,7812,7105
-2026-08-07,Chicago,fraud,6565,7814,7161
-2026-08-14,Chicago,fraud,6606,7816,7216
-2026-08-21,Chicago,fraud,6632,7818,7256
-2026-08-28,Chicago,fraud,6658,7820,7288
-2026-09-04,Chicago,fraud,6719,7827,7308
-2026-09-11,Chicago,fraud,6757,7841,7324
-2026-09-18,Chicago,fraud,6779,7850,7346
-2026-09-25,Chicago,fraud,6803,7857,7359
-2026-10-02,Chicago,fraud,6821,7864,7380
-2026-10-09,Chicago,fraud,6840,7868,7396
-2026-10-16,Chicago,fraud,6860,7872,7414
-2026-10-23,Chicago,fraud,6880,7879,7423
-2026-10-30,Chicago,fraud,6891,7882,7434
-2026-11-06,Chicago,fraud,6911,7883,7449
-2026-11-13,Chicago,fraud,6925,7884,7463
-2026-11-20,Chicago,fraud,6938,7886,7477
-2026-11-27,Chicago,fraud,6949,7892,7485
-2026-12-04,Chicago,fraud,6963,7894,7497
-2026-12-11,Chicago,fraud,6976,7896,7508
-2026-12-18,Chicago,fraud,6984,7898,7516
-2026-12-25,Chicago,fraud,6998,7899,7527
-2026-07-10,Chicago,robbery,2150,2959,2956
-2026-07-17,Chicago,robbery,2151,2959,2956
-2026-07-24,Chicago,robbery,2151,2960,2956
-2026-07-31,Chicago,robbery,2151,2960,2956
-2026-08-07,Chicago,robbery,2151,2960,2956
-2026-08-14,Chicago,robbery,2151,2960,2957
-2026-08-21,Chicago,robbery,2152,2960,2957
-2026-08-28,Chicago,robbery,2153,2960,2957
-2026-09-04,Chicago,robbery,2153,2960,2958
-2026-09-11,Chicago,robbery,2157,2965,2958
-2026-09-18,Chicago,robbery,2157,2965,2958
-2026-09-25,Chicago,robbery,2157,2965,2958
-2026-10-02,Chicago,robbery,2157,2965,2959
-2026-10-09,Chicago,robbery,2157,2966,2959
-2026-10-16,Chicago,robbery,2157,2966,2959
-2026-10-23,Chicago,robbery,2157,2966,2959
-2026-10-30,Chicago,robbery,2157,2966,2959
-2026-11-06,Chicago,robbery,2157,2966,2959
-2026-11-13,Chicago,robbery,2157,2966,2959
-2026-11-20,Chicago,robbery,2157,2966,2959
-2026-11-27,Chicago,robbery,2158,2966,2959
-2026-12-04,Chicago,robbery,2158,2966,2959
-2026-12-11,Chicago,robbery,2158,2966,2959
-2026-12-18,Chicago,robbery,2158,2966,2959
-2026-12-25,Chicago,robbery,2158,2966,2959
-2026-07-10,Dallas,fraud,1210,1168,1046
-2026-07-17,Dallas,fraud,1215,1168,1063
-2026-07-24,Dallas,fraud,1226,1168,1076
-2026-07-31,Dallas,fraud,1236,1168,1084
-2026-08-07,Dallas,fraud,1242,1168,1094
-2026-08-14,Dallas,fraud,1246,1168,1101
-2026-08-21,Dallas,fraud,1250,1168,1111
-2026-08-28,Dallas,fraud,1254,1168,1113
-2026-09-04,Dallas,fraud,1258,1168,1115
-2026-09-11,Dallas,fraud,1259,1169,1119
-2026-09-18,Dallas,fraud,1260,1169,1123
-2026-09-25,Dallas,fraud,1263,1169,1129
-2026-10-02,Dallas,fraud,1269,1169,1132
-2026-10-09,Dallas,fraud,1269,1170,1133
-2026-10-16,Dallas,fraud,1273,1170,1134
-2026-10-23,Dallas,fraud,1276,1171,1134
-2026-10-30,Dallas,fraud,1277,1171,1138
-2026-11-06,Dallas,fraud,1279,1171,1138
-2026-11-13,Dallas,fraud,1279,1172,1140
-2026-11-20,Dallas,fraud,1282,1172,1142
-2026-11-27,Dallas,fraud,1283,1172,1144
-2026-12-04,Dallas,fraud,1283,1172,1144
-2026-12-11,Dallas,fraud,1287,1172,1145
-2026-12-18,Dallas,fraud,1287,1173,1145
-2026-12-25,Dallas,fraud,1287,1173,1145
-2026-07-10,Dallas,robbery,725,1015,1015
-2026-07-17,Dallas,robbery,725,1015,1015
-2026-07-24,Dallas,robbery,725,1015,1015
-2026-07-31,Dallas,robbery,725,1015,1015
-2026-08-07,Dallas,robbery,725,1015,1015
-2026-08-14,Dallas,robbery,725,1015,1015
-2026-08-21,Dallas,robbery,725,1015,1015
-2026-08-28,Dallas,robbery,725,1015,1015
-2026-09-04,Dallas,robbery,725,1015,1015
-2026-09-11,Dallas,robbery,725,1015,1015
-2026-09-18,Dallas,robbery,725,1015,1015
-2026-09-25,Dallas,robbery,725,1015,1015
-2026-10-02,Dallas,robbery,725,1015,1015
-2026-10-09,Dallas,robbery,725,1015,1015
-2026-10-16,Dallas,robbery,725,1015,1015
-2026-10-23,Dallas,robbery,725,1015,1015
-2026-10-30,Dallas,robbery,725,1015,1015
-2026-11-06,Dallas,robbery,725,1015,1015
-2026-11-13,Dallas,robbery,725,1015,1015
-2026-11-20,Dallas,robbery,725,1015,1015
-2026-11-27,Dallas,robbery,725,1015,1015
-2026-12-04,Dallas,robbery,725,1015,1015
-2026-12-11,Dallas,robbery,725,1015,1015
-2026-12-18,Dallas,robbery,725,1015,1015
-2026-12-25,Dallas,robbery,725,1015,1015
-2026-07-10,Austin,rape,307,313,290
-2026-07-17,Austin,rape,309,313,290
-2026-07-24,Austin,rape,311,313,293
-2026-07-31,Austin,rape,312,314,294
-2026-08-07,Austin,rape,314,314,296
-2026-08-14,Austin,rape,314,314,298
-2026-08-21,Austin,rape,314,315,300
-2026-08-28,Austin,rape,315,315,300
-2026-09-04,Austin,rape,315,315,300
-2026-09-11,Austin,rape,315,315,301
-2026-09-18,Austin,rape,316,315,301
-2026-09-25,Austin,rape,317,315,302
-2026-10-02,Austin,rape,317,317,303
-2026-10-09,Austin,rape,318,317,303
-2026-10-16,Austin,rape,318,317,304
-2026-10-23,Austin,rape,319,317,304
-2026-10-30,Austin,rape,319,317,305
-2026-11-06,Austin,rape,319,317,306
-2026-11-13,Austin,rape,322,317,306
-2026-11-20,Austin,rape,322,317,306
-2026-11-27,Austin,rape,324,317,306
-2026-12-04,Austin,rape,324,319,307
-2026-12-11,Austin,rape,324,320,307
-2026-12-18,Austin,rape,324,320,307
-2026-12-25,Austin,rape,324,320,307
-2026-07-10,Austin,fraud,1186,1479,1239
-2026-07-17,Austin,fraud,1211,1479,1261
-2026-07-24,Austin,fraud,1231,1479,1276
-2026-07-31,Austin,fraud,1250,1480,1286
-2026-08-07,Austin,fraud,1266,1481,1295
-2026-08-14,Austin,fraud,1273,1484,1303
-2026-08-21,Austin,fraud,1286,1485,1308
-2026-08-28,Austin,fraud,1292,1487,1315
-2026-09-04,Austin,fraud,1302,1490,1320
-2026-09-11,Austin,fraud,1306,1491,1330
-2026-09-18,Austin,fraud,1312,1496,1336
-2026-09-25,Austin,fraud,1317,1496,1343
-2026-10-02,Austin,fraud,1321,1498,1349
-2026-10-09,Austin,fraud,1323,1498,1353
-2026-10-16,Austin,fraud,1327,1500,1357
-2026-10-23,Austin,fraud,1331,1501,1361
-2026-10-30,Austin,fraud,1339,1502,1364
-2026-11-06,Austin,fraud,1341,1504,1367
-2026-11-13,Austin,fraud,1347,1504,1374
-2026-11-20,Austin,fraud,1347,1505,1380
-2026-11-27,Austin,fraud,1350,1507,1384
-2026-12-04,Austin,fraud,1354,1507,1388
-2026-12-11,Austin,fraud,1358,1508,1394
-2026-12-18,Austin,fraud,1361,1512,1398
-2026-12-25,Austin,fraud,1361,1512,1398
-2026-07-10,Austin,robbery,358,394,393
-2026-07-17,Austin,robbery,359,394,393
-2026-07-24,Austin,robbery,359,394,394
-2026-07-31,Austin,robbery,359,394,394
-2026-08-07,Austin,robbery,360,394,394
-2026-08-14,Austin,robbery,360,394,394
-2026-08-21,Austin,robbery,360,394,394
-2026-08-28,Austin,robbery,360,394,394
-2026-09-04,Austin,robbery,360,394,394
-2026-09-11,Austin,robbery,360,394,394
-2026-09-18,Austin,robbery,360,394,394
-2026-09-25,Austin,robbery,360,394,394
-2026-10-02,Austin,robbery,360,394,394
-2026-10-09,Austin,robbery,361,394,394
-2026-10-16,Austin,robbery,362,394,394
-2026-10-23,Austin,robbery,362,394,394
-2026-10-30,Austin,robbery,362,394,394
-2026-11-06,Austin,robbery,362,394,394
-2026-11-13,Austin,robbery,362,394,394
-2026-11-20,Austin,robbery,362,394,394
-2026-11-27,Austin,robbery,362,394,394
-2026-12-04,Austin,robbery,362,394,394
-2026-12-11,Austin,robbery,362,394,394
-2026-12-18,Austin,robbery,362,394,394
-2026-12-25,Austin,robbery,362,394,394
-2026-07-10,San Francisco,fraud,1584,1699,1431
-2026-07-17,San Francisco,fraud,1599,1700,1454
-2026-07-24,San Francisco,fraud,1617,1701,1478
-2026-07-31,San Francisco,fraud,1633,1703,1495
-2026-08-07,San Francisco,fraud,1645,1703,1519
-2026-08-14,San Francisco,fraud,1657,1704,1529
-2026-08-21,San Francisco,fraud,1667,1704,1539
-2026-08-28,San Francisco,fraud,1675,1705,1547
-2026-09-04,San Francisco,fraud,1680,1708,1557
-2026-09-11,San Francisco,fraud,1684,1709,1566
-2026-09-18,San Francisco,fraud,1693,1711,1575
-2026-09-25,San Francisco,fraud,1700,1712,1581
-2026-10-02,San Francisco,fraud,1712,1715,1584
-2026-10-09,San Francisco,fraud,1715,1715,1587
-2026-10-16,San Francisco,fraud,1721,1716,1590
-2026-10-23,San Francisco,fraud,1725,1716,1593
-2026-10-30,San Francisco,fraud,1737,1717,1594
-2026-11-06,San Francisco,fraud,1741,1720,1599
-2026-11-13,San Francisco,fraud,1744,1722,1605
-2026-11-20,San Francisco,fraud,1746,1723,1607
-2026-11-27,San Francisco,fraud,1748,1723,1610
-2026-12-04,San Francisco,fraud,1756,1723,1615
-2026-12-11,San Francisco,fraud,1761,1723,1620
-2026-12-18,San Francisco,fraud,1763,1725,1626
-2026-12-25,San Francisco,fraud,1763,1725,1629
-2026-07-10,San Francisco,robbery,740,935,917
-2026-07-17,San Francisco,robbery,743,935,917
-2026-07-24,San Francisco,robbery,745,935,917
-2026-07-31,San Francisco,robbery,746,935,917
-2026-08-07,San Francisco,robbery,746,935,917
-2026-08-14,San Francisco,robbery,746,935,917
-2026-08-21,San Francisco,robbery,746,935,918
-2026-08-28,San Francisco,robbery,747,935,918
-2026-09-04,San Francisco,robbery,747,935,918
-2026-09-11,San Francisco,robbery,747,935,918
-2026-09-18,San Francisco,robbery,747,935,919
-2026-09-25,San Francisco,robbery,748,935,919
-2026-10-02,San Francisco,robbery,748,935,919
-2026-10-09,San Francisco,robbery,748,935,920
-2026-10-16,San Francisco,robbery,748,935,920
-2026-10-23,San Francisco,robbery,748,935,920
-2026-10-30,San Francisco,robbery,748,935,920
-2026-11-06,San Francisco,robbery,748,936,920
-2026-11-13,San Francisco,robbery,748,936,920
-2026-11-20,San Francisco,robbery,748,936,920
-2026-11-27,San Francisco,robbery,748,936,920
-2026-12-04,San Francisco,robbery,748,936,920
-2026-12-11,San Francisco,robbery,748,936,920
-2026-12-18,San Francisco,robbery,748,936,920
-2026-12-25,San Francisco,robbery,748,936,921
-2026-07-10,Seattle,rape,213,200,178
-2026-07-17,Seattle,rape,213,200,184
-2026-07-24,Seattle,rape,214,200,185
-2026-07-31,Seattle,rape,216,200,185
-2026-08-07,Seattle,rape,219,200,186
-2026-08-14,Seattle,rape,219,200,187
-2026-08-21,Seattle,rape,220,200,189
-2026-08-28,Seattle,rape,220,200,189
-2026-09-04,Seattle,rape,221,200,189
-2026-09-11,Seattle,rape,222,200,190
-2026-09-18,Seattle,rape,223,200,190
-2026-09-25,Seattle,rape,223,201,190
-2026-10-02,Seattle,rape,224,201,190
-2026-10-09,Seattle,rape,226,201,190
-2026-10-16,Seattle,rape,227,201,191
-2026-10-23,Seattle,rape,228,201,192
-2026-10-30,Seattle,rape,229,202,193
-2026-11-06,Seattle,rape,229,202,193
-2026-11-13,Seattle,rape,229,203,193
-2026-11-20,Seattle,rape,229,203,194
-2026-11-27,Seattle,rape,229,203,194
-2026-12-04,Seattle,rape,231,203,195
-2026-12-11,Seattle,rape,232,203,195
-2026-12-18,Seattle,rape,233,203,195
-2026-12-25,Seattle,rape,234,203,195
-2026-07-10,Seattle,fraud,1307,1395,1228
-2026-07-17,Seattle,fraud,1323,1396,1242
-2026-07-24,Seattle,fraud,1339,1397,1252
-2026-07-31,Seattle,fraud,1355,1398,1262
-2026-08-07,Seattle,fraud,1365,1398,1275
-2026-08-14,Seattle,fraud,1370,1399,1280
-2026-08-21,Seattle,fraud,1371,1399,1285
-2026-08-28,Seattle,fraud,1374,1399,1297
-2026-09-04,Seattle,fraud,1384,1400,1302
-2026-09-11,Seattle,fraud,1396,1401,1306
-2026-09-18,Seattle,fraud,1401,1402,1310
-2026-09-25,Seattle,fraud,1409,1404,1313
-2026-10-02,Seattle,fraud,1416,1404,1315
-2026-10-09,Seattle,fraud,1422,1405,1316
-2026-10-16,Seattle,fraud,1430,1405,1320
-2026-10-23,Seattle,fraud,1434,1406,1321
-2026-10-30,Seattle,fraud,1436,1406,1323
-2026-11-06,Seattle,fraud,1442,1407,1326
-2026-11-13,Seattle,fraud,1445,1409,1329
-2026-11-20,Seattle,fraud,1449,1412,1331
-2026-11-27,Seattle,fraud,1452,1414,1332
-2026-12-04,Seattle,fraud,1457,1414,1336
-2026-12-11,Seattle,fraud,1461,1415,1337
-2026-12-18,Seattle,fraud,1467,1415,1338
-2026-12-25,Seattle,fraud,1468,1417,1340
-2026-07-10,Seattle,robbery,702,674,669
-2026-07-17,Seattle,robbery,704,674,670
-2026-07-24,Seattle,robbery,705,674,670
-2026-07-31,Seattle,robbery,705,674,670
-2026-08-07,Seattle,robbery,705,674,671
-2026-08-14,Seattle,robbery,705,674,671
-2026-08-21,Seattle,robbery,706,674,672
-2026-08-28,Seattle,robbery,706,674,672
-2026-09-04,Seattle,robbery,706,674,672
-2026-09-11,Seattle,robbery,706,674,672
-2026-09-18,Seattle,robbery,706,674,673
-2026-09-25,Seattle,robbery,706,674,673
-2026-10-02,Seattle,robbery,706,674,673
-2026-10-09,Seattle,robbery,706,674,673
-2026-10-16,Seattle,robbery,706,674,673
-2026-10-23,Seattle,robbery,706,674,673
-2026-10-30,Seattle,robbery,706,674,673
-2026-11-06,Seattle,robbery,706,674,673
-2026-11-13,Seattle,robbery,706,674,673
-2026-11-20,Seattle,robbery,706,674,673
-2026-11-27,Seattle,robbery,706,674,673
-2026-12-04,Seattle,robbery,706,674,673
-2026-12-11,Seattle,robbery,706,674,673
-2026-12-18,Seattle,robbery,706,674,673
-2026-12-25,Seattle,robbery,706,674,673
-2026-07-10,Kansas City,rape,356,314,283
-2026-07-17,Kansas City,rape,360,316,285
-2026-07-24,Kansas City,rape,360,316,285
-2026-07-31,Kansas City,rape,361,316,288
-2026-08-07,Kansas City,rape,361,316,288
-2026-08-14,Kansas City,rape,362,316,288
-2026-08-21,Kansas City,rape,362,316,290
-2026-08-28,Kansas City,rape,362,316,293
-2026-09-04,Kansas City,rape,362,316,293
-2026-09-11,Kansas City,rape,364,316,295
-2026-09-18,Kansas City,rape,378,316,295
-2026-09-25,Kansas City,rape,378,316,295
-2026-10-02,Kansas City,rape,378,316,295
-2026-10-09,Kansas City,rape,378,316,295
-2026-10-16,Kansas City,rape,378,316,295
-2026-10-23,Kansas City,rape,378,316,297
-2026-10-30,Kansas City,rape,378,316,302
-2026-11-06,Kansas City,rape,380,316,302
-2026-11-13,Kansas City,rape,382,316,302
-2026-11-20,Kansas City,rape,382,316,304
-2026-11-27,Kansas City,rape,382,316,304
-2026-12-04,Kansas City,rape,384,316,304
-2026-12-11,Kansas City,rape,389,316,304
-2026-12-18,Kansas City,rape,389,316,304
-2026-12-25,Kansas City,rape,389,316,304
-2026-07-10,Kansas City,fraud,1139,1506,1327
-2026-07-17,Kansas City,fraud,1164,1506,1332
-2026-07-24,Kansas City,fraud,1174,1506,1347
-2026-07-31,Kansas City,fraud,1178,1506,1362
-2026-08-07,Kansas City,fraud,1181,1507,1373
-2026-08-14,Kansas City,fraud,1194,1508,1381
-2026-08-21,Kansas City,fraud,1202,1508,1389
-2026-08-28,Kansas City,fraud,1208,1508,1406
-2026-09-04,Kansas City,fraud,1212,1508,1408
-2026-09-11,Kansas City,fraud,1214,1508,1419
-2026-09-18,Kansas City,fraud,1217,1508,1420
-2026-09-25,Kansas City,fraud,1218,1508,1430
-2026-10-02,Kansas City,fraud,1218,1509,1431
-2026-10-09,Kansas City,fraud,1218,1509,1435
-2026-10-16,Kansas City,fraud,1220,1510,1441
-2026-10-23,Kansas City,fraud,1221,1510,1444
-2026-10-30,Kansas City,fraud,1221,1510,1447
-2026-11-06,Kansas City,fraud,1229,1510,1450
-2026-11-13,Kansas City,fraud,1232,1511,1452
-2026-11-20,Kansas City,fraud,1232,1511,1453
-2026-11-27,Kansas City,fraud,1232,1512,1454
-2026-12-04,Kansas City,fraud,1232,1513,1455
-2026-12-11,Kansas City,fraud,1232,1513,1458
-2026-12-18,Kansas City,fraud,1232,1518,1460
-2026-12-25,Kansas City,fraud,1232,1518,1460
-2026-07-10,Kansas City,robbery,1227,1640,1635
-2026-07-17,Kansas City,robbery,1229,1640,1635
-2026-07-24,Kansas City,robbery,1229,1640,1635
-2026-07-31,Kansas City,robbery,1229,1640,1635
-2026-08-07,Kansas City,robbery,1229,1640,1635
-2026-08-14,Kansas City,robbery,1229,1640,1635
-2026-08-21,Kansas City,robbery,1229,1640,1635
-2026-08-28,Kansas City,robbery,1229,1640,1635
-2026-09-04,Kansas City,robbery,1229,1640,1635
-2026-09-11,Kansas City,robbery,1229,1640,1635
-2026-09-18,Kansas City,robbery,1229,1640,1635
-2026-09-25,Kansas City,robbery,1229,1640,1635
-2026-10-02,Kansas City,robbery,1229,1640,1635
-2026-10-09,Kansas City,robbery,1229,1640,1635
-2026-10-16,Kansas City,robbery,1229,1640,1635
-2026-10-23,Kansas City,robbery,1229,1640,1635
-2026-10-30,Kansas City,robbery,1229,1640,1635
-2026-11-06,Kansas City,robbery,1229,1640,1635
-2026-11-13,Kansas City,robbery,1229,1640,1635
-2026-11-20,Kansas City,robbery,1229,1640,1635
-2026-11-27,Kansas City,robbery,1229,1640,1635
-2026-12-04,Kansas City,robbery,1229,1640,1635
-2026-12-11,Kansas City,robbery,1229,1640,1635
-2026-12-18,Kansas City,robbery,1229,1640,1635
-2026-12-25,Kansas City,robbery,1229,1640,1635
-2026-07-10,Mesa,rape,102,105,83
-2026-07-17,Mesa,rape,102,105,85
-2026-07-24,Mesa,rape,102,105,85
-2026-07-31,Mesa,rape,102,106,86
-2026-08-07,Mesa,rape,103,106,87
-2026-08-14,Mesa,rape,103,107,88
-2026-08-21,Mesa,rape,104,107,88
-2026-08-28,Mesa,rape,105,108,89
-2026-09-04,Mesa,rape,105,108,89
-2026-09-11,Mesa,rape,107,108,90
-2026-09-18,Mesa,rape,109,108,91
-2026-09-25,Mesa,rape,110,108,91
-2026-10-02,Mesa,rape,111,108,91
-2026-10-09,Mesa,rape,111,108,93
-2026-10-16,Mesa,rape,113,108,93
-2026-10-23,Mesa,rape,113,108,93
-2026-10-30,Mesa,rape,114,108,93
-2026-11-06,Mesa,rape,114,108,93
-2026-11-13,Mesa,rape,115,108,93
-2026-11-20,Mesa,rape,116,108,93
-2026-11-27,Mesa,rape,116,108,93
-2026-12-04,Mesa,rape,116,108,94
-2026-12-11,Mesa,rape,116,108,94
-2026-12-18,Mesa,rape,117,108,95
-2026-12-25,Mesa,rape,117,108,95
-2026-07-10,Mesa,fraud,1321,1303,1152
-2026-07-17,Mesa,fraud,1330,1304,1158
-2026-07-24,Mesa,fraud,1344,1305,1170
-2026-07-31,Mesa,fraud,1356,1306,1172
-2026-08-07,Mesa,fraud,1366,1308,1179
-2026-08-14,Mesa,fraud,1374,1309,1187
-2026-08-21,Mesa,fraud,1377,1310,1192
-2026-08-28,Mesa,fraud,1386,1311,1194
-2026-09-04,Mesa,fraud,1393,1311,1196
-2026-09-11,Mesa,fraud,1395,1312,1204
-2026-09-18,Mesa,fraud,1399,1314,1206
-2026-09-25,Mesa,fraud,1402,1314,1212
-2026-10-02,Mesa,fraud,1406,1314,1217
-2026-10-09,Mesa,fraud,1408,1314,1224
-2026-10-16,Mesa,fraud,1410,1315,1224
-2026-10-23,Mesa,fraud,1413,1317,1227
-2026-10-30,Mesa,fraud,1414,1318,1233
-2026-11-06,Mesa,fraud,1416,1318,1234
-2026-11-13,Mesa,fraud,1416,1318,1237
-2026-11-20,Mesa,fraud,1418,1319,1237
-2026-11-27,Mesa,fraud,1421,1319,1237
-2026-12-04,Mesa,fraud,1423,1319,1244
-2026-12-11,Mesa,fraud,1424,1321,1247
-2026-12-18,Mesa,fraud,1426,1321,1249
-2026-12-25,Mesa,fraud,1426,1321,1249
-2026-07-10,Mesa,robbery,121,119,119
-2026-07-17,Mesa,robbery,121,119,119
-2026-07-24,Mesa,robbery,121,119,119
-2026-07-31,Mesa,robbery,121,119,119
-2026-08-07,Mesa,robbery,121,119,119
-2026-08-14,Mesa,robbery,121,119,119
-2026-08-21,Mesa,robbery,121,119,119
-2026-08-28,Mesa,robbery,121,119,119
-2026-09-04,Mesa,robbery,121,119,119
-2026-09-11,Mesa,robbery,121,119,119
-2026-09-18,Mesa,robbery,121,119,119
-2026-09-25,Mesa,robbery,121,119,119
-2026-10-02,Mesa,robbery,121,119,119
-2026-10-09,Mesa,robbery,121,119,119
-2026-10-16,Mesa,robbery,121,119,119
-2026-10-23,Mesa,robbery,121,119,119
-2026-10-30,Mesa,robbery,121,119,119
-2026-11-06,Mesa,robbery,121,119,119
-2026-11-13,Mesa,robbery,121,119,119
-2026-11-20,Mesa,robbery,121,119,119
-2026-11-27,Mesa,robbery,121,119,119
-2026-12-04,Mesa,robbery,121,119,119
-2026-12-11,Mesa,robbery,121,119,119
-2026-12-18,Mesa,robbery,122,119,119
-2026-12-25,Mesa,robbery,122,119,119
-2026-07-10,Colorado Springs,rape,200,232,185
-2026-07-17,Colorado Springs,rape,205,232,185
-2026-07-24,Colorado Springs,rape,208,232,186
-2026-07-31,Colorado Springs,rape,210,232,187
-2026-08-07,Colorado Springs,rape,213,232,187
-2026-08-14,Colorado Springs,rape,214,232,189
-2026-08-21,Colorado Springs,rape,214,232,192
-2026-08-28,Colorado Springs,rape,216,232,195
-2026-09-04,Colorado Springs,rape,217,232,195
-2026-09-11,Colorado Springs,rape,220,232,196
-2026-09-18,Colorado Springs,rape,220,232,198
-2026-09-25,Colorado Springs,rape,221,232,200
-2026-10-02,Colorado Springs,rape,221,232,200
-2026-10-09,Colorado Springs,rape,223,232,202
-2026-10-16,Colorado Springs,rape,224,233,202
-2026-10-23,Colorado Springs,rape,225,233,204
-2026-10-30,Colorado Springs,rape,225,233,205
-2026-11-06,Colorado Springs,rape,225,233,205
-2026-11-13,Colorado Springs,rape,226,233,206
-2026-11-20,Colorado Springs,rape,228,233,207
-2026-11-27,Colorado Springs,rape,229,233,208
-2026-12-04,Colorado Springs,rape,230,233,209
-2026-12-11,Colorado Springs,rape,230,233,210
-2026-12-18,Colorado Springs,rape,232,233,210
-2026-12-25,Colorado Springs,rape,232,233,211
-2026-07-10,Colorado Springs,fraud,1013,1201,1084
-2026-07-17,Colorado Springs,fraud,1022,1201,1093
-2026-07-24,Colorado Springs,fraud,1033,1201,1101
-2026-07-31,Colorado Springs,fraud,1043,1202,1108
-2026-08-07,Colorado Springs,fraud,1051,1202,1113
-2026-08-14,Colorado Springs,fraud,1056,1202,1123
-2026-08-21,Colorado Springs,fraud,1065,1202,1131
-2026-08-28,Colorado Springs,fraud,1071,1205,1135
-2026-09-04,Colorado Springs,fraud,1076,1206,1138
-2026-09-11,Colorado Springs,fraud,1082,1206,1143
-2026-09-18,Colorado Springs,fraud,1086,1206,1144
-2026-09-25,Colorado Springs,fraud,1094,1206,1147
-2026-10-02,Colorado Springs,fraud,1097,1208,1147
-2026-10-09,Colorado Springs,fraud,1102,1209,1149
-2026-10-16,Colorado Springs,fraud,1105,1210,1153
-2026-10-23,Colorado Springs,fraud,1109,1210,1155
-2026-10-30,Colorado Springs,fraud,1111,1210,1157
-2026-11-06,Colorado Springs,fraud,1114,1210,1157
-2026-11-13,Colorado Springs,fraud,1114,1210,1158
-2026-11-20,Colorado Springs,fraud,1118,1210,1159
-2026-11-27,Colorado Springs,fraud,1119,1211,1159
-2026-12-04,Colorado Springs,fraud,1120,1211,1163
-2026-12-11,Colorado Springs,fraud,1122,1212,1165
-2026-12-18,Colorado Springs,fraud,1122,1212,1166
-2026-12-25,Colorado Springs,fraud,1124,1212,1166
-2026-07-10,Colorado Springs,robbery,128,173,170
-2026-07-17,Colorado Springs,robbery,128,173,170
-2026-07-24,Colorado Springs,robbery,128,173,171
-2026-07-31,Colorado Springs,robbery,128,173,171
-2026-08-07,Colorado Springs,robbery,128,173,171
-2026-08-14,Colorado Springs,robbery,128,173,172
-2026-08-21,Colorado Springs,robbery,128,173,172
-2026-08-28,Colorado Springs,robbery,128,173,172
-2026-09-04,Colorado Springs,robbery,128,173,172
-2026-09-11,Colorado Springs,robbery,129,173,172
-2026-09-18,Colorado Springs,robbery,129,173,173
-2026-09-25,Colorado Springs,robbery,129,173,173
-2026-10-02,Colorado Springs,robbery,129,173,173
-2026-10-09,Colorado Springs,robbery,129,173,173
-2026-10-16,Colorado Springs,robbery,129,173,173
-2026-10-23,Colorado Springs,robbery,129,173,173
-2026-10-30,Colorado Springs,robbery,129,173,173
-2026-11-06,Colorado Springs,robbery,129,173,173
-2026-11-13,Colorado Springs,robbery,129,173,173
-2026-11-20,Colorado Springs,robbery,129,173,173
-2026-11-27,Colorado Springs,robbery,129,173,173
-2026-12-04,Colorado Springs,robbery,129,173,173
-2026-12-11,Colorado Springs,robbery,129,173,173
-2026-12-18,Colorado Springs,robbery,129,173,173
-2026-12-25,Colorado Springs,robbery,129,173,173
-2026-07-10,Buffalo,rape,44,68,68
-2026-07-17,Buffalo,rape,44,68,68
-2026-07-24,Buffalo,rape,44,68,68
-2026-07-31,Buffalo,rape,44,68,68
-2026-08-07,Buffalo,rape,44,68,68
-2026-08-14,Buffalo,rape,44,68,68
-2026-08-21,Buffalo,rape,44,68,68
-2026-08-28,Buffalo,rape,44,68,68
-2026-09-04,Buffalo,rape,44,68,68
-2026-09-11,Buffalo,rape,44,68,68
-2026-09-18,Buffalo,rape,44,68,68
-2026-09-25,Buffalo,rape,44,68,68
-2026-10-02,Buffalo,rape,44,68,68
-2026-10-09,Buffalo,rape,44,68,68
-2026-10-16,Buffalo,rape,44,68,68
-2026-10-23,Buffalo,rape,44,68,68
-2026-10-30,Buffalo,rape,44,68,68
-2026-11-06,Buffalo,rape,44,68,68
-2026-11-13,Buffalo,rape,44,68,68
-2026-11-20,Buffalo,rape,44,68,68
-2026-11-27,Buffalo,rape,44,68,68
-2026-12-04,Buffalo,rape,44,68,68
-2026-12-11,Buffalo,rape,44,68,68
-2026-12-18,Buffalo,rape,44,68,68
-2026-12-25,Buffalo,rape,44,68,68
-2026-07-10,Buffalo,robbery,187,206,206
-2026-07-17,Buffalo,robbery,187,206,206
-2026-07-24,Buffalo,robbery,187,206,206
-2026-07-31,Buffalo,robbery,187,206,206
-2026-08-07,Buffalo,robbery,187,206,206
-2026-08-14,Buffalo,robbery,187,206,206
-2026-08-21,Buffalo,robbery,187,206,206
-2026-08-28,Buffalo,robbery,187,206,206
-2026-09-04,Buffalo,robbery,187,206,206
-2026-09-11,Buffalo,robbery,187,206,206
-2026-09-18,Buffalo,robbery,187,206,206
-2026-09-25,Buffalo,robbery,187,206,206
-2026-10-02,Buffalo,robbery,187,206,206
-2026-10-09,Buffalo,robbery,187,206,206
-2026-10-16,Buffalo,robbery,187,206,206
-2026-10-23,Buffalo,robbery,187,206,206
-2026-10-30,Buffalo,robbery,187,206,206
-2026-11-06,Buffalo,robbery,187,206,206
-2026-11-13,Buffalo,robbery,187,206,206
-2026-11-20,Buffalo,robbery,187,206,206
-2026-11-27,Buffalo,robbery,187,206,206
-2026-12-04,Buffalo,robbery,187,206,206
-2026-12-11,Buffalo,robbery,187,206,206
-2026-12-18,Buffalo,robbery,187,206,206
-2026-12-25,Buffalo,robbery,187,206,206
-2026-07-10,Baton Rouge,rape,96,86,79
-2026-07-17,Baton Rouge,rape,99,86,79
-2026-07-24,Baton Rouge,rape,100,86,79
-2026-07-31,Baton Rouge,rape,100,86,79
-2026-08-07,Baton Rouge,rape,100,86,79
-2026-08-14,Baton Rouge,rape,101,87,79
-2026-08-21,Baton Rouge,rape,101,87,79
-2026-08-28,Baton Rouge,rape,101,87,79
-2026-09-04,Baton Rouge,rape,101,87,79
-2026-09-11,Baton Rouge,rape,102,87,79
-2026-09-18,Baton Rouge,rape,102,87,79
-2026-09-25,Baton Rouge,rape,102,87,79
-2026-10-02,Baton Rouge,rape,103,87,79
-2026-10-09,Baton Rouge,rape,103,87,79
-2026-10-16,Baton Rouge,rape,103,87,79
-2026-10-23,Baton Rouge,rape,103,87,79
-2026-10-30,Baton Rouge,rape,103,87,79
-2026-11-06,Baton Rouge,rape,103,87,80
-2026-11-13,Baton Rouge,rape,103,87,80
-2026-11-20,Baton Rouge,rape,104,87,80
-2026-11-27,Baton Rouge,rape,104,87,80
-2026-12-04,Baton Rouge,rape,104,87,80
-2026-12-11,Baton Rouge,rape,104,87,80
-2026-12-18,Baton Rouge,rape,104,87,80
-2026-12-25,Baton Rouge,rape,104,87,80
-2026-07-10,Baton Rouge,fraud,527,564,486
-2026-07-17,Baton Rouge,fraud,530,565,493
-2026-07-24,Baton Rouge,fraud,533,565,496
-2026-07-31,Baton Rouge,fraud,537,565,499
-2026-08-07,Baton Rouge,fraud,543,565,502
-2026-08-14,Baton Rouge,fraud,550,566,509
-2026-08-21,Baton Rouge,fraud,556,566,510
-2026-08-28,Baton Rouge,fraud,561,567,511
-2026-09-04,Baton Rouge,fraud,565,567,515
-2026-09-11,Baton Rouge,fraud,565,567,519
-2026-09-18,Baton Rouge,fraud,566,567,521
-2026-09-25,Baton Rouge,fraud,571,567,522
-2026-10-02,Baton Rouge,fraud,571,567,529
-2026-10-09,Baton Rouge,fraud,576,567,531
-2026-10-16,Baton Rouge,fraud,578,567,531
-2026-10-23,Baton Rouge,fraud,579,568,532
-2026-10-30,Baton Rouge,fraud,580,568,532
-2026-11-06,Baton Rouge,fraud,581,568,536
-2026-11-13,Baton Rouge,fraud,583,568,538
-2026-11-20,Baton Rouge,fraud,584,568,541
-2026-11-27,Baton Rouge,fraud,587,568,541
-2026-12-04,Baton Rouge,fraud,590,568,543
-2026-12-11,Baton Rouge,fraud,593,569,543
-2026-12-18,Baton Rouge,fraud,594,570,546
-2026-12-25,Baton Rouge,fraud,594,570,548
-2026-07-10,Baton Rouge,robbery,207,258,257
-2026-07-17,Baton Rouge,robbery,207,258,257
-2026-07-24,Baton Rouge,robbery,207,258,257
-2026-07-31,Baton Rouge,robbery,207,258,258
-2026-08-07,Baton Rouge,robbery,207,258,258
-2026-08-14,Baton Rouge,robbery,208,258,258
-2026-08-21,Baton Rouge,robbery,208,258,258
-2026-08-28,Baton Rouge,robbery,208,258,258
-2026-09-04,Baton Rouge,robbery,208,258,258
-2026-09-11,Baton Rouge,robbery,208,258,258
-2026-09-18,Baton Rouge,robbery,208,258,258
-2026-09-25,Baton Rouge,robbery,208,258,258
-2026-10-02,Baton Rouge,robbery,208,258,258
-2026-10-09,Baton Rouge,robbery,208,258,258
-2026-10-16,Baton Rouge,robbery,208,258,258
-2026-10-23,Baton Rouge,robbery,208,258,258
-2026-10-30,Baton Rouge,robbery,208,258,258
-2026-11-06,Baton Rouge,robbery,208,258,258
-2026-11-13,Baton Rouge,robbery,208,258,258
-2026-11-20,Baton Rouge,robbery,208,258,258
-2026-11-27,Baton Rouge,robbery,208,258,258
-2026-12-04,Baton Rouge,robbery,208,258,258
-2026-12-11,Baton Rouge,robbery,208,258,258
-2026-12-18,Baton Rouge,robbery,208,258,258
-2026-12-25,Baton Rouge,robbery,208,258,258
-2026-07-10,Gainesville,rape,66,48,46
-2026-07-17,Gainesville,rape,66,48,46
-2026-07-24,Gainesville,rape,66,48,46
-2026-07-31,Gainesville,rape,68,48,47
-2026-08-07,Gainesville,rape,68,48,47
-2026-08-14,Gainesville,rape,68,48,47
-2026-08-21,Gainesville,rape,68,48,47
-2026-08-28,Gainesville,rape,68,48,47
-2026-09-04,Gainesville,rape,68,48,47
-2026-09-11,Gainesville,rape,69,48,47
-2026-09-18,Gainesville,rape,69,48,47
-2026-09-25,Gainesville,rape,69,48,47
-2026-10-02,Gainesville,rape,69,48,47
-2026-10-09,Gainesville,rape,69,48,47
-2026-10-16,Gainesville,rape,69,48,47
-2026-10-23,Gainesville,rape,69,48,47
-2026-10-30,Gainesville,rape,69,48,47
-2026-11-06,Gainesville,rape,70,48,47
-2026-11-13,Gainesville,rape,71,48,47
-2026-11-20,Gainesville,rape,71,48,47
-2026-11-27,Gainesville,rape,71,48,47
-2026-12-04,Gainesville,rape,71,48,47
-2026-12-11,Gainesville,rape,71,48,47
-2026-12-18,Gainesville,rape,71,48,47
-2026-12-25,Gainesville,rape,71,48,47
-2026-07-10,Gainesville,fraud,232,217,192
-2026-07-17,Gainesville,fraud,235,218,195
-2026-07-24,Gainesville,fraud,235,218,198
-2026-07-31,Gainesville,fraud,236,218,199
-2026-08-07,Gainesville,fraud,236,218,199
-2026-08-14,Gainesville,fraud,237,218,201
-2026-08-21,Gainesville,fraud,238,218,203
-2026-08-28,Gainesville,fraud,238,218,203
-2026-09-04,Gainesville,fraud,238,218,203
-2026-09-11,Gainesville,fraud,238,218,203
-2026-09-18,Gainesville,fraud,240,218,203
-2026-09-25,Gainesville,fraud,240,218,203
-2026-10-02,Gainesville,fraud,240,218,204
-2026-10-09,Gainesville,fraud,241,218,205
-2026-10-16,Gainesville,fraud,242,218,206
-2026-10-23,Gainesville,fraud,242,218,206
-2026-10-30,Gainesville,fraud,242,218,207
-2026-11-06,Gainesville,fraud,242,218,207
-2026-11-13,Gainesville,fraud,242,218,208
-2026-11-20,Gainesville,fraud,242,218,208
-2026-11-27,Gainesville,fraud,242,218,208
-2026-12-04,Gainesville,fraud,242,218,208
-2026-12-11,Gainesville,fraud,242,218,208
-2026-12-18,Gainesville,fraud,243,218,208
-2026-12-25,Gainesville,fraud,244,218,208
-2026-07-10,Gainesville,robbery,52,38,38
-2026-07-17,Gainesville,robbery,52,38,38
-2026-07-24,Gainesville,robbery,52,38,38
-2026-07-31,Gainesville,robbery,52,38,38
-2026-08-07,Gainesville,robbery,52,38,38
-2026-08-14,Gainesville,robbery,52,38,38
-2026-08-21,Gainesville,robbery,52,38,38
-2026-08-28,Gainesville,robbery,52,38,38
-2026-09-04,Gainesville,robbery,52,38,38
-2026-09-11,Gainesville,robbery,52,38,38
-2026-09-18,Gainesville,robbery,52,38,38
-2026-09-25,Gainesville,robbery,52,38,38
-2026-10-02,Gainesville,robbery,52,38,38
-2026-10-09,Gainesville,robbery,52,38,38
-2026-10-16,Gainesville,robbery,52,38,38
-2026-10-23,Gainesville,robbery,52,38,38
-2026-10-30,Gainesville,robbery,52,38,38
-2026-11-06,Gainesville,robbery,52,38,38
-2026-11-13,Gainesville,robbery,52,38,38
-2026-11-20,Gainesville,robbery,52,38,38
-2026-11-27,Gainesville,robbery,52,38,38
-2026-12-04,Gainesville,robbery,52,38,38
-2026-12-11,Gainesville,robbery,52,38,38
-2026-12-18,Gainesville,robbery,52,38,38
-2026-12-25,Gainesville,robbery,52,38,38
-2026-07-10,Montgomery County,rape,156,190,164
-2026-07-17,Montgomery County,rape,160,190,164
-2026-07-24,Montgomery County,rape,160,190,164
-2026-07-31,Montgomery County,rape,161,190,164
-2026-08-07,Montgomery County,rape,161,191,169
-2026-08-14,Montgomery County,rape,161,191,172
-2026-08-21,Montgomery County,rape,162,191,172
-2026-08-28,Montgomery County,rape,162,191,174
-2026-09-04,Montgomery County,rape,162,191,175
-2026-09-11,Montgomery County,rape,162,191,177
-2026-09-18,Montgomery County,rape,162,191,177
-2026-09-25,Montgomery County,rape,162,191,178
-2026-10-02,Montgomery County,rape,162,191,178
-2026-10-09,Montgomery County,rape,162,191,179
-2026-10-16,Montgomery County,rape,163,191,179
-2026-10-23,Montgomery County,rape,163,191,179
-2026-10-30,Montgomery County,rape,164,191,179
-2026-11-06,Montgomery County,rape,164,191,179
-2026-11-13,Montgomery County,rape,164,192,179
-2026-11-20,Montgomery County,rape,164,192,179
-2026-11-27,Montgomery County,rape,164,193,179
-2026-12-04,Montgomery County,rape,165,193,179
-2026-12-11,Montgomery County,rape,166,194,180
-2026-12-18,Montgomery County,rape,166,194,180
-2026-12-25,Montgomery County,rape,166,195,180
-2026-07-10,Montgomery County,fraud,1292,1572,1344
-2026-07-17,Montgomery County,fraud,1305,1572,1355
-2026-07-24,Montgomery County,fraud,1317,1572,1365
-2026-07-31,Montgomery County,fraud,1326,1573,1365
-2026-08-07,Montgomery County,fraud,1332,1574,1407
-2026-08-14,Montgomery County,fraud,1335,1575,1444
-2026-08-21,Montgomery County,fraud,1339,1575,1460
-2026-08-28,Montgomery County,fraud,1343,1575,1470
-2026-09-04,Montgomery County,fraud,1348,1576,1500
-2026-09-11,Montgomery County,fraud,1351,1576,1505
-2026-09-18,Montgomery County,fraud,1353,1576,1518
-2026-09-25,Montgomery County,fraud,1360,1577,1519
-2026-10-02,Montgomery County,fraud,1364,1577,1521
-2026-10-09,Montgomery County,fraud,1366,1577,1523
-2026-10-16,Montgomery County,fraud,1367,1577,1527
-2026-10-23,Montgomery County,fraud,1368,1577,1528
-2026-10-30,Montgomery County,fraud,1371,1578,1531
-2026-11-06,Montgomery County,fraud,1374,1578,1532
-2026-11-13,Montgomery County,fraud,1374,1579,1533
-2026-11-20,Montgomery County,fraud,1374,1579,1537
-2026-11-27,Montgomery County,fraud,1376,1579,1540
-2026-12-04,Montgomery County,fraud,1377,1579,1540
-2026-12-11,Montgomery County,fraud,1380,1579,1541
-2026-12-18,Montgomery County,fraud,1381,1579,1541
-2026-12-25,Montgomery County,fraud,1382,1579,1541
-2026-07-10,Montgomery County,robbery,171,293,291
-2026-07-17,Montgomery County,robbery,171,293,291
-2026-07-24,Montgomery County,robbery,171,293,291
-2026-07-31,Montgomery County,robbery,171,293,291
-2026-08-07,Montgomery County,robbery,171,293,291
-2026-08-14,Montgomery County,robbery,171,293,292
-2026-08-21,Montgomery County,robbery,172,293,292
-2026-08-28,Montgomery County,robbery,173,293,292
-2026-09-04,Montgomery County,robbery,173,293,292
-2026-09-11,Montgomery County,robbery,173,293,292
-2026-09-18,Montgomery County,robbery,173,293,292
-2026-09-25,Montgomery County,robbery,173,293,292
-2026-10-02,Montgomery County,robbery,173,293,293
-2026-10-09,Montgomery County,robbery,174,293,293
-2026-10-16,Montgomery County,robbery,174,293,293
-2026-10-23,Montgomery County,robbery,174,293,293
-2026-10-30,Montgomery County,robbery,174,293,293
-2026-11-06,Montgomery County,robbery,174,293,293
-2026-11-13,Montgomery County,robbery,174,293,293
-2026-11-20,Montgomery County,robbery,174,293,293
-2026-11-27,Montgomery County,robbery,174,293,293
-2026-12-04,Montgomery County,robbery,174,293,293
-2026-12-11,Montgomery County,robbery,174,293,293
-2026-12-18,Montgomery County,robbery,174,293,293
-2026-12-25,Montgomery County,robbery,174,293,293
-2026-07-10,King County,rape,30,28,26
-2026-07-17,King County,rape,30,28,26
-2026-07-24,King County,rape,30,28,26
-2026-07-31,King County,rape,30,28,26
-2026-08-07,King County,rape,30,28,26
-2026-08-14,King County,rape,30,28,26
-2026-08-21,King County,rape,31,28,26
-2026-08-28,King County,rape,31,28,26
-2026-09-04,King County,rape,31,28,26
-2026-09-11,King County,rape,31,28,26
-2026-09-18,King County,rape,31,28,26
-2026-09-25,King County,rape,31,28,27
-2026-10-02,King County,rape,32,28,27
-2026-10-09,King County,rape,32,28,28
-2026-10-16,King County,rape,32,28,28
-2026-10-23,King County,rape,32,28,28
-2026-10-30,King County,rape,32,28,28
-2026-11-06,King County,rape,32,28,28
-2026-11-13,King County,rape,32,28,28
-2026-11-20,King County,rape,32,28,28
-2026-11-27,King County,rape,32,28,28
-2026-12-04,King County,rape,32,28,28
-2026-12-11,King County,rape,32,28,28
-2026-12-18,King County,rape,32,28,28
-2026-12-25,King County,rape,32,28,28
-2026-07-10,King County,fraud,545,504,448
-2026-07-17,King County,fraud,554,505,452
-2026-07-24,King County,fraud,559,505,455
-2026-07-31,King County,fraud,561,505,460
-2026-08-07,King County,fraud,566,505,462
-2026-08-14,King County,fraud,567,505,465
-2026-08-21,King County,fraud,567,505,466
-2026-08-28,King County,fraud,569,505,467
-2026-09-04,King County,fraud,570,505,469
-2026-09-11,King County,fraud,570,505,472
-2026-09-18,King County,fraud,571,506,473
-2026-09-25,King County,fraud,572,506,477
-2026-10-02,King County,fraud,575,506,478
-2026-10-09,King County,fraud,577,506,480
-2026-10-16,King County,fraud,577,506,483
-2026-10-23,King County,fraud,580,506,485
-2026-10-30,King County,fraud,582,506,485
-2026-11-06,King County,fraud,584,506,487
-2026-11-13,King County,fraud,584,507,487
-2026-11-20,King County,fraud,584,507,487
-2026-11-27,King County,fraud,585,507,488
-2026-12-04,King County,fraud,585,508,488
-2026-12-11,King County,fraud,586,508,488
-2026-12-18,King County,fraud,587,509,489
-2026-12-25,King County,fraud,587,510,489
-2026-07-10,King County,robbery,89,119,119
-2026-07-17,King County,robbery,89,119,119
-2026-07-24,King County,robbery,90,119,119
-2026-07-31,King County,robbery,90,119,119
-2026-08-07,King County,robbery,90,119,119
-2026-08-14,King County,robbery,90,119,119
-2026-08-21,King County,robbery,90,119,119
-2026-08-28,King County,robbery,90,119,119
-2026-09-04,King County,robbery,90,119,119
-2026-09-11,King County,robbery,90,119,119
-2026-09-18,King County,robbery,90,119,119
-2026-09-25,King County,robbery,90,119,119
-2026-10-02,King County,robbery,90,119,119
-2026-10-09,King County,robbery,90,119,119
-2026-10-16,King County,robbery,90,119,119
-2026-10-23,King County,robbery,90,119,119
-2026-10-30,King County,robbery,90,119,119
-2026-11-06,King County,robbery,90,119,119
-2026-11-13,King County,robbery,90,119,119
-2026-11-20,King County,robbery,90,119,119
-2026-11-27,King County,robbery,90,119,119
-2026-12-04,King County,robbery,90,119,119
-2026-12-11,King County,robbery,90,119,119
-2026-12-18,King County,robbery,90,119,119
-2026-12-25,King County,robbery,90,119,119
-2026-07-10,Richmond,rape,42,45,39
-2026-07-17,Richmond,rape,42,45,39
-2026-07-24,Richmond,rape,42,45,39
-2026-07-31,Richmond,rape,42,45,39
-2026-08-07,Richmond,rape,42,45,39
-2026-08-14,Richmond,rape,42,45,39
-2026-08-21,Richmond,rape,42,45,39
-2026-08-28,Richmond,rape,42,45,40
-2026-09-04,Richmond,rape,42,45,40
-2026-09-11,Richmond,rape,42,45,40
-2026-09-18,Richmond,rape,42,45,40
-2026-09-25,Richmond,rape,42,45,40
-2026-10-02,Richmond,rape,42,45,40
-2026-10-09,Richmond,rape,42,45,40
-2026-10-16,Richmond,rape,42,45,40
-2026-10-23,Richmond,rape,42,45,41
-2026-10-30,Richmond,rape,42,45,41
-2026-11-06,Richmond,rape,42,45,41
-2026-11-13,Richmond,rape,42,45,41
-2026-11-20,Richmond,rape,42,45,41
-2026-11-27,Richmond,rape,42,45,41
-2026-12-04,Richmond,rape,42,45,41
-2026-12-11,Richmond,rape,42,45,41
-2026-12-18,Richmond,rape,42,45,41
-2026-12-25,Richmond,rape,42,45,41
-2026-07-10,Richmond,fraud,116,140,133
-2026-07-17,Richmond,fraud,117,140,134
-2026-07-24,Richmond,fraud,117,140,134
-2026-07-31,Richmond,fraud,117,140,135
-2026-08-07,Richmond,fraud,118,140,135
-2026-08-14,Richmond,fraud,118,140,137
-2026-08-21,Richmond,fraud,118,140,137
-2026-08-28,Richmond,fraud,119,140,137
-2026-09-04,Richmond,fraud,119,140,137
-2026-09-11,Richmond,fraud,120,140,138
-2026-09-18,Richmond,fraud,120,140,138
-2026-09-25,Richmond,fraud,120,140,139
-2026-10-02,Richmond,fraud,121,140,139
-2026-10-09,Richmond,fraud,122,140,139
-2026-10-16,Richmond,fraud,122,140,139
-2026-10-23,Richmond,fraud,122,140,139
-2026-10-30,Richmond,fraud,122,140,139
-2026-11-06,Richmond,fraud,122,140,139
-2026-11-13,Richmond,fraud,122,140,139
-2026-11-20,Richmond,fraud,122,140,139
-2026-11-27,Richmond,fraud,122,140,139
-2026-12-04,Richmond,fraud,122,140,139
-2026-12-11,Richmond,fraud,123,140,139
-2026-12-18,Richmond,fraud,123,140,139
-2026-12-25,Richmond,fraud,123,140,139
-2026-07-10,Richmond,robbery,101,160,160
-2026-07-17,Richmond,robbery,101,160,160
-2026-07-24,Richmond,robbery,101,160,160
-2026-07-31,Richmond,robbery,101,160,160
-2026-08-07,Richmond,robbery,101,160,160
-2026-08-14,Richmond,robbery,101,160,160
-2026-08-21,Richmond,robbery,101,160,160
-2026-08-28,Richmond,robbery,101,160,160
-2026-09-04,Richmond,robbery,101,160,160
-2026-09-11,Richmond,robbery,101,160,160
-2026-09-18,Richmond,robbery,101,160,160
-2026-09-25,Richmond,robbery,101,160,160
-2026-10-02,Richmond,robbery,101,160,160
-2026-10-09,Richmond,robbery,101,160,160
-2026-10-16,Richmond,robbery,101,160,160
-2026-10-23,Richmond,robbery,101,160,160
-2026-10-30,Richmond,robbery,101,160,160
-2026-11-06,Richmond,robbery,101,160,160
-2026-11-13,Richmond,robbery,101,160,160
-2026-11-20,Richmond,robbery,101,160,160
-2026-11-27,Richmond,robbery,101,160,160
-2026-12-04,Richmond,robbery,101,160,160
-2026-12-11,Richmond,robbery,101,160,160
-2026-12-18,Richmond,robbery,101,160,160
-2026-12-25,Richmond,robbery,101,160,160
-2026-07-10,Cambridge,fraud,182,224,205
-2026-07-17,Cambridge,fraud,185,224,206
-2026-07-24,Cambridge,fraud,186,225,208
-2026-07-31,Cambridge,fraud,188,225,209
-2026-08-07,Cambridge,fraud,189,225,209
-2026-08-14,Cambridge,fraud,190,225,210
-2026-08-21,Cambridge,fraud,191,225,211
-2026-08-28,Cambridge,fraud,192,225,212
-2026-09-04,Cambridge,fraud,193,225,213
-2026-09-11,Cambridge,fraud,193,225,213
-2026-09-18,Cambridge,fraud,193,225,213
-2026-09-25,Cambridge,fraud,195,225,214
-2026-10-02,Cambridge,fraud,196,225,215
-2026-10-09,Cambridge,fraud,196,226,215
-2026-10-16,Cambridge,fraud,197,226,215
-2026-10-23,Cambridge,fraud,197,226,215
-2026-10-30,Cambridge,fraud,197,226,216
-2026-11-06,Cambridge,fraud,197,226,216
-2026-11-13,Cambridge,fraud,197,226,218
-2026-11-20,Cambridge,fraud,197,226,218
-2026-11-27,Cambridge,fraud,197,226,218
-2026-12-04,Cambridge,fraud,197,226,218
-2026-12-11,Cambridge,fraud,197,226,218
-2026-12-18,Cambridge,fraud,197,226,218
-2026-12-25,Cambridge,fraud,197,226,218
+as_of,place,portal,crime,this_year,last_year,last_year_then
+2026-07-10,New York,Socrata,rape,784,911,760
+2026-07-17,New York,Socrata,rape,796,913,769
+2026-07-24,New York,Socrata,rape,806,915,780
+2026-07-31,New York,Socrata,rape,811,915,790
+2026-08-07,New York,Socrata,rape,816,915,791
+2026-08-14,New York,Socrata,rape,821,915,795
+2026-08-21,New York,Socrata,rape,824,916,801
+2026-08-28,New York,Socrata,rape,828,917,805
+2026-09-04,New York,Socrata,rape,831,918,812
+2026-09-11,New York,Socrata,rape,835,918,815
+2026-09-18,New York,Socrata,rape,838,919,821
+2026-09-25,New York,Socrata,rape,840,920,824
+2026-10-02,New York,Socrata,rape,841,921,825
+2026-10-09,New York,Socrata,rape,841,921,825
+2026-10-16,New York,Socrata,rape,841,921,825
+2026-10-23,New York,Socrata,rape,841,921,825
+2026-10-30,New York,Socrata,rape,841,921,825
+2026-11-06,New York,Socrata,rape,841,921,825
+2026-11-13,New York,Socrata,rape,841,921,825
+2026-11-20,New York,Socrata,rape,841,921,825
+2026-11-27,New York,Socrata,rape,841,921,825
+2026-12-04,New York,Socrata,rape,841,921,825
+2026-12-11,New York,Socrata,rape,841,921,825
+2026-12-18,New York,Socrata,rape,841,921,825
+2026-12-25,New York,Socrata,rape,841,921,825
+2026-07-10,New York,Socrata,fraud,3623,4164,3808
+2026-07-17,New York,Socrata,fraud,3677,4167,3849
+2026-07-24,New York,Socrata,fraud,3709,4169,3868
+2026-07-31,New York,Socrata,fraud,3734,4170,3893
+2026-08-07,New York,Socrata,fraud,3756,4173,3921
+2026-08-14,New York,Socrata,fraud,3776,4174,3941
+2026-08-21,New York,Socrata,fraud,3797,4176,3952
+2026-08-28,New York,Socrata,fraud,3818,4178,3963
+2026-09-04,New York,Socrata,fraud,3836,4178,3974
+2026-09-11,New York,Socrata,fraud,3850,4181,3982
+2026-09-18,New York,Socrata,fraud,3858,4186,3992
+2026-09-25,New York,Socrata,fraud,3878,4188,4003
+2026-10-02,New York,Socrata,fraud,3882,4189,4007
+2026-10-09,New York,Socrata,fraud,3882,4189,4007
+2026-10-16,New York,Socrata,fraud,3882,4189,4007
+2026-10-23,New York,Socrata,fraud,3882,4189,4007
+2026-10-30,New York,Socrata,fraud,3882,4189,4007
+2026-11-06,New York,Socrata,fraud,3882,4189,4007
+2026-11-13,New York,Socrata,fraud,3882,4189,4007
+2026-11-20,New York,Socrata,fraud,3882,4189,4007
+2026-11-27,New York,Socrata,fraud,3882,4189,4007
+2026-12-04,New York,Socrata,fraud,3882,4189,4007
+2026-12-11,New York,Socrata,fraud,3882,4189,4007
+2026-12-18,New York,Socrata,fraud,3882,4189,4007
+2026-12-25,New York,Socrata,fraud,3882,4189,4007
+2026-07-10,New York,Socrata,robbery,6407,7247,7220
+2026-07-17,New York,Socrata,robbery,6409,7247,7223
+2026-07-24,New York,Socrata,robbery,6410,7247,7225
+2026-07-31,New York,Socrata,robbery,6411,7247,7227
+2026-08-07,New York,Socrata,robbery,6412,7247,7230
+2026-08-14,New York,Socrata,robbery,6414,7247,7230
+2026-08-21,New York,Socrata,robbery,6414,7247,7232
+2026-08-28,New York,Socrata,robbery,6415,7247,7232
+2026-09-04,New York,Socrata,robbery,6416,7247,7232
+2026-09-11,New York,Socrata,robbery,6416,7247,7232
+2026-09-18,New York,Socrata,robbery,6416,7247,7233
+2026-09-25,New York,Socrata,robbery,6416,7247,7233
+2026-10-02,New York,Socrata,robbery,6416,7247,7233
+2026-10-09,New York,Socrata,robbery,6416,7247,7233
+2026-10-16,New York,Socrata,robbery,6416,7247,7233
+2026-10-23,New York,Socrata,robbery,6416,7247,7233
+2026-10-30,New York,Socrata,robbery,6416,7247,7233
+2026-11-06,New York,Socrata,robbery,6416,7247,7233
+2026-11-13,New York,Socrata,robbery,6416,7247,7233
+2026-11-20,New York,Socrata,robbery,6416,7247,7233
+2026-11-27,New York,Socrata,robbery,6416,7247,7233
+2026-12-04,New York,Socrata,robbery,6416,7247,7233
+2026-12-11,New York,Socrata,robbery,6416,7247,7233
+2026-12-18,New York,Socrata,robbery,6416,7247,7233
+2026-12-25,New York,Socrata,robbery,6416,7247,7233
+2026-07-10,Los Angeles,Socrata,rape,589,643,558
+2026-07-17,Los Angeles,Socrata,rape,595,644,561
+2026-07-24,Los Angeles,Socrata,rape,603,644,561
+2026-07-31,Los Angeles,Socrata,rape,608,647,566
+2026-08-07,Los Angeles,Socrata,rape,611,649,571
+2026-08-14,Los Angeles,Socrata,rape,616,649,576
+2026-08-21,Los Angeles,Socrata,rape,617,649,580
+2026-08-28,Los Angeles,Socrata,rape,618,649,582
+2026-09-04,Los Angeles,Socrata,rape,618,650,584
+2026-09-11,Los Angeles,Socrata,rape,619,650,584
+2026-09-18,Los Angeles,Socrata,rape,621,650,590
+2026-09-25,Los Angeles,Socrata,rape,624,651,590
+2026-10-02,Los Angeles,Socrata,rape,626,652,591
+2026-10-09,Los Angeles,Socrata,rape,627,653,594
+2026-10-16,Los Angeles,Socrata,rape,627,653,596
+2026-10-23,Los Angeles,Socrata,rape,634,654,597
+2026-10-30,Los Angeles,Socrata,rape,636,654,601
+2026-11-06,Los Angeles,Socrata,rape,639,655,603
+2026-11-13,Los Angeles,Socrata,rape,642,655,604
+2026-11-20,Los Angeles,Socrata,rape,643,655,605
+2026-11-27,Los Angeles,Socrata,rape,643,656,608
+2026-12-04,Los Angeles,Socrata,rape,645,657,608
+2026-12-11,Los Angeles,Socrata,rape,646,657,608
+2026-12-18,Los Angeles,Socrata,rape,646,657,609
+2026-12-25,Los Angeles,Socrata,rape,646,657,609
+2026-07-10,Los Angeles,Socrata,fraud,4000,4706,3700
+2026-07-17,Los Angeles,Socrata,fraud,4071,4710,3770
+2026-07-24,Los Angeles,Socrata,fraud,4128,4713,3812
+2026-07-31,Los Angeles,Socrata,fraud,4172,4721,3860
+2026-08-07,Los Angeles,Socrata,fraud,4201,4728,3904
+2026-08-14,Los Angeles,Socrata,fraud,4230,4737,3934
+2026-08-21,Los Angeles,Socrata,fraud,4257,4747,3958
+2026-08-28,Los Angeles,Socrata,fraud,4280,4750,3980
+2026-09-04,Los Angeles,Socrata,fraud,4308,4754,3997
+2026-09-11,Los Angeles,Socrata,fraud,4329,4758,4014
+2026-09-18,Los Angeles,Socrata,fraud,4360,4763,4036
+2026-09-25,Los Angeles,Socrata,fraud,4375,4766,4058
+2026-10-02,Los Angeles,Socrata,fraud,4395,4770,4079
+2026-10-09,Los Angeles,Socrata,fraud,4413,4780,4096
+2026-10-16,Los Angeles,Socrata,fraud,4433,4783,4108
+2026-10-23,Los Angeles,Socrata,fraud,4453,4786,4133
+2026-10-30,Los Angeles,Socrata,fraud,4473,4791,4156
+2026-11-06,Los Angeles,Socrata,fraud,4497,4794,4173
+2026-11-13,Los Angeles,Socrata,fraud,4507,4801,4198
+2026-11-20,Los Angeles,Socrata,fraud,4524,4806,4214
+2026-11-27,Los Angeles,Socrata,fraud,4532,4811,4225
+2026-12-04,Los Angeles,Socrata,fraud,4539,4815,4240
+2026-12-11,Los Angeles,Socrata,fraud,4550,4817,4256
+2026-12-18,Los Angeles,Socrata,fraud,4554,4818,4268
+2026-12-25,Los Angeles,Socrata,fraud,4555,4818,4268
+2026-07-10,Los Angeles,Socrata,robbery,3389,3541,3513
+2026-07-17,Los Angeles,Socrata,robbery,3393,3541,3516
+2026-07-24,Los Angeles,Socrata,robbery,3397,3541,3517
+2026-07-31,Los Angeles,Socrata,robbery,3398,3541,3518
+2026-08-07,Los Angeles,Socrata,robbery,3399,3541,3519
+2026-08-14,Los Angeles,Socrata,robbery,3400,3541,3519
+2026-08-21,Los Angeles,Socrata,robbery,3402,3541,3520
+2026-08-28,Los Angeles,Socrata,robbery,3402,3541,3521
+2026-09-04,Los Angeles,Socrata,robbery,3402,3541,3521
+2026-09-11,Los Angeles,Socrata,robbery,3402,3541,3524
+2026-09-18,Los Angeles,Socrata,robbery,3403,3541,3524
+2026-09-25,Los Angeles,Socrata,robbery,3404,3541,3524
+2026-10-02,Los Angeles,Socrata,robbery,3404,3541,3524
+2026-10-09,Los Angeles,Socrata,robbery,3405,3541,3525
+2026-10-16,Los Angeles,Socrata,robbery,3405,3541,3525
+2026-10-23,Los Angeles,Socrata,robbery,3405,3541,3526
+2026-10-30,Los Angeles,Socrata,robbery,3405,3541,3526
+2026-11-06,Los Angeles,Socrata,robbery,3406,3541,3526
+2026-11-13,Los Angeles,Socrata,robbery,3407,3541,3526
+2026-11-20,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-11-27,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-12-04,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-12-11,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-12-18,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-12-25,Los Angeles,Socrata,robbery,3409,3541,3526
+2026-07-10,Chicago,Socrata,rape,793,825,762
+2026-07-17,Chicago,Socrata,rape,799,825,768
+2026-07-24,Chicago,Socrata,rape,802,825,771
+2026-07-31,Chicago,Socrata,rape,803,825,779
+2026-08-07,Chicago,Socrata,rape,804,825,783
+2026-08-14,Chicago,Socrata,rape,804,825,784
+2026-08-21,Chicago,Socrata,rape,807,825,787
+2026-08-28,Chicago,Socrata,rape,809,825,793
+2026-09-04,Chicago,Socrata,rape,809,825,793
+2026-09-11,Chicago,Socrata,rape,880,901,872
+2026-09-18,Chicago,Socrata,rape,883,901,875
+2026-09-25,Chicago,Socrata,rape,883,901,876
+2026-10-02,Chicago,Socrata,rape,884,902,876
+2026-10-09,Chicago,Socrata,rape,886,902,877
+2026-10-16,Chicago,Socrata,rape,887,902,878
+2026-10-23,Chicago,Socrata,rape,888,902,879
+2026-10-30,Chicago,Socrata,rape,890,902,879
+2026-11-06,Chicago,Socrata,rape,892,903,879
+2026-11-13,Chicago,Socrata,rape,892,904,880
+2026-11-20,Chicago,Socrata,rape,896,905,882
+2026-11-27,Chicago,Socrata,rape,899,905,883
+2026-12-04,Chicago,Socrata,rape,902,906,884
+2026-12-11,Chicago,Socrata,rape,907,907,885
+2026-12-18,Chicago,Socrata,rape,908,908,886
+2026-12-25,Chicago,Socrata,rape,908,909,888
+2026-07-10,Chicago,Socrata,fraud,6326,7792,6892
+2026-07-17,Chicago,Socrata,fraud,6405,7801,6979
+2026-07-24,Chicago,Socrata,fraud,6477,7803,7040
+2026-07-31,Chicago,Socrata,fraud,6534,7812,7105
+2026-08-07,Chicago,Socrata,fraud,6565,7814,7161
+2026-08-14,Chicago,Socrata,fraud,6606,7816,7216
+2026-08-21,Chicago,Socrata,fraud,6632,7818,7256
+2026-08-28,Chicago,Socrata,fraud,6658,7820,7288
+2026-09-04,Chicago,Socrata,fraud,6719,7827,7308
+2026-09-11,Chicago,Socrata,fraud,6757,7841,7324
+2026-09-18,Chicago,Socrata,fraud,6779,7850,7346
+2026-09-25,Chicago,Socrata,fraud,6803,7857,7359
+2026-10-02,Chicago,Socrata,fraud,6821,7864,7380
+2026-10-09,Chicago,Socrata,fraud,6840,7868,7396
+2026-10-16,Chicago,Socrata,fraud,6860,7872,7414
+2026-10-23,Chicago,Socrata,fraud,6880,7879,7423
+2026-10-30,Chicago,Socrata,fraud,6891,7882,7434
+2026-11-06,Chicago,Socrata,fraud,6911,7883,7449
+2026-11-13,Chicago,Socrata,fraud,6925,7884,7463
+2026-11-20,Chicago,Socrata,fraud,6938,7886,7477
+2026-11-27,Chicago,Socrata,fraud,6949,7892,7485
+2026-12-04,Chicago,Socrata,fraud,6963,7894,7497
+2026-12-11,Chicago,Socrata,fraud,6976,7896,7508
+2026-12-18,Chicago,Socrata,fraud,6984,7898,7516
+2026-12-25,Chicago,Socrata,fraud,6998,7899,7527
+2026-07-10,Chicago,Socrata,robbery,2150,2959,2956
+2026-07-17,Chicago,Socrata,robbery,2151,2959,2956
+2026-07-24,Chicago,Socrata,robbery,2151,2960,2956
+2026-07-31,Chicago,Socrata,robbery,2151,2960,2956
+2026-08-07,Chicago,Socrata,robbery,2151,2960,2956
+2026-08-14,Chicago,Socrata,robbery,2151,2960,2957
+2026-08-21,Chicago,Socrata,robbery,2152,2960,2957
+2026-08-28,Chicago,Socrata,robbery,2153,2960,2957
+2026-09-04,Chicago,Socrata,robbery,2153,2960,2958
+2026-09-11,Chicago,Socrata,robbery,2157,2965,2958
+2026-09-18,Chicago,Socrata,robbery,2157,2965,2958
+2026-09-25,Chicago,Socrata,robbery,2157,2965,2958
+2026-10-02,Chicago,Socrata,robbery,2157,2965,2959
+2026-10-09,Chicago,Socrata,robbery,2157,2966,2959
+2026-10-16,Chicago,Socrata,robbery,2157,2966,2959
+2026-10-23,Chicago,Socrata,robbery,2157,2966,2959
+2026-10-30,Chicago,Socrata,robbery,2157,2966,2959
+2026-11-06,Chicago,Socrata,robbery,2157,2966,2959
+2026-11-13,Chicago,Socrata,robbery,2157,2966,2959
+2026-11-20,Chicago,Socrata,robbery,2157,2966,2959
+2026-11-27,Chicago,Socrata,robbery,2158,2966,2959
+2026-12-04,Chicago,Socrata,robbery,2158,2966,2959
+2026-12-11,Chicago,Socrata,robbery,2158,2966,2959
+2026-12-18,Chicago,Socrata,robbery,2158,2966,2959
+2026-12-25,Chicago,Socrata,robbery,2158,2966,2959
+2026-07-10,Dallas,Socrata,fraud,1212,1168,1046
+2026-07-17,Dallas,Socrata,fraud,1217,1168,1063
+2026-07-24,Dallas,Socrata,fraud,1228,1168,1076
+2026-07-31,Dallas,Socrata,fraud,1238,1168,1084
+2026-08-07,Dallas,Socrata,fraud,1244,1168,1094
+2026-08-14,Dallas,Socrata,fraud,1248,1168,1101
+2026-08-21,Dallas,Socrata,fraud,1252,1168,1111
+2026-08-28,Dallas,Socrata,fraud,1256,1168,1113
+2026-09-04,Dallas,Socrata,fraud,1260,1168,1115
+2026-09-11,Dallas,Socrata,fraud,1261,1169,1119
+2026-09-18,Dallas,Socrata,fraud,1262,1169,1123
+2026-09-25,Dallas,Socrata,fraud,1265,1169,1129
+2026-10-02,Dallas,Socrata,fraud,1271,1169,1132
+2026-10-09,Dallas,Socrata,fraud,1271,1170,1133
+2026-10-16,Dallas,Socrata,fraud,1275,1170,1134
+2026-10-23,Dallas,Socrata,fraud,1278,1171,1134
+2026-10-30,Dallas,Socrata,fraud,1279,1171,1138
+2026-11-06,Dallas,Socrata,fraud,1281,1171,1138
+2026-11-13,Dallas,Socrata,fraud,1281,1172,1140
+2026-11-20,Dallas,Socrata,fraud,1284,1172,1142
+2026-11-27,Dallas,Socrata,fraud,1285,1172,1144
+2026-12-04,Dallas,Socrata,fraud,1285,1172,1144
+2026-12-11,Dallas,Socrata,fraud,1289,1172,1145
+2026-12-18,Dallas,Socrata,fraud,1289,1173,1145
+2026-12-25,Dallas,Socrata,fraud,1289,1173,1145
+2026-07-10,Dallas,Socrata,robbery,725,1015,1015
+2026-07-17,Dallas,Socrata,robbery,725,1015,1015
+2026-07-24,Dallas,Socrata,robbery,725,1015,1015
+2026-07-31,Dallas,Socrata,robbery,725,1015,1015
+2026-08-07,Dallas,Socrata,robbery,725,1015,1015
+2026-08-14,Dallas,Socrata,robbery,725,1015,1015
+2026-08-21,Dallas,Socrata,robbery,725,1015,1015
+2026-08-28,Dallas,Socrata,robbery,725,1015,1015
+2026-09-04,Dallas,Socrata,robbery,725,1015,1015
+2026-09-11,Dallas,Socrata,robbery,725,1015,1015
+2026-09-18,Dallas,Socrata,robbery,725,1015,1015
+2026-09-25,Dallas,Socrata,robbery,725,1015,1015
+2026-10-02,Dallas,Socrata,robbery,725,1015,1015
+2026-10-09,Dallas,Socrata,robbery,725,1015,1015
+2026-10-16,Dallas,Socrata,robbery,725,1015,1015
+2026-10-23,Dallas,Socrata,robbery,725,1015,1015
+2026-10-30,Dallas,Socrata,robbery,725,1015,1015
+2026-11-06,Dallas,Socrata,robbery,725,1015,1015
+2026-11-13,Dallas,Socrata,robbery,725,1015,1015
+2026-11-20,Dallas,Socrata,robbery,725,1015,1015
+2026-11-27,Dallas,Socrata,robbery,725,1015,1015
+2026-12-04,Dallas,Socrata,robbery,725,1015,1015
+2026-12-11,Dallas,Socrata,robbery,725,1015,1015
+2026-12-18,Dallas,Socrata,robbery,725,1015,1015
+2026-12-25,Dallas,Socrata,robbery,725,1015,1015
+2026-07-10,Austin,Socrata,rape,307,313,290
+2026-07-17,Austin,Socrata,rape,309,313,290
+2026-07-24,Austin,Socrata,rape,311,313,293
+2026-07-31,Austin,Socrata,rape,312,314,294
+2026-08-07,Austin,Socrata,rape,314,314,296
+2026-08-14,Austin,Socrata,rape,314,314,298
+2026-08-21,Austin,Socrata,rape,314,315,300
+2026-08-28,Austin,Socrata,rape,315,315,300
+2026-09-04,Austin,Socrata,rape,315,315,300
+2026-09-11,Austin,Socrata,rape,315,315,301
+2026-09-18,Austin,Socrata,rape,316,315,301
+2026-09-25,Austin,Socrata,rape,317,315,302
+2026-10-02,Austin,Socrata,rape,317,317,303
+2026-10-09,Austin,Socrata,rape,318,317,303
+2026-10-16,Austin,Socrata,rape,318,317,304
+2026-10-23,Austin,Socrata,rape,319,317,304
+2026-10-30,Austin,Socrata,rape,319,317,305
+2026-11-06,Austin,Socrata,rape,319,317,306
+2026-11-13,Austin,Socrata,rape,322,317,306
+2026-11-20,Austin,Socrata,rape,322,317,306
+2026-11-27,Austin,Socrata,rape,324,317,306
+2026-12-04,Austin,Socrata,rape,324,319,307
+2026-12-11,Austin,Socrata,rape,324,320,307
+2026-12-18,Austin,Socrata,rape,324,320,307
+2026-12-25,Austin,Socrata,rape,324,320,307
+2026-07-10,Austin,Socrata,fraud,1186,1479,1239
+2026-07-17,Austin,Socrata,fraud,1211,1479,1261
+2026-07-24,Austin,Socrata,fraud,1231,1479,1276
+2026-07-31,Austin,Socrata,fraud,1250,1480,1286
+2026-08-07,Austin,Socrata,fraud,1266,1481,1295
+2026-08-14,Austin,Socrata,fraud,1273,1484,1303
+2026-08-21,Austin,Socrata,fraud,1286,1485,1308
+2026-08-28,Austin,Socrata,fraud,1292,1487,1315
+2026-09-04,Austin,Socrata,fraud,1302,1490,1320
+2026-09-11,Austin,Socrata,fraud,1306,1491,1330
+2026-09-18,Austin,Socrata,fraud,1312,1496,1336
+2026-09-25,Austin,Socrata,fraud,1317,1496,1343
+2026-10-02,Austin,Socrata,fraud,1321,1498,1349
+2026-10-09,Austin,Socrata,fraud,1323,1498,1353
+2026-10-16,Austin,Socrata,fraud,1327,1500,1357
+2026-10-23,Austin,Socrata,fraud,1331,1501,1361
+2026-10-30,Austin,Socrata,fraud,1339,1502,1364
+2026-11-06,Austin,Socrata,fraud,1341,1504,1367
+2026-11-13,Austin,Socrata,fraud,1347,1504,1374
+2026-11-20,Austin,Socrata,fraud,1347,1505,1380
+2026-11-27,Austin,Socrata,fraud,1350,1507,1384
+2026-12-04,Austin,Socrata,fraud,1354,1507,1388
+2026-12-11,Austin,Socrata,fraud,1358,1508,1394
+2026-12-18,Austin,Socrata,fraud,1361,1512,1398
+2026-12-25,Austin,Socrata,fraud,1361,1512,1398
+2026-07-10,Austin,Socrata,robbery,358,394,393
+2026-07-17,Austin,Socrata,robbery,359,394,393
+2026-07-24,Austin,Socrata,robbery,359,394,394
+2026-07-31,Austin,Socrata,robbery,359,394,394
+2026-08-07,Austin,Socrata,robbery,360,394,394
+2026-08-14,Austin,Socrata,robbery,360,394,394
+2026-08-21,Austin,Socrata,robbery,360,394,394
+2026-08-28,Austin,Socrata,robbery,360,394,394
+2026-09-04,Austin,Socrata,robbery,360,394,394
+2026-09-11,Austin,Socrata,robbery,360,394,394
+2026-09-18,Austin,Socrata,robbery,360,394,394
+2026-09-25,Austin,Socrata,robbery,360,394,394
+2026-10-02,Austin,Socrata,robbery,360,394,394
+2026-10-09,Austin,Socrata,robbery,361,394,394
+2026-10-16,Austin,Socrata,robbery,362,394,394
+2026-10-23,Austin,Socrata,robbery,362,394,394
+2026-10-30,Austin,Socrata,robbery,362,394,394
+2026-11-06,Austin,Socrata,robbery,362,394,394
+2026-11-13,Austin,Socrata,robbery,362,394,394
+2026-11-20,Austin,Socrata,robbery,362,394,394
+2026-11-27,Austin,Socrata,robbery,362,394,394
+2026-12-04,Austin,Socrata,robbery,362,394,394
+2026-12-11,Austin,Socrata,robbery,362,394,394
+2026-12-18,Austin,Socrata,robbery,362,394,394
+2026-12-25,Austin,Socrata,robbery,362,394,394
+2026-07-10,San Francisco,Socrata,fraud,1584,1699,1431
+2026-07-17,San Francisco,Socrata,fraud,1599,1700,1454
+2026-07-24,San Francisco,Socrata,fraud,1617,1701,1478
+2026-07-31,San Francisco,Socrata,fraud,1633,1703,1495
+2026-08-07,San Francisco,Socrata,fraud,1645,1703,1519
+2026-08-14,San Francisco,Socrata,fraud,1657,1704,1529
+2026-08-21,San Francisco,Socrata,fraud,1667,1704,1539
+2026-08-28,San Francisco,Socrata,fraud,1675,1705,1547
+2026-09-04,San Francisco,Socrata,fraud,1680,1708,1557
+2026-09-11,San Francisco,Socrata,fraud,1684,1709,1566
+2026-09-18,San Francisco,Socrata,fraud,1693,1711,1575
+2026-09-25,San Francisco,Socrata,fraud,1700,1712,1581
+2026-10-02,San Francisco,Socrata,fraud,1712,1715,1584
+2026-10-09,San Francisco,Socrata,fraud,1715,1715,1587
+2026-10-16,San Francisco,Socrata,fraud,1721,1716,1590
+2026-10-23,San Francisco,Socrata,fraud,1725,1716,1593
+2026-10-30,San Francisco,Socrata,fraud,1737,1717,1594
+2026-11-06,San Francisco,Socrata,fraud,1741,1720,1599
+2026-11-13,San Francisco,Socrata,fraud,1744,1722,1605
+2026-11-20,San Francisco,Socrata,fraud,1746,1723,1607
+2026-11-27,San Francisco,Socrata,fraud,1748,1723,1610
+2026-12-04,San Francisco,Socrata,fraud,1756,1723,1615
+2026-12-11,San Francisco,Socrata,fraud,1761,1723,1620
+2026-12-18,San Francisco,Socrata,fraud,1763,1725,1626
+2026-12-25,San Francisco,Socrata,fraud,1763,1725,1629
+2026-07-10,San Francisco,Socrata,robbery,740,935,917
+2026-07-17,San Francisco,Socrata,robbery,743,935,917
+2026-07-24,San Francisco,Socrata,robbery,745,935,917
+2026-07-31,San Francisco,Socrata,robbery,746,935,917
+2026-08-07,San Francisco,Socrata,robbery,746,935,917
+2026-08-14,San Francisco,Socrata,robbery,746,935,917
+2026-08-21,San Francisco,Socrata,robbery,746,935,918
+2026-08-28,San Francisco,Socrata,robbery,747,935,918
+2026-09-04,San Francisco,Socrata,robbery,747,935,918
+2026-09-11,San Francisco,Socrata,robbery,747,935,918
+2026-09-18,San Francisco,Socrata,robbery,747,935,919
+2026-09-25,San Francisco,Socrata,robbery,748,935,919
+2026-10-02,San Francisco,Socrata,robbery,748,935,919
+2026-10-09,San Francisco,Socrata,robbery,748,935,920
+2026-10-16,San Francisco,Socrata,robbery,748,935,920
+2026-10-23,San Francisco,Socrata,robbery,748,935,920
+2026-10-30,San Francisco,Socrata,robbery,748,935,920
+2026-11-06,San Francisco,Socrata,robbery,748,936,920
+2026-11-13,San Francisco,Socrata,robbery,748,936,920
+2026-11-20,San Francisco,Socrata,robbery,748,936,920
+2026-11-27,San Francisco,Socrata,robbery,748,936,920
+2026-12-04,San Francisco,Socrata,robbery,748,936,920
+2026-12-11,San Francisco,Socrata,robbery,748,936,920
+2026-12-18,San Francisco,Socrata,robbery,748,936,920
+2026-12-25,San Francisco,Socrata,robbery,748,936,921
+2026-07-10,Seattle,Socrata,rape,213,200,178
+2026-07-17,Seattle,Socrata,rape,213,200,184
+2026-07-24,Seattle,Socrata,rape,214,200,185
+2026-07-31,Seattle,Socrata,rape,216,200,185
+2026-08-07,Seattle,Socrata,rape,219,200,186
+2026-08-14,Seattle,Socrata,rape,219,200,187
+2026-08-21,Seattle,Socrata,rape,220,200,189
+2026-08-28,Seattle,Socrata,rape,220,200,189
+2026-09-04,Seattle,Socrata,rape,221,200,189
+2026-09-11,Seattle,Socrata,rape,222,200,190
+2026-09-18,Seattle,Socrata,rape,223,200,190
+2026-09-25,Seattle,Socrata,rape,223,201,190
+2026-10-02,Seattle,Socrata,rape,224,201,190
+2026-10-09,Seattle,Socrata,rape,226,201,190
+2026-10-16,Seattle,Socrata,rape,227,201,191
+2026-10-23,Seattle,Socrata,rape,228,201,192
+2026-10-30,Seattle,Socrata,rape,229,202,193
+2026-11-06,Seattle,Socrata,rape,229,202,193
+2026-11-13,Seattle,Socrata,rape,229,203,193
+2026-11-20,Seattle,Socrata,rape,229,203,194
+2026-11-27,Seattle,Socrata,rape,229,203,194
+2026-12-04,Seattle,Socrata,rape,231,203,195
+2026-12-11,Seattle,Socrata,rape,232,203,195
+2026-12-18,Seattle,Socrata,rape,233,203,195
+2026-12-25,Seattle,Socrata,rape,234,203,195
+2026-07-10,Seattle,Socrata,fraud,1307,1395,1228
+2026-07-17,Seattle,Socrata,fraud,1323,1396,1242
+2026-07-24,Seattle,Socrata,fraud,1339,1397,1252
+2026-07-31,Seattle,Socrata,fraud,1355,1398,1262
+2026-08-07,Seattle,Socrata,fraud,1365,1398,1275
+2026-08-14,Seattle,Socrata,fraud,1370,1399,1280
+2026-08-21,Seattle,Socrata,fraud,1371,1399,1285
+2026-08-28,Seattle,Socrata,fraud,1374,1399,1297
+2026-09-04,Seattle,Socrata,fraud,1384,1400,1302
+2026-09-11,Seattle,Socrata,fraud,1396,1401,1306
+2026-09-18,Seattle,Socrata,fraud,1401,1402,1310
+2026-09-25,Seattle,Socrata,fraud,1409,1404,1313
+2026-10-02,Seattle,Socrata,fraud,1416,1404,1315
+2026-10-09,Seattle,Socrata,fraud,1422,1405,1316
+2026-10-16,Seattle,Socrata,fraud,1430,1405,1320
+2026-10-23,Seattle,Socrata,fraud,1434,1406,1321
+2026-10-30,Seattle,Socrata,fraud,1436,1406,1323
+2026-11-06,Seattle,Socrata,fraud,1442,1407,1326
+2026-11-13,Seattle,Socrata,fraud,1445,1409,1329
+2026-11-20,Seattle,Socrata,fraud,1449,1412,1331
+2026-11-27,Seattle,Socrata,fraud,1452,1414,1332
+2026-12-04,Seattle,Socrata,fraud,1457,1414,1336
+2026-12-11,Seattle,Socrata,fraud,1461,1415,1337
+2026-12-18,Seattle,Socrata,fraud,1467,1415,1338
+2026-12-25,Seattle,Socrata,fraud,1468,1417,1340
+2026-07-10,Seattle,Socrata,robbery,702,674,669
+2026-07-17,Seattle,Socrata,robbery,704,674,670
+2026-07-24,Seattle,Socrata,robbery,705,674,670
+2026-07-31,Seattle,Socrata,robbery,705,674,670
+2026-08-07,Seattle,Socrata,robbery,705,674,671
+2026-08-14,Seattle,Socrata,robbery,705,674,671
+2026-08-21,Seattle,Socrata,robbery,706,674,672
+2026-08-28,Seattle,Socrata,robbery,706,674,672
+2026-09-04,Seattle,Socrata,robbery,706,674,672
+2026-09-11,Seattle,Socrata,robbery,706,674,672
+2026-09-18,Seattle,Socrata,robbery,706,674,673
+2026-09-25,Seattle,Socrata,robbery,706,674,673
+2026-10-02,Seattle,Socrata,robbery,706,674,673
+2026-10-09,Seattle,Socrata,robbery,706,674,673
+2026-10-16,Seattle,Socrata,robbery,706,674,673
+2026-10-23,Seattle,Socrata,robbery,706,674,673
+2026-10-30,Seattle,Socrata,robbery,706,674,673
+2026-11-06,Seattle,Socrata,robbery,706,674,673
+2026-11-13,Seattle,Socrata,robbery,706,674,673
+2026-11-20,Seattle,Socrata,robbery,706,674,673
+2026-11-27,Seattle,Socrata,robbery,706,674,673
+2026-12-04,Seattle,Socrata,robbery,706,674,673
+2026-12-11,Seattle,Socrata,robbery,706,674,673
+2026-12-18,Seattle,Socrata,robbery,706,674,673
+2026-12-25,Seattle,Socrata,robbery,706,674,673
+2026-07-10,Kansas City,Socrata,rape,356,314,283
+2026-07-17,Kansas City,Socrata,rape,360,316,285
+2026-07-24,Kansas City,Socrata,rape,360,316,285
+2026-07-31,Kansas City,Socrata,rape,361,316,288
+2026-08-07,Kansas City,Socrata,rape,361,316,288
+2026-08-14,Kansas City,Socrata,rape,362,316,288
+2026-08-21,Kansas City,Socrata,rape,362,316,290
+2026-08-28,Kansas City,Socrata,rape,362,316,293
+2026-09-04,Kansas City,Socrata,rape,362,316,293
+2026-09-11,Kansas City,Socrata,rape,364,316,295
+2026-09-18,Kansas City,Socrata,rape,378,316,295
+2026-09-25,Kansas City,Socrata,rape,378,316,295
+2026-10-02,Kansas City,Socrata,rape,378,316,295
+2026-10-09,Kansas City,Socrata,rape,378,316,295
+2026-10-16,Kansas City,Socrata,rape,378,316,295
+2026-10-23,Kansas City,Socrata,rape,378,316,297
+2026-10-30,Kansas City,Socrata,rape,378,316,302
+2026-11-06,Kansas City,Socrata,rape,380,316,302
+2026-11-13,Kansas City,Socrata,rape,382,316,302
+2026-11-20,Kansas City,Socrata,rape,382,316,304
+2026-11-27,Kansas City,Socrata,rape,382,316,304
+2026-12-04,Kansas City,Socrata,rape,384,316,304
+2026-12-11,Kansas City,Socrata,rape,389,316,304
+2026-12-18,Kansas City,Socrata,rape,389,316,304
+2026-12-25,Kansas City,Socrata,rape,389,316,304
+2026-07-10,Kansas City,Socrata,fraud,1139,1506,1327
+2026-07-17,Kansas City,Socrata,fraud,1164,1506,1332
+2026-07-24,Kansas City,Socrata,fraud,1174,1506,1347
+2026-07-31,Kansas City,Socrata,fraud,1178,1506,1362
+2026-08-07,Kansas City,Socrata,fraud,1181,1507,1373
+2026-08-14,Kansas City,Socrata,fraud,1194,1508,1381
+2026-08-21,Kansas City,Socrata,fraud,1202,1508,1389
+2026-08-28,Kansas City,Socrata,fraud,1208,1508,1406
+2026-09-04,Kansas City,Socrata,fraud,1212,1508,1408
+2026-09-11,Kansas City,Socrata,fraud,1214,1508,1419
+2026-09-18,Kansas City,Socrata,fraud,1217,1508,1420
+2026-09-25,Kansas City,Socrata,fraud,1218,1508,1430
+2026-10-02,Kansas City,Socrata,fraud,1218,1509,1431
+2026-10-09,Kansas City,Socrata,fraud,1218,1509,1435
+2026-10-16,Kansas City,Socrata,fraud,1220,1510,1441
+2026-10-23,Kansas City,Socrata,fraud,1221,1510,1444
+2026-10-30,Kansas City,Socrata,fraud,1221,1510,1447
+2026-11-06,Kansas City,Socrata,fraud,1229,1510,1450
+2026-11-13,Kansas City,Socrata,fraud,1232,1511,1452
+2026-11-20,Kansas City,Socrata,fraud,1232,1511,1453
+2026-11-27,Kansas City,Socrata,fraud,1232,1512,1454
+2026-12-04,Kansas City,Socrata,fraud,1232,1513,1455
+2026-12-11,Kansas City,Socrata,fraud,1232,1513,1458
+2026-12-18,Kansas City,Socrata,fraud,1232,1518,1460
+2026-12-25,Kansas City,Socrata,fraud,1232,1518,1460
+2026-07-10,Kansas City,Socrata,robbery,1227,1640,1635
+2026-07-17,Kansas City,Socrata,robbery,1229,1640,1635
+2026-07-24,Kansas City,Socrata,robbery,1229,1640,1635
+2026-07-31,Kansas City,Socrata,robbery,1229,1640,1635
+2026-08-07,Kansas City,Socrata,robbery,1229,1640,1635
+2026-08-14,Kansas City,Socrata,robbery,1229,1640,1635
+2026-08-21,Kansas City,Socrata,robbery,1229,1640,1635
+2026-08-28,Kansas City,Socrata,robbery,1229,1640,1635
+2026-09-04,Kansas City,Socrata,robbery,1229,1640,1635
+2026-09-11,Kansas City,Socrata,robbery,1229,1640,1635
+2026-09-18,Kansas City,Socrata,robbery,1229,1640,1635
+2026-09-25,Kansas City,Socrata,robbery,1229,1640,1635
+2026-10-02,Kansas City,Socrata,robbery,1229,1640,1635
+2026-10-09,Kansas City,Socrata,robbery,1229,1640,1635
+2026-10-16,Kansas City,Socrata,robbery,1229,1640,1635
+2026-10-23,Kansas City,Socrata,robbery,1229,1640,1635
+2026-10-30,Kansas City,Socrata,robbery,1229,1640,1635
+2026-11-06,Kansas City,Socrata,robbery,1229,1640,1635
+2026-11-13,Kansas City,Socrata,robbery,1229,1640,1635
+2026-11-20,Kansas City,Socrata,robbery,1229,1640,1635
+2026-11-27,Kansas City,Socrata,robbery,1229,1640,1635
+2026-12-04,Kansas City,Socrata,robbery,1229,1640,1635
+2026-12-11,Kansas City,Socrata,robbery,1229,1640,1635
+2026-12-18,Kansas City,Socrata,robbery,1229,1640,1635
+2026-12-25,Kansas City,Socrata,robbery,1229,1640,1635
+2026-07-10,Mesa,Socrata,rape,102,105,83
+2026-07-17,Mesa,Socrata,rape,102,105,85
+2026-07-24,Mesa,Socrata,rape,102,105,85
+2026-07-31,Mesa,Socrata,rape,102,106,86
+2026-08-07,Mesa,Socrata,rape,103,106,87
+2026-08-14,Mesa,Socrata,rape,103,107,88
+2026-08-21,Mesa,Socrata,rape,104,107,88
+2026-08-28,Mesa,Socrata,rape,105,108,89
+2026-09-04,Mesa,Socrata,rape,105,108,89
+2026-09-11,Mesa,Socrata,rape,107,108,90
+2026-09-18,Mesa,Socrata,rape,109,108,91
+2026-09-25,Mesa,Socrata,rape,110,108,91
+2026-10-02,Mesa,Socrata,rape,111,108,91
+2026-10-09,Mesa,Socrata,rape,111,108,93
+2026-10-16,Mesa,Socrata,rape,113,108,93
+2026-10-23,Mesa,Socrata,rape,113,108,93
+2026-10-30,Mesa,Socrata,rape,114,108,93
+2026-11-06,Mesa,Socrata,rape,114,108,93
+2026-11-13,Mesa,Socrata,rape,115,108,93
+2026-11-20,Mesa,Socrata,rape,116,108,93
+2026-11-27,Mesa,Socrata,rape,116,108,93
+2026-12-04,Mesa,Socrata,rape,116,108,94
+2026-12-11,Mesa,Socrata,rape,116,108,94
+2026-12-18,Mesa,Socrata,rape,117,108,95
+2026-12-25,Mesa,Socrata,rape,117,108,95
+2026-07-10,Mesa,Socrata,fraud,1321,1303,1152
+2026-07-17,Mesa,Socrata,fraud,1330,1304,1158
+2026-07-24,Mesa,Socrata,fraud,1344,1305,1170
+2026-07-31,Mesa,Socrata,fraud,1356,1306,1172
+2026-08-07,Mesa,Socrata,fraud,1366,1308,1179
+2026-08-14,Mesa,Socrata,fraud,1374,1309,1187
+2026-08-21,Mesa,Socrata,fraud,1377,1310,1192
+2026-08-28,Mesa,Socrata,fraud,1386,1311,1194
+2026-09-04,Mesa,Socrata,fraud,1393,1311,1196
+2026-09-11,Mesa,Socrata,fraud,1395,1312,1204
+2026-09-18,Mesa,Socrata,fraud,1399,1314,1206
+2026-09-25,Mesa,Socrata,fraud,1402,1314,1212
+2026-10-02,Mesa,Socrata,fraud,1406,1314,1217
+2026-10-09,Mesa,Socrata,fraud,1408,1314,1224
+2026-10-16,Mesa,Socrata,fraud,1410,1315,1224
+2026-10-23,Mesa,Socrata,fraud,1413,1317,1227
+2026-10-30,Mesa,Socrata,fraud,1414,1318,1233
+2026-11-06,Mesa,Socrata,fraud,1416,1318,1234
+2026-11-13,Mesa,Socrata,fraud,1416,1318,1237
+2026-11-20,Mesa,Socrata,fraud,1418,1319,1237
+2026-11-27,Mesa,Socrata,fraud,1421,1319,1237
+2026-12-04,Mesa,Socrata,fraud,1423,1319,1244
+2026-12-11,Mesa,Socrata,fraud,1424,1321,1247
+2026-12-18,Mesa,Socrata,fraud,1426,1321,1249
+2026-12-25,Mesa,Socrata,fraud,1426,1321,1249
+2026-07-10,Mesa,Socrata,robbery,121,119,119
+2026-07-17,Mesa,Socrata,robbery,121,119,119
+2026-07-24,Mesa,Socrata,robbery,121,119,119
+2026-07-31,Mesa,Socrata,robbery,121,119,119
+2026-08-07,Mesa,Socrata,robbery,121,119,119
+2026-08-14,Mesa,Socrata,robbery,121,119,119
+2026-08-21,Mesa,Socrata,robbery,121,119,119
+2026-08-28,Mesa,Socrata,robbery,121,119,119
+2026-09-04,Mesa,Socrata,robbery,121,119,119
+2026-09-11,Mesa,Socrata,robbery,121,119,119
+2026-09-18,Mesa,Socrata,robbery,121,119,119
+2026-09-25,Mesa,Socrata,robbery,121,119,119
+2026-10-02,Mesa,Socrata,robbery,121,119,119
+2026-10-09,Mesa,Socrata,robbery,121,119,119
+2026-10-16,Mesa,Socrata,robbery,121,119,119
+2026-10-23,Mesa,Socrata,robbery,121,119,119
+2026-10-30,Mesa,Socrata,robbery,121,119,119
+2026-11-06,Mesa,Socrata,robbery,121,119,119
+2026-11-13,Mesa,Socrata,robbery,121,119,119
+2026-11-20,Mesa,Socrata,robbery,121,119,119
+2026-11-27,Mesa,Socrata,robbery,121,119,119
+2026-12-04,Mesa,Socrata,robbery,121,119,119
+2026-12-11,Mesa,Socrata,robbery,121,119,119
+2026-12-18,Mesa,Socrata,robbery,122,119,119
+2026-12-25,Mesa,Socrata,robbery,122,119,119
+2026-07-10,Colorado Springs,Socrata,rape,200,232,185
+2026-07-17,Colorado Springs,Socrata,rape,205,232,185
+2026-07-24,Colorado Springs,Socrata,rape,208,232,186
+2026-07-31,Colorado Springs,Socrata,rape,210,232,187
+2026-08-07,Colorado Springs,Socrata,rape,213,232,187
+2026-08-14,Colorado Springs,Socrata,rape,214,232,189
+2026-08-21,Colorado Springs,Socrata,rape,214,232,192
+2026-08-28,Colorado Springs,Socrata,rape,216,232,195
+2026-09-04,Colorado Springs,Socrata,rape,217,232,195
+2026-09-11,Colorado Springs,Socrata,rape,220,232,196
+2026-09-18,Colorado Springs,Socrata,rape,220,232,198
+2026-09-25,Colorado Springs,Socrata,rape,221,232,200
+2026-10-02,Colorado Springs,Socrata,rape,221,232,200
+2026-10-09,Colorado Springs,Socrata,rape,223,232,202
+2026-10-16,Colorado Springs,Socrata,rape,224,233,202
+2026-10-23,Colorado Springs,Socrata,rape,225,233,204
+2026-10-30,Colorado Springs,Socrata,rape,225,233,205
+2026-11-06,Colorado Springs,Socrata,rape,225,233,205
+2026-11-13,Colorado Springs,Socrata,rape,226,233,206
+2026-11-20,Colorado Springs,Socrata,rape,228,233,207
+2026-11-27,Colorado Springs,Socrata,rape,229,233,208
+2026-12-04,Colorado Springs,Socrata,rape,230,233,209
+2026-12-11,Colorado Springs,Socrata,rape,230,233,210
+2026-12-18,Colorado Springs,Socrata,rape,232,233,210
+2026-12-25,Colorado Springs,Socrata,rape,232,233,211
+2026-07-10,Colorado Springs,Socrata,fraud,1013,1201,1084
+2026-07-17,Colorado Springs,Socrata,fraud,1022,1201,1093
+2026-07-24,Colorado Springs,Socrata,fraud,1033,1201,1101
+2026-07-31,Colorado Springs,Socrata,fraud,1043,1202,1108
+2026-08-07,Colorado Springs,Socrata,fraud,1051,1202,1113
+2026-08-14,Colorado Springs,Socrata,fraud,1056,1202,1123
+2026-08-21,Colorado Springs,Socrata,fraud,1065,1202,1131
+2026-08-28,Colorado Springs,Socrata,fraud,1071,1205,1135
+2026-09-04,Colorado Springs,Socrata,fraud,1076,1206,1138
+2026-09-11,Colorado Springs,Socrata,fraud,1082,1206,1143
+2026-09-18,Colorado Springs,Socrata,fraud,1086,1206,1144
+2026-09-25,Colorado Springs,Socrata,fraud,1094,1206,1147
+2026-10-02,Colorado Springs,Socrata,fraud,1097,1208,1147
+2026-10-09,Colorado Springs,Socrata,fraud,1102,1209,1149
+2026-10-16,Colorado Springs,Socrata,fraud,1105,1210,1153
+2026-10-23,Colorado Springs,Socrata,fraud,1109,1210,1155
+2026-10-30,Colorado Springs,Socrata,fraud,1111,1210,1157
+2026-11-06,Colorado Springs,Socrata,fraud,1114,1210,1157
+2026-11-13,Colorado Springs,Socrata,fraud,1114,1210,1158
+2026-11-20,Colorado Springs,Socrata,fraud,1118,1210,1159
+2026-11-27,Colorado Springs,Socrata,fraud,1119,1211,1159
+2026-12-04,Colorado Springs,Socrata,fraud,1120,1211,1163
+2026-12-11,Colorado Springs,Socrata,fraud,1122,1212,1165
+2026-12-18,Colorado Springs,Socrata,fraud,1122,1212,1166
+2026-12-25,Colorado Springs,Socrata,fraud,1124,1212,1166
+2026-07-10,Colorado Springs,Socrata,robbery,128,173,170
+2026-07-17,Colorado Springs,Socrata,robbery,128,173,170
+2026-07-24,Colorado Springs,Socrata,robbery,128,173,171
+2026-07-31,Colorado Springs,Socrata,robbery,128,173,171
+2026-08-07,Colorado Springs,Socrata,robbery,128,173,171
+2026-08-14,Colorado Springs,Socrata,robbery,128,173,172
+2026-08-21,Colorado Springs,Socrata,robbery,128,173,172
+2026-08-28,Colorado Springs,Socrata,robbery,128,173,172
+2026-09-04,Colorado Springs,Socrata,robbery,128,173,172
+2026-09-11,Colorado Springs,Socrata,robbery,129,173,172
+2026-09-18,Colorado Springs,Socrata,robbery,129,173,173
+2026-09-25,Colorado Springs,Socrata,robbery,129,173,173
+2026-10-02,Colorado Springs,Socrata,robbery,129,173,173
+2026-10-09,Colorado Springs,Socrata,robbery,129,173,173
+2026-10-16,Colorado Springs,Socrata,robbery,129,173,173
+2026-10-23,Colorado Springs,Socrata,robbery,129,173,173
+2026-10-30,Colorado Springs,Socrata,robbery,129,173,173
+2026-11-06,Colorado Springs,Socrata,robbery,129,173,173
+2026-11-13,Colorado Springs,Socrata,robbery,129,173,173
+2026-11-20,Colorado Springs,Socrata,robbery,129,173,173
+2026-11-27,Colorado Springs,Socrata,robbery,129,173,173
+2026-12-04,Colorado Springs,Socrata,robbery,129,173,173
+2026-12-11,Colorado Springs,Socrata,robbery,129,173,173
+2026-12-18,Colorado Springs,Socrata,robbery,129,173,173
+2026-12-25,Colorado Springs,Socrata,robbery,129,173,173
+2026-07-10,Buffalo,Socrata,rape,44,68,68
+2026-07-17,Buffalo,Socrata,rape,44,68,68
+2026-07-24,Buffalo,Socrata,rape,44,68,68
+2026-07-31,Buffalo,Socrata,rape,44,68,68
+2026-08-07,Buffalo,Socrata,rape,44,68,68
+2026-08-14,Buffalo,Socrata,rape,44,68,68
+2026-08-21,Buffalo,Socrata,rape,44,68,68
+2026-08-28,Buffalo,Socrata,rape,44,68,68
+2026-09-04,Buffalo,Socrata,rape,44,68,68
+2026-09-11,Buffalo,Socrata,rape,44,68,68
+2026-09-18,Buffalo,Socrata,rape,44,68,68
+2026-09-25,Buffalo,Socrata,rape,44,68,68
+2026-10-02,Buffalo,Socrata,rape,44,68,68
+2026-10-09,Buffalo,Socrata,rape,44,68,68
+2026-10-16,Buffalo,Socrata,rape,44,68,68
+2026-10-23,Buffalo,Socrata,rape,44,68,68
+2026-10-30,Buffalo,Socrata,rape,44,68,68
+2026-11-06,Buffalo,Socrata,rape,44,68,68
+2026-11-13,Buffalo,Socrata,rape,44,68,68
+2026-11-20,Buffalo,Socrata,rape,44,68,68
+2026-11-27,Buffalo,Socrata,rape,44,68,68
+2026-12-04,Buffalo,Socrata,rape,44,68,68
+2026-12-11,Buffalo,Socrata,rape,44,68,68
+2026-12-18,Buffalo,Socrata,rape,44,68,68
+2026-12-25,Buffalo,Socrata,rape,44,68,68
+2026-07-10,Buffalo,Socrata,robbery,187,206,206
+2026-07-17,Buffalo,Socrata,robbery,187,206,206
+2026-07-24,Buffalo,Socrata,robbery,187,206,206
+2026-07-31,Buffalo,Socrata,robbery,187,206,206
+2026-08-07,Buffalo,Socrata,robbery,187,206,206
+2026-08-14,Buffalo,Socrata,robbery,187,206,206
+2026-08-21,Buffalo,Socrata,robbery,187,206,206
+2026-08-28,Buffalo,Socrata,robbery,187,206,206
+2026-09-04,Buffalo,Socrata,robbery,187,206,206
+2026-09-11,Buffalo,Socrata,robbery,187,206,206
+2026-09-18,Buffalo,Socrata,robbery,187,206,206
+2026-09-25,Buffalo,Socrata,robbery,187,206,206
+2026-10-02,Buffalo,Socrata,robbery,187,206,206
+2026-10-09,Buffalo,Socrata,robbery,187,206,206
+2026-10-16,Buffalo,Socrata,robbery,187,206,206
+2026-10-23,Buffalo,Socrata,robbery,187,206,206
+2026-10-30,Buffalo,Socrata,robbery,187,206,206
+2026-11-06,Buffalo,Socrata,robbery,187,206,206
+2026-11-13,Buffalo,Socrata,robbery,187,206,206
+2026-11-20,Buffalo,Socrata,robbery,187,206,206
+2026-11-27,Buffalo,Socrata,robbery,187,206,206
+2026-12-04,Buffalo,Socrata,robbery,187,206,206
+2026-12-11,Buffalo,Socrata,robbery,187,206,206
+2026-12-18,Buffalo,Socrata,robbery,187,206,206
+2026-12-25,Buffalo,Socrata,robbery,187,206,206
+2026-07-10,Baton Rouge,Socrata,rape,96,86,79
+2026-07-17,Baton Rouge,Socrata,rape,99,86,79
+2026-07-24,Baton Rouge,Socrata,rape,100,86,79
+2026-07-31,Baton Rouge,Socrata,rape,100,86,79
+2026-08-07,Baton Rouge,Socrata,rape,100,86,79
+2026-08-14,Baton Rouge,Socrata,rape,101,87,79
+2026-08-21,Baton Rouge,Socrata,rape,101,87,79
+2026-08-28,Baton Rouge,Socrata,rape,101,87,79
+2026-09-04,Baton Rouge,Socrata,rape,101,87,79
+2026-09-11,Baton Rouge,Socrata,rape,102,87,79
+2026-09-18,Baton Rouge,Socrata,rape,102,87,79
+2026-09-25,Baton Rouge,Socrata,rape,102,87,79
+2026-10-02,Baton Rouge,Socrata,rape,103,87,79
+2026-10-09,Baton Rouge,Socrata,rape,103,87,79
+2026-10-16,Baton Rouge,Socrata,rape,103,87,79
+2026-10-23,Baton Rouge,Socrata,rape,103,87,79
+2026-10-30,Baton Rouge,Socrata,rape,103,87,79
+2026-11-06,Baton Rouge,Socrata,rape,103,87,80
+2026-11-13,Baton Rouge,Socrata,rape,103,87,80
+2026-11-20,Baton Rouge,Socrata,rape,104,87,80
+2026-11-27,Baton Rouge,Socrata,rape,104,87,80
+2026-12-04,Baton Rouge,Socrata,rape,104,87,80
+2026-12-11,Baton Rouge,Socrata,rape,104,87,80
+2026-12-18,Baton Rouge,Socrata,rape,104,87,80
+2026-12-25,Baton Rouge,Socrata,rape,104,87,80
+2026-07-10,Baton Rouge,Socrata,fraud,527,564,486
+2026-07-17,Baton Rouge,Socrata,fraud,530,565,493
+2026-07-24,Baton Rouge,Socrata,fraud,533,565,496
+2026-07-31,Baton Rouge,Socrata,fraud,537,565,499
+2026-08-07,Baton Rouge,Socrata,fraud,543,565,502
+2026-08-14,Baton Rouge,Socrata,fraud,550,566,509
+2026-08-21,Baton Rouge,Socrata,fraud,556,566,510
+2026-08-28,Baton Rouge,Socrata,fraud,561,567,511
+2026-09-04,Baton Rouge,Socrata,fraud,565,567,515
+2026-09-11,Baton Rouge,Socrata,fraud,565,567,519
+2026-09-18,Baton Rouge,Socrata,fraud,566,567,521
+2026-09-25,Baton Rouge,Socrata,fraud,571,567,522
+2026-10-02,Baton Rouge,Socrata,fraud,571,567,529
+2026-10-09,Baton Rouge,Socrata,fraud,576,567,531
+2026-10-16,Baton Rouge,Socrata,fraud,578,567,531
+2026-10-23,Baton Rouge,Socrata,fraud,579,568,532
+2026-10-30,Baton Rouge,Socrata,fraud,580,568,532
+2026-11-06,Baton Rouge,Socrata,fraud,581,568,536
+2026-11-13,Baton Rouge,Socrata,fraud,583,568,538
+2026-11-20,Baton Rouge,Socrata,fraud,584,568,541
+2026-11-27,Baton Rouge,Socrata,fraud,587,568,541
+2026-12-04,Baton Rouge,Socrata,fraud,590,568,543
+2026-12-11,Baton Rouge,Socrata,fraud,593,569,543
+2026-12-18,Baton Rouge,Socrata,fraud,594,570,546
+2026-12-25,Baton Rouge,Socrata,fraud,594,570,548
+2026-07-10,Baton Rouge,Socrata,robbery,207,258,257
+2026-07-17,Baton Rouge,Socrata,robbery,207,258,257
+2026-07-24,Baton Rouge,Socrata,robbery,207,258,257
+2026-07-31,Baton Rouge,Socrata,robbery,207,258,258
+2026-08-07,Baton Rouge,Socrata,robbery,207,258,258
+2026-08-14,Baton Rouge,Socrata,robbery,208,258,258
+2026-08-21,Baton Rouge,Socrata,robbery,208,258,258
+2026-08-28,Baton Rouge,Socrata,robbery,208,258,258
+2026-09-04,Baton Rouge,Socrata,robbery,208,258,258
+2026-09-11,Baton Rouge,Socrata,robbery,208,258,258
+2026-09-18,Baton Rouge,Socrata,robbery,208,258,258
+2026-09-25,Baton Rouge,Socrata,robbery,208,258,258
+2026-10-02,Baton Rouge,Socrata,robbery,208,258,258
+2026-10-09,Baton Rouge,Socrata,robbery,208,258,258
+2026-10-16,Baton Rouge,Socrata,robbery,208,258,258
+2026-10-23,Baton Rouge,Socrata,robbery,208,258,258
+2026-10-30,Baton Rouge,Socrata,robbery,208,258,258
+2026-11-06,Baton Rouge,Socrata,robbery,208,258,258
+2026-11-13,Baton Rouge,Socrata,robbery,208,258,258
+2026-11-20,Baton Rouge,Socrata,robbery,208,258,258
+2026-11-27,Baton Rouge,Socrata,robbery,208,258,258
+2026-12-04,Baton Rouge,Socrata,robbery,208,258,258
+2026-12-11,Baton Rouge,Socrata,robbery,208,258,258
+2026-12-18,Baton Rouge,Socrata,robbery,208,258,258
+2026-12-25,Baton Rouge,Socrata,robbery,208,258,258
+2026-07-10,Gainesville,Socrata,rape,66,48,46
+2026-07-17,Gainesville,Socrata,rape,66,48,46
+2026-07-24,Gainesville,Socrata,rape,66,48,46
+2026-07-31,Gainesville,Socrata,rape,68,48,47
+2026-08-07,Gainesville,Socrata,rape,68,48,47
+2026-08-14,Gainesville,Socrata,rape,68,48,47
+2026-08-21,Gainesville,Socrata,rape,68,48,47
+2026-08-28,Gainesville,Socrata,rape,68,48,47
+2026-09-04,Gainesville,Socrata,rape,68,48,47
+2026-09-11,Gainesville,Socrata,rape,69,48,47
+2026-09-18,Gainesville,Socrata,rape,69,48,47
+2026-09-25,Gainesville,Socrata,rape,69,48,47
+2026-10-02,Gainesville,Socrata,rape,69,48,47
+2026-10-09,Gainesville,Socrata,rape,69,48,47
+2026-10-16,Gainesville,Socrata,rape,69,48,47
+2026-10-23,Gainesville,Socrata,rape,69,48,47
+2026-10-30,Gainesville,Socrata,rape,69,48,47
+2026-11-06,Gainesville,Socrata,rape,70,48,47
+2026-11-13,Gainesville,Socrata,rape,71,48,47
+2026-11-20,Gainesville,Socrata,rape,71,48,47
+2026-11-27,Gainesville,Socrata,rape,71,48,47
+2026-12-04,Gainesville,Socrata,rape,71,48,47
+2026-12-11,Gainesville,Socrata,rape,71,48,47
+2026-12-18,Gainesville,Socrata,rape,71,48,47
+2026-12-25,Gainesville,Socrata,rape,71,48,47
+2026-07-10,Gainesville,Socrata,fraud,232,217,192
+2026-07-17,Gainesville,Socrata,fraud,235,218,195
+2026-07-24,Gainesville,Socrata,fraud,235,218,198
+2026-07-31,Gainesville,Socrata,fraud,236,218,199
+2026-08-07,Gainesville,Socrata,fraud,236,218,199
+2026-08-14,Gainesville,Socrata,fraud,237,218,201
+2026-08-21,Gainesville,Socrata,fraud,238,218,203
+2026-08-28,Gainesville,Socrata,fraud,238,218,203
+2026-09-04,Gainesville,Socrata,fraud,238,218,203
+2026-09-11,Gainesville,Socrata,fraud,238,218,203
+2026-09-18,Gainesville,Socrata,fraud,240,218,203
+2026-09-25,Gainesville,Socrata,fraud,240,218,203
+2026-10-02,Gainesville,Socrata,fraud,240,218,204
+2026-10-09,Gainesville,Socrata,fraud,241,218,205
+2026-10-16,Gainesville,Socrata,fraud,242,218,206
+2026-10-23,Gainesville,Socrata,fraud,242,218,206
+2026-10-30,Gainesville,Socrata,fraud,242,218,207
+2026-11-06,Gainesville,Socrata,fraud,242,218,207
+2026-11-13,Gainesville,Socrata,fraud,242,218,208
+2026-11-20,Gainesville,Socrata,fraud,242,218,208
+2026-11-27,Gainesville,Socrata,fraud,242,218,208
+2026-12-04,Gainesville,Socrata,fraud,242,218,208
+2026-12-11,Gainesville,Socrata,fraud,242,218,208
+2026-12-18,Gainesville,Socrata,fraud,243,218,208
+2026-12-25,Gainesville,Socrata,fraud,244,218,208
+2026-07-10,Gainesville,Socrata,robbery,52,38,38
+2026-07-17,Gainesville,Socrata,robbery,52,38,38
+2026-07-24,Gainesville,Socrata,robbery,52,38,38
+2026-07-31,Gainesville,Socrata,robbery,52,38,38
+2026-08-07,Gainesville,Socrata,robbery,52,38,38
+2026-08-14,Gainesville,Socrata,robbery,52,38,38
+2026-08-21,Gainesville,Socrata,robbery,52,38,38
+2026-08-28,Gainesville,Socrata,robbery,52,38,38
+2026-09-04,Gainesville,Socrata,robbery,52,38,38
+2026-09-11,Gainesville,Socrata,robbery,52,38,38
+2026-09-18,Gainesville,Socrata,robbery,52,38,38
+2026-09-25,Gainesville,Socrata,robbery,52,38,38
+2026-10-02,Gainesville,Socrata,robbery,52,38,38
+2026-10-09,Gainesville,Socrata,robbery,52,38,38
+2026-10-16,Gainesville,Socrata,robbery,52,38,38
+2026-10-23,Gainesville,Socrata,robbery,52,38,38
+2026-10-30,Gainesville,Socrata,robbery,52,38,38
+2026-11-06,Gainesville,Socrata,robbery,52,38,38
+2026-11-13,Gainesville,Socrata,robbery,52,38,38
+2026-11-20,Gainesville,Socrata,robbery,52,38,38
+2026-11-27,Gainesville,Socrata,robbery,52,38,38
+2026-12-04,Gainesville,Socrata,robbery,52,38,38
+2026-12-11,Gainesville,Socrata,robbery,52,38,38
+2026-12-18,Gainesville,Socrata,robbery,52,38,38
+2026-12-25,Gainesville,Socrata,robbery,52,38,38
+2026-07-10,Montgomery County,Socrata,rape,156,190,164
+2026-07-17,Montgomery County,Socrata,rape,160,190,164
+2026-07-24,Montgomery County,Socrata,rape,160,190,164
+2026-07-31,Montgomery County,Socrata,rape,161,190,164
+2026-08-07,Montgomery County,Socrata,rape,161,191,169
+2026-08-14,Montgomery County,Socrata,rape,161,191,172
+2026-08-21,Montgomery County,Socrata,rape,162,191,172
+2026-08-28,Montgomery County,Socrata,rape,162,191,174
+2026-09-04,Montgomery County,Socrata,rape,162,191,175
+2026-09-11,Montgomery County,Socrata,rape,162,191,177
+2026-09-18,Montgomery County,Socrata,rape,162,191,177
+2026-09-25,Montgomery County,Socrata,rape,162,191,178
+2026-10-02,Montgomery County,Socrata,rape,162,191,178
+2026-10-09,Montgomery County,Socrata,rape,162,191,179
+2026-10-16,Montgomery County,Socrata,rape,163,191,179
+2026-10-23,Montgomery County,Socrata,rape,163,191,179
+2026-10-30,Montgomery County,Socrata,rape,164,191,179
+2026-11-06,Montgomery County,Socrata,rape,164,191,179
+2026-11-13,Montgomery County,Socrata,rape,164,192,179
+2026-11-20,Montgomery County,Socrata,rape,164,192,179
+2026-11-27,Montgomery County,Socrata,rape,164,193,179
+2026-12-04,Montgomery County,Socrata,rape,165,193,179
+2026-12-11,Montgomery County,Socrata,rape,166,194,180
+2026-12-18,Montgomery County,Socrata,rape,166,194,180
+2026-12-25,Montgomery County,Socrata,rape,166,195,180
+2026-07-10,Montgomery County,Socrata,fraud,1292,1572,1344
+2026-07-17,Montgomery County,Socrata,fraud,1305,1572,1355
+2026-07-24,Montgomery County,Socrata,fraud,1317,1572,1365
+2026-07-31,Montgomery County,Socrata,fraud,1326,1573,1365
+2026-08-07,Montgomery County,Socrata,fraud,1332,1574,1407
+2026-08-14,Montgomery County,Socrata,fraud,1335,1575,1444
+2026-08-21,Montgomery County,Socrata,fraud,1339,1575,1460
+2026-08-28,Montgomery County,Socrata,fraud,1343,1575,1470
+2026-09-04,Montgomery County,Socrata,fraud,1348,1576,1500
+2026-09-11,Montgomery County,Socrata,fraud,1351,1576,1505
+2026-09-18,Montgomery County,Socrata,fraud,1353,1576,1518
+2026-09-25,Montgomery County,Socrata,fraud,1360,1577,1519
+2026-10-02,Montgomery County,Socrata,fraud,1364,1577,1521
+2026-10-09,Montgomery County,Socrata,fraud,1366,1577,1523
+2026-10-16,Montgomery County,Socrata,fraud,1367,1577,1527
+2026-10-23,Montgomery County,Socrata,fraud,1368,1577,1528
+2026-10-30,Montgomery County,Socrata,fraud,1371,1578,1531
+2026-11-06,Montgomery County,Socrata,fraud,1374,1578,1532
+2026-11-13,Montgomery County,Socrata,fraud,1374,1579,1533
+2026-11-20,Montgomery County,Socrata,fraud,1374,1579,1537
+2026-11-27,Montgomery County,Socrata,fraud,1376,1579,1540
+2026-12-04,Montgomery County,Socrata,fraud,1377,1579,1540
+2026-12-11,Montgomery County,Socrata,fraud,1380,1579,1541
+2026-12-18,Montgomery County,Socrata,fraud,1381,1579,1541
+2026-12-25,Montgomery County,Socrata,fraud,1382,1579,1541
+2026-07-10,Montgomery County,Socrata,robbery,171,293,291
+2026-07-17,Montgomery County,Socrata,robbery,171,293,291
+2026-07-24,Montgomery County,Socrata,robbery,171,293,291
+2026-07-31,Montgomery County,Socrata,robbery,171,293,291
+2026-08-07,Montgomery County,Socrata,robbery,171,293,291
+2026-08-14,Montgomery County,Socrata,robbery,171,293,292
+2026-08-21,Montgomery County,Socrata,robbery,172,293,292
+2026-08-28,Montgomery County,Socrata,robbery,173,293,292
+2026-09-04,Montgomery County,Socrata,robbery,173,293,292
+2026-09-11,Montgomery County,Socrata,robbery,173,293,292
+2026-09-18,Montgomery County,Socrata,robbery,173,293,292
+2026-09-25,Montgomery County,Socrata,robbery,173,293,292
+2026-10-02,Montgomery County,Socrata,robbery,173,293,293
+2026-10-09,Montgomery County,Socrata,robbery,174,293,293
+2026-10-16,Montgomery County,Socrata,robbery,174,293,293
+2026-10-23,Montgomery County,Socrata,robbery,174,293,293
+2026-10-30,Montgomery County,Socrata,robbery,174,293,293
+2026-11-06,Montgomery County,Socrata,robbery,174,293,293
+2026-11-13,Montgomery County,Socrata,robbery,174,293,293
+2026-11-20,Montgomery County,Socrata,robbery,174,293,293
+2026-11-27,Montgomery County,Socrata,robbery,174,293,293
+2026-12-04,Montgomery County,Socrata,robbery,174,293,293
+2026-12-11,Montgomery County,Socrata,robbery,174,293,293
+2026-12-18,Montgomery County,Socrata,robbery,174,293,293
+2026-12-25,Montgomery County,Socrata,robbery,174,293,293
+2026-07-10,King County,Socrata,rape,30,28,26
+2026-07-17,King County,Socrata,rape,30,28,26
+2026-07-24,King County,Socrata,rape,30,28,26
+2026-07-31,King County,Socrata,rape,30,28,26
+2026-08-07,King County,Socrata,rape,30,28,26
+2026-08-14,King County,Socrata,rape,30,28,26
+2026-08-21,King County,Socrata,rape,31,28,26
+2026-08-28,King County,Socrata,rape,31,28,26
+2026-09-04,King County,Socrata,rape,31,28,26
+2026-09-11,King County,Socrata,rape,31,28,26
+2026-09-18,King County,Socrata,rape,31,28,26
+2026-09-25,King County,Socrata,rape,31,28,27
+2026-10-02,King County,Socrata,rape,32,28,27
+2026-10-09,King County,Socrata,rape,32,28,28
+2026-10-16,King County,Socrata,rape,32,28,28
+2026-10-23,King County,Socrata,rape,32,28,28
+2026-10-30,King County,Socrata,rape,32,28,28
+2026-11-06,King County,Socrata,rape,32,28,28
+2026-11-13,King County,Socrata,rape,32,28,28
+2026-11-20,King County,Socrata,rape,32,28,28
+2026-11-27,King County,Socrata,rape,32,28,28
+2026-12-04,King County,Socrata,rape,32,28,28
+2026-12-11,King County,Socrata,rape,32,28,28
+2026-12-18,King County,Socrata,rape,32,28,28
+2026-12-25,King County,Socrata,rape,32,28,28
+2026-07-10,King County,Socrata,fraud,545,504,448
+2026-07-17,King County,Socrata,fraud,554,505,452
+2026-07-24,King County,Socrata,fraud,559,505,455
+2026-07-31,King County,Socrata,fraud,561,505,460
+2026-08-07,King County,Socrata,fraud,566,505,462
+2026-08-14,King County,Socrata,fraud,567,505,465
+2026-08-21,King County,Socrata,fraud,567,505,466
+2026-08-28,King County,Socrata,fraud,569,505,467
+2026-09-04,King County,Socrata,fraud,570,505,469
+2026-09-11,King County,Socrata,fraud,570,505,472
+2026-09-18,King County,Socrata,fraud,571,506,473
+2026-09-25,King County,Socrata,fraud,572,506,477
+2026-10-02,King County,Socrata,fraud,575,506,478
+2026-10-09,King County,Socrata,fraud,577,506,480
+2026-10-16,King County,Socrata,fraud,577,506,483
+2026-10-23,King County,Socrata,fraud,580,506,485
+2026-10-30,King County,Socrata,fraud,582,506,485
+2026-11-06,King County,Socrata,fraud,584,506,487
+2026-11-13,King County,Socrata,fraud,584,507,487
+2026-11-20,King County,Socrata,fraud,584,507,487
+2026-11-27,King County,Socrata,fraud,585,507,488
+2026-12-04,King County,Socrata,fraud,585,508,488
+2026-12-11,King County,Socrata,fraud,586,508,488
+2026-12-18,King County,Socrata,fraud,587,509,489
+2026-12-25,King County,Socrata,fraud,587,510,489
+2026-07-10,King County,Socrata,robbery,89,119,119
+2026-07-17,King County,Socrata,robbery,89,119,119
+2026-07-24,King County,Socrata,robbery,90,119,119
+2026-07-31,King County,Socrata,robbery,90,119,119
+2026-08-07,King County,Socrata,robbery,90,119,119
+2026-08-14,King County,Socrata,robbery,90,119,119
+2026-08-21,King County,Socrata,robbery,90,119,119
+2026-08-28,King County,Socrata,robbery,90,119,119
+2026-09-04,King County,Socrata,robbery,90,119,119
+2026-09-11,King County,Socrata,robbery,90,119,119
+2026-09-18,King County,Socrata,robbery,90,119,119
+2026-09-25,King County,Socrata,robbery,90,119,119
+2026-10-02,King County,Socrata,robbery,90,119,119
+2026-10-09,King County,Socrata,robbery,90,119,119
+2026-10-16,King County,Socrata,robbery,90,119,119
+2026-10-23,King County,Socrata,robbery,90,119,119
+2026-10-30,King County,Socrata,robbery,90,119,119
+2026-11-06,King County,Socrata,robbery,90,119,119
+2026-11-13,King County,Socrata,robbery,90,119,119
+2026-11-20,King County,Socrata,robbery,90,119,119
+2026-11-27,King County,Socrata,robbery,90,119,119
+2026-12-04,King County,Socrata,robbery,90,119,119
+2026-12-11,King County,Socrata,robbery,90,119,119
+2026-12-18,King County,Socrata,robbery,90,119,119
+2026-12-25,King County,Socrata,robbery,90,119,119
+2026-07-10,Richmond,Socrata,rape,42,45,39
+2026-07-17,Richmond,Socrata,rape,42,45,39
+2026-07-24,Richmond,Socrata,rape,42,45,39
+2026-07-31,Richmond,Socrata,rape,42,45,39
+2026-08-07,Richmond,Socrata,rape,42,45,39
+2026-08-14,Richmond,Socrata,rape,42,45,39
+2026-08-21,Richmond,Socrata,rape,42,45,39
+2026-08-28,Richmond,Socrata,rape,42,45,40
+2026-09-04,Richmond,Socrata,rape,42,45,40
+2026-09-11,Richmond,Socrata,rape,42,45,40
+2026-09-18,Richmond,Socrata,rape,42,45,40
+2026-09-25,Richmond,Socrata,rape,42,45,40
+2026-10-02,Richmond,Socrata,rape,42,45,40
+2026-10-09,Richmond,Socrata,rape,42,45,40
+2026-10-16,Richmond,Socrata,rape,42,45,40
+2026-10-23,Richmond,Socrata,rape,42,45,41
+2026-10-30,Richmond,Socrata,rape,42,45,41
+2026-11-06,Richmond,Socrata,rape,42,45,41
+2026-11-13,Richmond,Socrata,rape,42,45,41
+2026-11-20,Richmond,Socrata,rape,42,45,41
+2026-11-27,Richmond,Socrata,rape,42,45,41
+2026-12-04,Richmond,Socrata,rape,42,45,41
+2026-12-11,Richmond,Socrata,rape,42,45,41
+2026-12-18,Richmond,Socrata,rape,42,45,41
+2026-12-25,Richmond,Socrata,rape,42,45,41
+2026-07-10,Richmond,Socrata,fraud,116,140,133
+2026-07-17,Richmond,Socrata,fraud,117,140,134
+2026-07-24,Richmond,Socrata,fraud,117,140,134
+2026-07-31,Richmond,Socrata,fraud,117,140,135
+2026-08-07,Richmond,Socrata,fraud,118,140,135
+2026-08-14,Richmond,Socrata,fraud,118,140,137
+2026-08-21,Richmond,Socrata,fraud,118,140,137
+2026-08-28,Richmond,Socrata,fraud,119,140,137
+2026-09-04,Richmond,Socrata,fraud,119,140,137
+2026-09-11,Richmond,Socrata,fraud,120,140,138
+2026-09-18,Richmond,Socrata,fraud,120,140,138
+2026-09-25,Richmond,Socrata,fraud,120,140,139
+2026-10-02,Richmond,Socrata,fraud,121,140,139
+2026-10-09,Richmond,Socrata,fraud,122,140,139
+2026-10-16,Richmond,Socrata,fraud,122,140,139
+2026-10-23,Richmond,Socrata,fraud,122,140,139
+2026-10-30,Richmond,Socrata,fraud,122,140,139
+2026-11-06,Richmond,Socrata,fraud,122,140,139
+2026-11-13,Richmond,Socrata,fraud,122,140,139
+2026-11-20,Richmond,Socrata,fraud,122,140,139
+2026-11-27,Richmond,Socrata,fraud,122,140,139
+2026-12-04,Richmond,Socrata,fraud,122,140,139
+2026-12-11,Richmond,Socrata,fraud,123,140,139
+2026-12-18,Richmond,Socrata,fraud,123,140,139
+2026-12-25,Richmond,Socrata,fraud,123,140,139
+2026-07-10,Richmond,Socrata,robbery,101,160,160
+2026-07-17,Richmond,Socrata,robbery,101,160,160
+2026-07-24,Richmond,Socrata,robbery,101,160,160
+2026-07-31,Richmond,Socrata,robbery,101,160,160
+2026-08-07,Richmond,Socrata,robbery,101,160,160
+2026-08-14,Richmond,Socrata,robbery,101,160,160
+2026-08-21,Richmond,Socrata,robbery,101,160,160
+2026-08-28,Richmond,Socrata,robbery,101,160,160
+2026-09-04,Richmond,Socrata,robbery,101,160,160
+2026-09-11,Richmond,Socrata,robbery,101,160,160
+2026-09-18,Richmond,Socrata,robbery,101,160,160
+2026-09-25,Richmond,Socrata,robbery,101,160,160
+2026-10-02,Richmond,Socrata,robbery,101,160,160
+2026-10-09,Richmond,Socrata,robbery,101,160,160
+2026-10-16,Richmond,Socrata,robbery,101,160,160
+2026-10-23,Richmond,Socrata,robbery,101,160,160
+2026-10-30,Richmond,Socrata,robbery,101,160,160
+2026-11-06,Richmond,Socrata,robbery,101,160,160
+2026-11-13,Richmond,Socrata,robbery,101,160,160
+2026-11-20,Richmond,Socrata,robbery,101,160,160
+2026-11-27,Richmond,Socrata,robbery,101,160,160
+2026-12-04,Richmond,Socrata,robbery,101,160,160
+2026-12-11,Richmond,Socrata,robbery,101,160,160
+2026-12-18,Richmond,Socrata,robbery,101,160,160
+2026-12-25,Richmond,Socrata,robbery,101,160,160
+2026-07-10,Cambridge,Socrata,fraud,182,224,205
+2026-07-17,Cambridge,Socrata,fraud,185,224,206
+2026-07-24,Cambridge,Socrata,fraud,186,225,208
+2026-07-31,Cambridge,Socrata,fraud,188,225,209
+2026-08-07,Cambridge,Socrata,fraud,189,225,209
+2026-08-14,Cambridge,Socrata,fraud,190,225,210
+2026-08-21,Cambridge,Socrata,fraud,191,225,211
+2026-08-28,Cambridge,Socrata,fraud,192,225,212
+2026-09-04,Cambridge,Socrata,fraud,193,225,213
+2026-09-11,Cambridge,Socrata,fraud,193,225,213
+2026-09-18,Cambridge,Socrata,fraud,193,225,213
+2026-09-25,Cambridge,Socrata,fraud,195,225,214
+2026-10-02,Cambridge,Socrata,fraud,196,225,215
+2026-10-09,Cambridge,Socrata,fraud,196,226,215
+2026-10-16,Cambridge,Socrata,fraud,197,226,215
+2026-10-23,Cambridge,Socrata,fraud,197,226,215
+2026-10-30,Cambridge,Socrata,fraud,197,226,216
+2026-11-06,Cambridge,Socrata,fraud,197,226,216
+2026-11-13,Cambridge,Socrata,fraud,197,226,218
+2026-11-20,Cambridge,Socrata,fraud,197,226,218
+2026-11-27,Cambridge,Socrata,fraud,197,226,218
+2026-12-04,Cambridge,Socrata,fraud,197,226,218
+2026-12-11,Cambridge,Socrata,fraud,197,226,218
+2026-12-18,Cambridge,Socrata,fraud,197,226,218
+2026-12-25,Cambridge,Socrata,fraud,197,226,218
+2026-07-10,Washington,ArcGIS,rape,47,49,48
+2026-07-17,Washington,ArcGIS,rape,47,49,48
+2026-07-24,Washington,ArcGIS,rape,49,49,48
+2026-07-31,Washington,ArcGIS,rape,49,49,48
+2026-08-07,Washington,ArcGIS,rape,49,49,48
+2026-08-14,Washington,ArcGIS,rape,49,49,48
+2026-08-21,Washington,ArcGIS,rape,49,49,48
+2026-08-28,Washington,ArcGIS,rape,49,49,48
+2026-09-04,Washington,ArcGIS,rape,49,49,48
+2026-09-11,Washington,ArcGIS,rape,49,49,48
+2026-09-18,Washington,ArcGIS,rape,49,49,48
+2026-09-25,Washington,ArcGIS,rape,49,49,48
+2026-10-02,Washington,ArcGIS,rape,49,49,48
+2026-10-09,Washington,ArcGIS,rape,49,49,48
+2026-10-16,Washington,ArcGIS,rape,49,49,48
+2026-10-23,Washington,ArcGIS,rape,49,49,48
+2026-10-30,Washington,ArcGIS,rape,49,49,48
+2026-11-06,Washington,ArcGIS,rape,49,49,48
+2026-11-13,Washington,ArcGIS,rape,49,49,48
+2026-11-20,Washington,ArcGIS,rape,49,49,48
+2026-11-27,Washington,ArcGIS,rape,49,49,48
+2026-12-04,Washington,ArcGIS,rape,49,49,48
+2026-12-11,Washington,ArcGIS,rape,49,49,48
+2026-12-18,Washington,ArcGIS,rape,49,49,48
+2026-12-25,Washington,ArcGIS,rape,49,49,48
+2026-07-10,Washington,ArcGIS,robbery,620,769,768
+2026-07-17,Washington,ArcGIS,robbery,620,769,768
+2026-07-24,Washington,ArcGIS,robbery,620,769,768
+2026-07-31,Washington,ArcGIS,robbery,620,769,768
+2026-08-07,Washington,ArcGIS,robbery,620,769,768
+2026-08-14,Washington,ArcGIS,robbery,620,769,769
+2026-08-21,Washington,ArcGIS,robbery,620,769,769
+2026-08-28,Washington,ArcGIS,robbery,621,769,769
+2026-09-04,Washington,ArcGIS,robbery,621,769,769
+2026-09-11,Washington,ArcGIS,robbery,621,769,769
+2026-09-18,Washington,ArcGIS,robbery,621,769,769
+2026-09-25,Washington,ArcGIS,robbery,621,769,769
+2026-10-02,Washington,ArcGIS,robbery,621,769,769
+2026-10-09,Washington,ArcGIS,robbery,621,769,769
+2026-10-16,Washington,ArcGIS,robbery,621,769,769
+2026-10-23,Washington,ArcGIS,robbery,621,769,769
+2026-10-30,Washington,ArcGIS,robbery,621,769,769
+2026-11-06,Washington,ArcGIS,robbery,621,769,769
+2026-11-13,Washington,ArcGIS,robbery,621,769,769
+2026-11-20,Washington,ArcGIS,robbery,621,769,769
+2026-11-27,Washington,ArcGIS,robbery,621,769,769
+2026-12-04,Washington,ArcGIS,robbery,621,769,769
+2026-12-11,Washington,ArcGIS,robbery,621,769,769
+2026-12-18,Washington,ArcGIS,robbery,621,769,769
+2026-12-25,Washington,ArcGIS,robbery,621,769,769
+2026-07-10,Boston,ArcGIS,rape,81,99,94
+2026-07-17,Boston,ArcGIS,rape,83,99,94
+2026-07-24,Boston,ArcGIS,rape,83,99,94
+2026-07-31,Boston,ArcGIS,rape,83,99,94
+2026-08-07,Boston,ArcGIS,rape,84,99,94
+2026-08-14,Boston,ArcGIS,rape,85,99,94
+2026-08-21,Boston,ArcGIS,rape,86,99,94
+2026-08-28,Boston,ArcGIS,rape,86,99,94
+2026-09-04,Boston,ArcGIS,rape,86,99,94
+2026-09-11,Boston,ArcGIS,rape,86,99,94
+2026-09-18,Boston,ArcGIS,rape,87,99,94
+2026-09-25,Boston,ArcGIS,rape,87,99,94
+2026-10-02,Boston,ArcGIS,rape,87,99,95
+2026-10-09,Boston,ArcGIS,rape,87,99,95
+2026-10-16,Boston,ArcGIS,rape,88,99,96
+2026-10-23,Boston,ArcGIS,rape,88,99,96
+2026-10-30,Boston,ArcGIS,rape,88,99,98
+2026-11-06,Boston,ArcGIS,rape,88,99,98
+2026-11-13,Boston,ArcGIS,rape,88,99,98
+2026-11-20,Boston,ArcGIS,rape,88,99,98
+2026-11-27,Boston,ArcGIS,rape,88,99,98
+2026-12-04,Boston,ArcGIS,rape,88,99,98
+2026-12-11,Boston,ArcGIS,rape,89,99,98
+2026-12-18,Boston,ArcGIS,rape,89,99,98
+2026-12-25,Boston,ArcGIS,rape,89,99,98
+2026-07-10,Boston,ArcGIS,fraud,1239,1438,1315
+2026-07-17,Boston,ArcGIS,fraud,1251,1439,1329
+2026-07-24,Boston,ArcGIS,fraud,1258,1440,1342
+2026-07-31,Boston,ArcGIS,fraud,1264,1440,1349
+2026-08-07,Boston,ArcGIS,fraud,1267,1440,1359
+2026-08-14,Boston,ArcGIS,fraud,1272,1442,1364
+2026-08-21,Boston,ArcGIS,fraud,1280,1443,1373
+2026-08-28,Boston,ArcGIS,fraud,1284,1443,1374
+2026-09-04,Boston,ArcGIS,fraud,1290,1443,1378
+2026-09-11,Boston,ArcGIS,fraud,1293,1443,1383
+2026-09-18,Boston,ArcGIS,fraud,1298,1443,1385
+2026-09-25,Boston,ArcGIS,fraud,1302,1443,1386
+2026-10-02,Boston,ArcGIS,fraud,1303,1443,1388
+2026-10-09,Boston,ArcGIS,fraud,1306,1445,1391
+2026-10-16,Boston,ArcGIS,fraud,1307,1446,1393
+2026-10-23,Boston,ArcGIS,fraud,1308,1448,1394
+2026-10-30,Boston,ArcGIS,fraud,1311,1450,1394
+2026-11-06,Boston,ArcGIS,fraud,1314,1450,1394
+2026-11-13,Boston,ArcGIS,fraud,1323,1450,1398
+2026-11-20,Boston,ArcGIS,fraud,1325,1450,1400
+2026-11-27,Boston,ArcGIS,fraud,1325,1450,1404
+2026-12-04,Boston,ArcGIS,fraud,1326,1450,1404
+2026-12-11,Boston,ArcGIS,fraud,1328,1450,1406
+2026-12-18,Boston,ArcGIS,fraud,1328,1450,1407
+2026-12-25,Boston,ArcGIS,fraud,1328,1451,1407
+2026-07-10,Boston,ArcGIS,robbery,357,345,344
+2026-07-17,Boston,ArcGIS,robbery,357,345,344
+2026-07-24,Boston,ArcGIS,robbery,357,345,344
+2026-07-31,Boston,ArcGIS,robbery,357,345,344
+2026-08-07,Boston,ArcGIS,robbery,358,345,344
+2026-08-14,Boston,ArcGIS,robbery,358,345,344
+2026-08-21,Boston,ArcGIS,robbery,358,345,344
+2026-08-28,Boston,ArcGIS,robbery,358,345,345
+2026-09-04,Boston,ArcGIS,robbery,358,345,345
+2026-09-11,Boston,ArcGIS,robbery,358,345,345
+2026-09-18,Boston,ArcGIS,robbery,358,345,345
+2026-09-25,Boston,ArcGIS,robbery,358,345,345
+2026-10-02,Boston,ArcGIS,robbery,358,345,345
+2026-10-09,Boston,ArcGIS,robbery,358,345,345
+2026-10-16,Boston,ArcGIS,robbery,358,345,345
+2026-10-23,Boston,ArcGIS,robbery,358,345,345
+2026-10-30,Boston,ArcGIS,robbery,358,345,345
+2026-11-06,Boston,ArcGIS,robbery,358,345,345
+2026-11-13,Boston,ArcGIS,robbery,358,345,345
+2026-11-20,Boston,ArcGIS,robbery,358,345,345
+2026-11-27,Boston,ArcGIS,robbery,358,345,345
+2026-12-04,Boston,ArcGIS,robbery,358,345,345
+2026-12-11,Boston,ArcGIS,robbery,358,345,345
+2026-12-18,Boston,ArcGIS,robbery,358,345,345
+2026-12-25,Boston,ArcGIS,robbery,358,345,345
+2026-07-10,Atlanta,ArcGIS,rape,73,94,87
+2026-07-17,Atlanta,ArcGIS,rape,73,94,88
+2026-07-24,Atlanta,ArcGIS,rape,73,94,88
+2026-07-31,Atlanta,ArcGIS,rape,73,94,88
+2026-08-07,Atlanta,ArcGIS,rape,74,94,89
+2026-08-14,Atlanta,ArcGIS,rape,75,94,90
+2026-08-21,Atlanta,ArcGIS,rape,75,94,91
+2026-08-28,Atlanta,ArcGIS,rape,75,94,91
+2026-09-04,Atlanta,ArcGIS,rape,75,94,91
+2026-09-11,Atlanta,ArcGIS,rape,75,94,91
+2026-09-18,Atlanta,ArcGIS,rape,75,94,91
+2026-09-25,Atlanta,ArcGIS,rape,75,94,93
+2026-10-02,Atlanta,ArcGIS,rape,75,94,93
+2026-10-09,Atlanta,ArcGIS,rape,76,94,93
+2026-10-16,Atlanta,ArcGIS,rape,76,94,93
+2026-10-23,Atlanta,ArcGIS,rape,77,94,93
+2026-10-30,Atlanta,ArcGIS,rape,77,94,93
+2026-11-06,Atlanta,ArcGIS,rape,77,94,93
+2026-11-13,Atlanta,ArcGIS,rape,77,94,93
+2026-11-20,Atlanta,ArcGIS,rape,77,94,93
+2026-11-27,Atlanta,ArcGIS,rape,77,94,93
+2026-12-04,Atlanta,ArcGIS,rape,77,94,93
+2026-12-11,Atlanta,ArcGIS,rape,77,94,93
+2026-12-18,Atlanta,ArcGIS,rape,77,94,93
+2026-12-25,Atlanta,ArcGIS,rape,77,94,93
+2026-07-10,Atlanta,ArcGIS,fraud,1652,1748,1546
+2026-07-17,Atlanta,ArcGIS,fraud,1669,1748,1570
+2026-07-24,Atlanta,ArcGIS,fraud,1679,1748,1590
+2026-07-31,Atlanta,ArcGIS,fraud,1693,1748,1599
+2026-08-07,Atlanta,ArcGIS,fraud,1709,1748,1612
+2026-08-14,Atlanta,ArcGIS,fraud,1714,1748,1621
+2026-08-21,Atlanta,ArcGIS,fraud,1724,1748,1626
+2026-08-28,Atlanta,ArcGIS,fraud,1731,1748,1634
+2026-09-04,Atlanta,ArcGIS,fraud,1740,1748,1637
+2026-09-11,Atlanta,ArcGIS,fraud,1744,1748,1647
+2026-09-18,Atlanta,ArcGIS,fraud,1748,1748,1650
+2026-09-25,Atlanta,ArcGIS,fraud,1753,1748,1659
+2026-10-02,Atlanta,ArcGIS,fraud,1760,1748,1664
+2026-10-09,Atlanta,ArcGIS,fraud,1761,1748,1666
+2026-10-16,Atlanta,ArcGIS,fraud,1766,1748,1668
+2026-10-23,Atlanta,ArcGIS,fraud,1770,1748,1676
+2026-10-30,Atlanta,ArcGIS,fraud,1773,1748,1682
+2026-11-06,Atlanta,ArcGIS,fraud,1774,1748,1687
+2026-11-13,Atlanta,ArcGIS,fraud,1777,1748,1693
+2026-11-20,Atlanta,ArcGIS,fraud,1780,1748,1696
+2026-11-27,Atlanta,ArcGIS,fraud,1781,1748,1697
+2026-12-04,Atlanta,ArcGIS,fraud,1785,1748,1699
+2026-12-11,Atlanta,ArcGIS,fraud,1786,1748,1706
+2026-12-18,Atlanta,ArcGIS,fraud,1788,1748,1708
+2026-12-25,Atlanta,ArcGIS,fraud,1790,1748,1708
+2026-07-10,Atlanta,ArcGIS,robbery,298,365,365
+2026-07-17,Atlanta,ArcGIS,robbery,298,365,365
+2026-07-24,Atlanta,ArcGIS,robbery,298,365,365
+2026-07-31,Atlanta,ArcGIS,robbery,298,365,365
+2026-08-07,Atlanta,ArcGIS,robbery,298,365,365
+2026-08-14,Atlanta,ArcGIS,robbery,298,365,365
+2026-08-21,Atlanta,ArcGIS,robbery,298,365,365
+2026-08-28,Atlanta,ArcGIS,robbery,298,365,365
+2026-09-04,Atlanta,ArcGIS,robbery,298,365,365
+2026-09-11,Atlanta,ArcGIS,robbery,298,365,365
+2026-09-18,Atlanta,ArcGIS,robbery,298,365,365
+2026-09-25,Atlanta,ArcGIS,robbery,298,365,365
+2026-10-02,Atlanta,ArcGIS,robbery,298,365,365
+2026-10-09,Atlanta,ArcGIS,robbery,298,365,365
+2026-10-16,Atlanta,ArcGIS,robbery,298,365,365
+2026-10-23,Atlanta,ArcGIS,robbery,298,365,365
+2026-10-30,Atlanta,ArcGIS,robbery,298,365,365
+2026-11-06,Atlanta,ArcGIS,robbery,298,365,365
+2026-11-13,Atlanta,ArcGIS,robbery,298,365,365
+2026-11-20,Atlanta,ArcGIS,robbery,298,365,365
+2026-11-27,Atlanta,ArcGIS,robbery,298,365,365
+2026-12-04,Atlanta,ArcGIS,robbery,298,365,365
+2026-12-11,Atlanta,ArcGIS,robbery,298,365,365
+2026-12-18,Atlanta,ArcGIS,robbery,298,365,365
+2026-12-25,Atlanta,ArcGIS,robbery,298,365,365
+2026-07-10,Nashville,ArcGIS,fraud,2297,2349,2126
+2026-07-17,Nashville,ArcGIS,fraud,2317,2349,2146
+2026-07-24,Nashville,ArcGIS,fraud,2329,2351,2163
+2026-07-31,Nashville,ArcGIS,fraud,2344,2351,2172
+2026-08-07,Nashville,ArcGIS,fraud,2358,2351,2181
+2026-08-14,Nashville,ArcGIS,fraud,2366,2353,2204
+2026-08-21,Nashville,ArcGIS,fraud,2380,2356,2215
+2026-08-28,Nashville,ArcGIS,fraud,2386,2358,2225
+2026-09-04,Nashville,ArcGIS,fraud,2392,2358,2228
+2026-09-11,Nashville,ArcGIS,fraud,2396,2359,2235
+2026-09-18,Nashville,ArcGIS,fraud,2400,2360,2241
+2026-09-25,Nashville,ArcGIS,fraud,2404,2360,2247
+2026-10-02,Nashville,ArcGIS,fraud,2406,2360,2255
+2026-10-09,Nashville,ArcGIS,fraud,2410,2362,2260
+2026-10-16,Nashville,ArcGIS,fraud,2414,2364,2265
+2026-10-23,Nashville,ArcGIS,fraud,2416,2365,2267
+2026-10-30,Nashville,ArcGIS,fraud,2417,2366,2270
+2026-11-06,Nashville,ArcGIS,fraud,2418,2366,2275
+2026-11-13,Nashville,ArcGIS,fraud,2419,2366,2279
+2026-11-20,Nashville,ArcGIS,fraud,2421,2367,2283
+2026-11-27,Nashville,ArcGIS,fraud,2422,2367,2285
+2026-12-04,Nashville,ArcGIS,fraud,2424,2368,2287
+2026-12-11,Nashville,ArcGIS,fraud,2450,2369,2291
+2026-12-18,Nashville,ArcGIS,fraud,2455,2369,2291
+2026-12-25,Nashville,ArcGIS,fraud,2455,2371,2295
+2026-07-10,Nashville,ArcGIS,robbery,415,550,548
+2026-07-17,Nashville,ArcGIS,robbery,415,550,548
+2026-07-24,Nashville,ArcGIS,robbery,415,550,549
+2026-07-31,Nashville,ArcGIS,robbery,415,550,549
+2026-08-07,Nashville,ArcGIS,robbery,416,550,549
+2026-08-14,Nashville,ArcGIS,robbery,417,550,549
+2026-08-21,Nashville,ArcGIS,robbery,417,550,549
+2026-08-28,Nashville,ArcGIS,robbery,417,550,549
+2026-09-04,Nashville,ArcGIS,robbery,417,550,549
+2026-09-11,Nashville,ArcGIS,robbery,417,550,549
+2026-09-18,Nashville,ArcGIS,robbery,417,550,549
+2026-09-25,Nashville,ArcGIS,robbery,417,550,549
+2026-10-02,Nashville,ArcGIS,robbery,417,550,549
+2026-10-09,Nashville,ArcGIS,robbery,417,550,549
+2026-10-16,Nashville,ArcGIS,robbery,417,550,550
+2026-10-23,Nashville,ArcGIS,robbery,417,550,550
+2026-10-30,Nashville,ArcGIS,robbery,417,550,550
+2026-11-06,Nashville,ArcGIS,robbery,417,550,550
+2026-11-13,Nashville,ArcGIS,robbery,417,550,550
+2026-11-20,Nashville,ArcGIS,robbery,417,550,550
+2026-11-27,Nashville,ArcGIS,robbery,417,550,550
+2026-12-04,Nashville,ArcGIS,robbery,417,550,550
+2026-12-11,Nashville,ArcGIS,robbery,417,550,550
+2026-12-18,Nashville,ArcGIS,robbery,417,550,550
+2026-12-25,Nashville,ArcGIS,robbery,417,550,550
+2026-07-10,Columbus,ArcGIS,rape,515,594,515
+2026-07-17,Columbus,ArcGIS,rape,520,594,518
+2026-07-24,Columbus,ArcGIS,rape,522,595,521
+2026-07-31,Columbus,ArcGIS,rape,529,596,525
+2026-08-07,Columbus,ArcGIS,rape,531,598,531
+2026-08-14,Columbus,ArcGIS,rape,533,598,535
+2026-08-21,Columbus,ArcGIS,rape,534,599,537
+2026-08-28,Columbus,ArcGIS,rape,535,599,539
+2026-09-04,Columbus,ArcGIS,rape,540,599,541
+2026-09-11,Columbus,ArcGIS,rape,541,599,541
+2026-09-18,Columbus,ArcGIS,rape,544,600,541
+2026-09-25,Columbus,ArcGIS,rape,544,601,543
+2026-10-02,Columbus,ArcGIS,rape,546,601,543
+2026-10-09,Columbus,ArcGIS,rape,549,601,544
+2026-10-16,Columbus,ArcGIS,rape,549,601,545
+2026-10-23,Columbus,ArcGIS,rape,549,601,546
+2026-10-30,Columbus,ArcGIS,rape,549,601,547
+2026-11-06,Columbus,ArcGIS,rape,550,601,548
+2026-11-13,Columbus,ArcGIS,rape,551,601,551
+2026-11-20,Columbus,ArcGIS,rape,552,601,552
+2026-11-27,Columbus,ArcGIS,rape,552,601,555
+2026-12-04,Columbus,ArcGIS,rape,555,601,557
+2026-12-11,Columbus,ArcGIS,rape,556,601,559
+2026-12-18,Columbus,ArcGIS,rape,557,602,560
+2026-12-25,Columbus,ArcGIS,rape,557,602,561
+2026-07-10,Columbus,ArcGIS,fraud,1559,1607,1444
+2026-07-17,Columbus,ArcGIS,fraud,1582,1608,1460
+2026-07-24,Columbus,ArcGIS,fraud,1588,1608,1461
+2026-07-31,Columbus,ArcGIS,fraud,1601,1609,1471
+2026-08-07,Columbus,ArcGIS,fraud,1608,1611,1482
+2026-08-14,Columbus,ArcGIS,fraud,1613,1611,1491
+2026-08-21,Columbus,ArcGIS,fraud,1621,1611,1500
+2026-08-28,Columbus,ArcGIS,fraud,1624,1612,1503
+2026-09-04,Columbus,ArcGIS,fraud,1635,1612,1508
+2026-09-11,Columbus,ArcGIS,fraud,1639,1612,1514
+2026-09-18,Columbus,ArcGIS,fraud,1644,1615,1518
+2026-09-25,Columbus,ArcGIS,fraud,1654,1615,1522
+2026-10-02,Columbus,ArcGIS,fraud,1662,1617,1529
+2026-10-09,Columbus,ArcGIS,fraud,1667,1619,1533
+2026-10-16,Columbus,ArcGIS,fraud,1669,1621,1537
+2026-10-23,Columbus,ArcGIS,fraud,1673,1621,1538
+2026-10-30,Columbus,ArcGIS,fraud,1675,1622,1542
+2026-11-06,Columbus,ArcGIS,fraud,1681,1622,1542
+2026-11-13,Columbus,ArcGIS,fraud,1683,1623,1545
+2026-11-20,Columbus,ArcGIS,fraud,1687,1624,1546
+2026-11-27,Columbus,ArcGIS,fraud,1690,1625,1548
+2026-12-04,Columbus,ArcGIS,fraud,1693,1626,1554
+2026-12-11,Columbus,ArcGIS,fraud,1696,1627,1556
+2026-12-18,Columbus,ArcGIS,fraud,1697,1628,1558
+2026-12-25,Columbus,ArcGIS,fraud,1698,1628,1560
+2026-07-10,Columbus,ArcGIS,robbery,449,512,510
+2026-07-17,Columbus,ArcGIS,robbery,449,512,510
+2026-07-24,Columbus,ArcGIS,robbery,449,512,510
+2026-07-31,Columbus,ArcGIS,robbery,449,512,510
+2026-08-07,Columbus,ArcGIS,robbery,449,512,511
+2026-08-14,Columbus,ArcGIS,robbery,449,512,511
+2026-08-21,Columbus,ArcGIS,robbery,449,512,511
+2026-08-28,Columbus,ArcGIS,robbery,449,512,511
+2026-09-04,Columbus,ArcGIS,robbery,449,512,511
+2026-09-11,Columbus,ArcGIS,robbery,449,512,511
+2026-09-18,Columbus,ArcGIS,robbery,449,512,511
+2026-09-25,Columbus,ArcGIS,robbery,449,512,511
+2026-10-02,Columbus,ArcGIS,robbery,449,512,511
+2026-10-09,Columbus,ArcGIS,robbery,449,512,511
+2026-10-16,Columbus,ArcGIS,robbery,449,512,511
+2026-10-23,Columbus,ArcGIS,robbery,449,512,511
+2026-10-30,Columbus,ArcGIS,robbery,449,512,511
+2026-11-06,Columbus,ArcGIS,robbery,449,512,511
+2026-11-13,Columbus,ArcGIS,robbery,449,512,511
+2026-11-20,Columbus,ArcGIS,robbery,449,512,511
+2026-11-27,Columbus,ArcGIS,robbery,449,512,511
+2026-12-04,Columbus,ArcGIS,robbery,449,512,511
+2026-12-11,Columbus,ArcGIS,robbery,449,512,511
+2026-12-18,Columbus,ArcGIS,robbery,449,512,511
+2026-12-25,Columbus,ArcGIS,robbery,449,512,511
+2026-07-10,Cleveland,ArcGIS,rape,208,223,211
+2026-07-17,Cleveland,ArcGIS,rape,208,223,213
+2026-07-24,Cleveland,ArcGIS,rape,211,223,213
+2026-07-31,Cleveland,ArcGIS,rape,212,223,214
+2026-08-07,Cleveland,ArcGIS,rape,215,223,214
+2026-08-14,Cleveland,ArcGIS,rape,215,223,214
+2026-08-21,Cleveland,ArcGIS,rape,215,223,214
+2026-08-28,Cleveland,ArcGIS,rape,215,223,214
+2026-09-04,Cleveland,ArcGIS,rape,215,223,214
+2026-09-11,Cleveland,ArcGIS,rape,215,223,215
+2026-09-18,Cleveland,ArcGIS,rape,215,223,215
+2026-09-25,Cleveland,ArcGIS,rape,215,223,215
+2026-10-02,Cleveland,ArcGIS,rape,215,223,216
+2026-10-09,Cleveland,ArcGIS,rape,215,223,216
+2026-10-16,Cleveland,ArcGIS,rape,215,223,216
+2026-10-23,Cleveland,ArcGIS,rape,215,223,217
+2026-10-30,Cleveland,ArcGIS,rape,216,223,217
+2026-11-06,Cleveland,ArcGIS,rape,216,223,217
+2026-11-13,Cleveland,ArcGIS,rape,216,224,217
+2026-11-20,Cleveland,ArcGIS,rape,216,224,217
+2026-11-27,Cleveland,ArcGIS,rape,216,224,217
+2026-12-04,Cleveland,ArcGIS,rape,216,224,217
+2026-12-11,Cleveland,ArcGIS,rape,216,224,217
+2026-12-18,Cleveland,ArcGIS,rape,216,225,217
+2026-12-25,Cleveland,ArcGIS,rape,216,225,217
+2026-07-10,Cleveland,ArcGIS,fraud,499,902,802
+2026-07-17,Cleveland,ArcGIS,fraud,505,903,812
+2026-07-24,Cleveland,ArcGIS,fraud,509,903,823
+2026-07-31,Cleveland,ArcGIS,fraud,513,903,832
+2026-08-07,Cleveland,ArcGIS,fraud,517,905,836
+2026-08-14,Cleveland,ArcGIS,fraud,526,905,839
+2026-08-21,Cleveland,ArcGIS,fraud,527,905,842
+2026-08-28,Cleveland,ArcGIS,fraud,530,907,844
+2026-09-04,Cleveland,ArcGIS,fraud,530,907,845
+2026-09-11,Cleveland,ArcGIS,fraud,532,907,847
+2026-09-18,Cleveland,ArcGIS,fraud,533,907,851
+2026-09-25,Cleveland,ArcGIS,fraud,534,907,855
+2026-10-02,Cleveland,ArcGIS,fraud,535,907,858
+2026-10-09,Cleveland,ArcGIS,fraud,537,907,861
+2026-10-16,Cleveland,ArcGIS,fraud,537,907,864
+2026-10-23,Cleveland,ArcGIS,fraud,539,909,867
+2026-10-30,Cleveland,ArcGIS,fraud,539,909,867
+2026-11-06,Cleveland,ArcGIS,fraud,539,909,869
+2026-11-13,Cleveland,ArcGIS,fraud,539,909,870
+2026-11-20,Cleveland,ArcGIS,fraud,540,909,871
+2026-11-27,Cleveland,ArcGIS,fraud,540,909,871
+2026-12-04,Cleveland,ArcGIS,fraud,541,909,874
+2026-12-11,Cleveland,ArcGIS,fraud,541,910,876
+2026-12-18,Cleveland,ArcGIS,fraud,542,911,878
+2026-12-25,Cleveland,ArcGIS,fraud,542,911,880
+2026-07-10,Cleveland,ArcGIS,robbery,485,622,619
+2026-07-17,Cleveland,ArcGIS,robbery,485,622,619
+2026-07-24,Cleveland,ArcGIS,robbery,485,622,619
+2026-07-31,Cleveland,ArcGIS,robbery,485,622,619
+2026-08-07,Cleveland,ArcGIS,robbery,485,622,619
+2026-08-14,Cleveland,ArcGIS,robbery,485,622,619
+2026-08-21,Cleveland,ArcGIS,robbery,485,622,619
+2026-08-28,Cleveland,ArcGIS,robbery,485,622,619
+2026-09-04,Cleveland,ArcGIS,robbery,485,622,620
+2026-09-11,Cleveland,ArcGIS,robbery,485,622,620
+2026-09-18,Cleveland,ArcGIS,robbery,485,622,620
+2026-09-25,Cleveland,ArcGIS,robbery,485,622,620
+2026-10-02,Cleveland,ArcGIS,robbery,485,622,620
+2026-10-09,Cleveland,ArcGIS,robbery,485,622,620
+2026-10-16,Cleveland,ArcGIS,robbery,485,622,620
+2026-10-23,Cleveland,ArcGIS,robbery,485,622,620
+2026-10-30,Cleveland,ArcGIS,robbery,485,622,620
+2026-11-06,Cleveland,ArcGIS,robbery,485,622,620
+2026-11-13,Cleveland,ArcGIS,robbery,485,622,620
+2026-11-20,Cleveland,ArcGIS,robbery,485,622,620
+2026-11-27,Cleveland,ArcGIS,robbery,485,622,620
+2026-12-04,Cleveland,ArcGIS,robbery,485,622,620
+2026-12-11,Cleveland,ArcGIS,robbery,485,622,620
+2026-12-18,Cleveland,ArcGIS,robbery,485,622,620
+2026-12-25,Cleveland,ArcGIS,robbery,485,622,620
+2026-07-10,Louisville,ArcGIS,rape,153,154,151
+2026-07-17,Louisville,ArcGIS,rape,153,154,151
+2026-07-24,Louisville,ArcGIS,rape,153,154,151
+2026-07-31,Louisville,ArcGIS,rape,154,154,151
+2026-08-07,Louisville,ArcGIS,rape,154,154,151
+2026-08-14,Louisville,ArcGIS,rape,155,154,152
+2026-08-21,Louisville,ArcGIS,rape,155,154,152
+2026-08-28,Louisville,ArcGIS,rape,155,154,152
+2026-09-04,Louisville,ArcGIS,rape,155,154,152
+2026-09-11,Louisville,ArcGIS,rape,155,154,152
+2026-09-18,Louisville,ArcGIS,rape,155,154,152
+2026-09-25,Louisville,ArcGIS,rape,155,154,152
+2026-10-02,Louisville,ArcGIS,rape,155,154,152
+2026-10-09,Louisville,ArcGIS,rape,155,154,152
+2026-10-16,Louisville,ArcGIS,rape,155,154,152
+2026-10-23,Louisville,ArcGIS,rape,155,154,152
+2026-10-30,Louisville,ArcGIS,rape,155,154,152
+2026-11-06,Louisville,ArcGIS,rape,155,154,152
+2026-11-13,Louisville,ArcGIS,rape,155,154,152
+2026-11-20,Louisville,ArcGIS,rape,155,154,152
+2026-11-27,Louisville,ArcGIS,rape,155,154,153
+2026-12-04,Louisville,ArcGIS,rape,155,154,153
+2026-12-11,Louisville,ArcGIS,rape,155,154,153
+2026-12-18,Louisville,ArcGIS,rape,155,154,154
+2026-12-25,Louisville,ArcGIS,rape,155,154,154
+2026-07-10,Louisville,ArcGIS,fraud,919,1224,1150
+2026-07-17,Louisville,ArcGIS,fraud,927,1224,1150
+2026-07-24,Louisville,ArcGIS,fraud,930,1224,1150
+2026-07-31,Louisville,ArcGIS,fraud,932,1225,1155
+2026-08-07,Louisville,ArcGIS,fraud,941,1225,1160
+2026-08-14,Louisville,ArcGIS,fraud,943,1226,1160
+2026-08-21,Louisville,ArcGIS,fraud,948,1227,1166
+2026-08-28,Louisville,ArcGIS,fraud,952,1227,1171
+2026-09-04,Louisville,ArcGIS,fraud,960,1227,1173
+2026-09-11,Louisville,ArcGIS,fraud,964,1227,1179
+2026-09-18,Louisville,ArcGIS,fraud,965,1227,1180
+2026-09-25,Louisville,ArcGIS,fraud,970,1227,1184
+2026-10-02,Louisville,ArcGIS,fraud,972,1227,1185
+2026-10-09,Louisville,ArcGIS,fraud,973,1227,1188
+2026-10-16,Louisville,ArcGIS,fraud,975,1227,1189
+2026-10-23,Louisville,ArcGIS,fraud,976,1227,1189
+2026-10-30,Louisville,ArcGIS,fraud,980,1228,1189
+2026-11-06,Louisville,ArcGIS,fraud,984,1228,1191
+2026-11-13,Louisville,ArcGIS,fraud,986,1228,1191
+2026-11-20,Louisville,ArcGIS,fraud,986,1228,1192
+2026-11-27,Louisville,ArcGIS,fraud,987,1228,1192
+2026-12-04,Louisville,ArcGIS,fraud,988,1228,1194
+2026-12-11,Louisville,ArcGIS,fraud,989,1229,1195
+2026-12-18,Louisville,ArcGIS,fraud,989,1230,1195
+2026-12-25,Louisville,ArcGIS,fraud,989,1231,1195
+2026-07-10,Louisville,ArcGIS,robbery,305,398,397
+2026-07-17,Louisville,ArcGIS,robbery,305,398,397
+2026-07-24,Louisville,ArcGIS,robbery,305,398,397
+2026-07-31,Louisville,ArcGIS,robbery,305,398,398
+2026-08-07,Louisville,ArcGIS,robbery,305,398,398
+2026-08-14,Louisville,ArcGIS,robbery,305,398,398
+2026-08-21,Louisville,ArcGIS,robbery,305,398,398
+2026-08-28,Louisville,ArcGIS,robbery,305,398,398
+2026-09-04,Louisville,ArcGIS,robbery,305,398,398
+2026-09-11,Louisville,ArcGIS,robbery,305,398,398
+2026-09-18,Louisville,ArcGIS,robbery,305,398,398
+2026-09-25,Louisville,ArcGIS,robbery,305,398,398
+2026-10-02,Louisville,ArcGIS,robbery,305,398,398
+2026-10-09,Louisville,ArcGIS,robbery,305,398,398
+2026-10-16,Louisville,ArcGIS,robbery,305,398,398
+2026-10-23,Louisville,ArcGIS,robbery,305,398,398
+2026-10-30,Louisville,ArcGIS,robbery,305,398,398
+2026-11-06,Louisville,ArcGIS,robbery,305,398,398
+2026-11-13,Louisville,ArcGIS,robbery,305,398,398
+2026-11-20,Louisville,ArcGIS,robbery,305,398,398
+2026-11-27,Louisville,ArcGIS,robbery,305,398,398
+2026-12-04,Louisville,ArcGIS,robbery,305,398,398
+2026-12-11,Louisville,ArcGIS,robbery,305,398,398
+2026-12-18,Louisville,ArcGIS,robbery,305,398,398
+2026-12-25,Louisville,ArcGIS,robbery,305,398,398
+2026-07-10,Minneapolis,ArcGIS,fraud,886,880,790
+2026-07-17,Minneapolis,ArcGIS,fraud,893,880,799
+2026-07-24,Minneapolis,ArcGIS,fraud,897,881,806
+2026-07-31,Minneapolis,ArcGIS,fraud,900,881,812
+2026-08-07,Minneapolis,ArcGIS,fraud,905,883,815
+2026-08-14,Minneapolis,ArcGIS,fraud,910,883,821
+2026-08-21,Minneapolis,ArcGIS,fraud,912,883,825
+2026-08-28,Minneapolis,ArcGIS,fraud,915,884,827
+2026-09-04,Minneapolis,ArcGIS,fraud,916,884,830
+2026-09-11,Minneapolis,ArcGIS,fraud,917,884,832
+2026-09-18,Minneapolis,ArcGIS,fraud,923,885,834
+2026-09-25,Minneapolis,ArcGIS,fraud,926,885,839
+2026-10-02,Minneapolis,ArcGIS,fraud,928,886,844
+2026-10-09,Minneapolis,ArcGIS,fraud,929,886,846
+2026-10-16,Minneapolis,ArcGIS,fraud,930,887,849
+2026-10-23,Minneapolis,ArcGIS,fraud,930,887,851
+2026-10-30,Minneapolis,ArcGIS,fraud,931,887,853
+2026-11-06,Minneapolis,ArcGIS,fraud,934,887,855
+2026-11-13,Minneapolis,ArcGIS,fraud,936,887,859
+2026-11-20,Minneapolis,ArcGIS,fraud,938,888,863
+2026-11-27,Minneapolis,ArcGIS,fraud,940,888,865
+2026-12-04,Minneapolis,ArcGIS,fraud,942,889,865
+2026-12-11,Minneapolis,ArcGIS,fraud,944,889,866
+2026-12-18,Minneapolis,ArcGIS,fraud,947,889,868
+2026-12-25,Minneapolis,ArcGIS,fraud,949,889,868
+2026-07-10,Minneapolis,ArcGIS,robbery,405,500,500
+2026-07-17,Minneapolis,ArcGIS,robbery,405,500,500
+2026-07-24,Minneapolis,ArcGIS,robbery,405,500,500
+2026-07-31,Minneapolis,ArcGIS,robbery,405,500,500
+2026-08-07,Minneapolis,ArcGIS,robbery,405,500,500
+2026-08-14,Minneapolis,ArcGIS,robbery,405,500,500
+2026-08-21,Minneapolis,ArcGIS,robbery,405,500,500
+2026-08-28,Minneapolis,ArcGIS,robbery,405,500,500
+2026-09-04,Minneapolis,ArcGIS,robbery,405,500,500
+2026-09-11,Minneapolis,ArcGIS,robbery,405,500,500
+2026-09-18,Minneapolis,ArcGIS,robbery,405,500,500
+2026-09-25,Minneapolis,ArcGIS,robbery,405,500,500
+2026-10-02,Minneapolis,ArcGIS,robbery,405,500,500
+2026-10-09,Minneapolis,ArcGIS,robbery,405,500,500
+2026-10-16,Minneapolis,ArcGIS,robbery,405,500,500
+2026-10-23,Minneapolis,ArcGIS,robbery,405,500,500
+2026-10-30,Minneapolis,ArcGIS,robbery,405,500,500
+2026-11-06,Minneapolis,ArcGIS,robbery,405,500,500
+2026-11-13,Minneapolis,ArcGIS,robbery,405,500,500
+2026-11-20,Minneapolis,ArcGIS,robbery,405,500,500
+2026-11-27,Minneapolis,ArcGIS,robbery,405,500,500
+2026-12-04,Minneapolis,ArcGIS,robbery,405,500,500
+2026-12-11,Minneapolis,ArcGIS,robbery,405,500,500
+2026-12-18,Minneapolis,ArcGIS,robbery,405,500,500
+2026-12-25,Minneapolis,ArcGIS,robbery,405,500,500
+2026-07-10,Denver,ArcGIS,fraud,514,474,437
+2026-07-17,Denver,ArcGIS,fraud,515,475,438
+2026-07-24,Denver,ArcGIS,fraud,518,475,439
+2026-07-31,Denver,ArcGIS,fraud,520,475,445
+2026-08-07,Denver,ArcGIS,fraud,523,475,447
+2026-08-14,Denver,ArcGIS,fraud,523,475,449
+2026-08-21,Denver,ArcGIS,fraud,523,475,451
+2026-08-28,Denver,ArcGIS,fraud,523,475,451
+2026-09-04,Denver,ArcGIS,fraud,524,476,454
+2026-09-11,Denver,ArcGIS,fraud,525,476,456
+2026-09-18,Denver,ArcGIS,fraud,527,476,457
+2026-09-25,Denver,ArcGIS,fraud,529,476,457
+2026-10-02,Denver,ArcGIS,fraud,530,476,460
+2026-10-09,Denver,ArcGIS,fraud,530,476,462
+2026-10-16,Denver,ArcGIS,fraud,531,476,462
+2026-10-23,Denver,ArcGIS,fraud,531,476,462
+2026-10-30,Denver,ArcGIS,fraud,531,476,462
+2026-11-06,Denver,ArcGIS,fraud,531,476,464
+2026-11-13,Denver,ArcGIS,fraud,532,476,464
+2026-11-20,Denver,ArcGIS,fraud,532,476,464
+2026-11-27,Denver,ArcGIS,fraud,532,476,464
+2026-12-04,Denver,ArcGIS,fraud,532,476,464
+2026-12-11,Denver,ArcGIS,fraud,533,476,464
+2026-12-18,Denver,ArcGIS,fraud,533,476,464
+2026-12-25,Denver,ArcGIS,fraud,533,476,464
+2026-07-10,Denver,ArcGIS,robbery,418,478,474
+2026-07-17,Denver,ArcGIS,robbery,419,478,474
+2026-07-24,Denver,ArcGIS,robbery,419,478,474
+2026-07-31,Denver,ArcGIS,robbery,419,478,474
+2026-08-07,Denver,ArcGIS,robbery,419,478,475
+2026-08-14,Denver,ArcGIS,robbery,419,478,475
+2026-08-21,Denver,ArcGIS,robbery,419,478,475
+2026-08-28,Denver,ArcGIS,robbery,419,478,475
+2026-09-04,Denver,ArcGIS,robbery,419,478,475
+2026-09-11,Denver,ArcGIS,robbery,419,478,475
+2026-09-18,Denver,ArcGIS,robbery,419,478,475
+2026-09-25,Denver,ArcGIS,robbery,419,478,475
+2026-10-02,Denver,ArcGIS,robbery,419,478,475
+2026-10-09,Denver,ArcGIS,robbery,419,478,475
+2026-10-16,Denver,ArcGIS,robbery,419,478,475
+2026-10-23,Denver,ArcGIS,robbery,419,478,475
+2026-10-30,Denver,ArcGIS,robbery,419,478,475
+2026-11-06,Denver,ArcGIS,robbery,419,478,475
+2026-11-13,Denver,ArcGIS,robbery,419,478,475
+2026-11-20,Denver,ArcGIS,robbery,419,478,475
+2026-11-27,Denver,ArcGIS,robbery,419,478,475
+2026-12-04,Denver,ArcGIS,robbery,419,478,475
+2026-12-11,Denver,ArcGIS,robbery,419,478,475
+2026-12-18,Denver,ArcGIS,robbery,419,478,475
+2026-12-25,Denver,ArcGIS,robbery,419,478,475
+2026-07-10,Fairfax County,ArcGIS,fraud,1596,1922,1657
+2026-07-17,Fairfax County,ArcGIS,fraud,1611,1922,1692
+2026-07-24,Fairfax County,ArcGIS,fraud,1643,1923,1708
+2026-07-31,Fairfax County,ArcGIS,fraud,1671,1924,1726
+2026-08-07,Fairfax County,ArcGIS,fraud,1686,1925,1745
+2026-08-14,Fairfax County,ArcGIS,fraud,1698,1926,1754
+2026-08-21,Fairfax County,ArcGIS,fraud,1709,1926,1763
+2026-08-28,Fairfax County,ArcGIS,fraud,1723,1926,1775
+2026-09-04,Fairfax County,ArcGIS,fraud,1727,1926,1784
+2026-09-11,Fairfax County,ArcGIS,fraud,1734,1929,1792
+2026-09-18,Fairfax County,ArcGIS,fraud,1739,1932,1798
+2026-09-25,Fairfax County,ArcGIS,fraud,1748,1933,1799
+2026-10-02,Fairfax County,ArcGIS,fraud,1755,1933,1803
+2026-10-09,Fairfax County,ArcGIS,fraud,1760,1934,1807
+2026-10-16,Fairfax County,ArcGIS,fraud,1769,1934,1812
+2026-10-23,Fairfax County,ArcGIS,fraud,1777,1934,1815
+2026-10-30,Fairfax County,ArcGIS,fraud,1785,1935,1821
+2026-11-06,Fairfax County,ArcGIS,fraud,1788,1936,1825
+2026-11-13,Fairfax County,ArcGIS,fraud,1789,1936,1828
+2026-11-20,Fairfax County,ArcGIS,fraud,1791,1936,1833
+2026-11-27,Fairfax County,ArcGIS,fraud,1794,1936,1833
+2026-12-04,Fairfax County,ArcGIS,fraud,1799,1937,1836
+2026-12-11,Fairfax County,ArcGIS,fraud,1801,1937,1841
+2026-12-18,Fairfax County,ArcGIS,fraud,1801,1937,1845
+2026-12-25,Fairfax County,ArcGIS,fraud,1801,1937,1848
+2026-07-10,Fairfax County,ArcGIS,robbery,161,181,180
+2026-07-17,Fairfax County,ArcGIS,robbery,161,181,180
+2026-07-24,Fairfax County,ArcGIS,robbery,161,181,180
+2026-07-31,Fairfax County,ArcGIS,robbery,161,181,180
+2026-08-07,Fairfax County,ArcGIS,robbery,161,181,180
+2026-08-14,Fairfax County,ArcGIS,robbery,161,181,180
+2026-08-21,Fairfax County,ArcGIS,robbery,161,181,180
+2026-08-28,Fairfax County,ArcGIS,robbery,161,181,180
+2026-09-04,Fairfax County,ArcGIS,robbery,161,181,181
+2026-09-11,Fairfax County,ArcGIS,robbery,161,181,181
+2026-09-18,Fairfax County,ArcGIS,robbery,161,181,181
+2026-09-25,Fairfax County,ArcGIS,robbery,161,181,181
+2026-10-02,Fairfax County,ArcGIS,robbery,161,181,181
+2026-10-09,Fairfax County,ArcGIS,robbery,161,181,181
+2026-10-16,Fairfax County,ArcGIS,robbery,161,181,181
+2026-10-23,Fairfax County,ArcGIS,robbery,161,181,181
+2026-10-30,Fairfax County,ArcGIS,robbery,161,181,181
+2026-11-06,Fairfax County,ArcGIS,robbery,161,181,181
+2026-11-13,Fairfax County,ArcGIS,robbery,161,181,181
+2026-11-20,Fairfax County,ArcGIS,robbery,161,181,181
+2026-11-27,Fairfax County,ArcGIS,robbery,161,181,181
+2026-12-04,Fairfax County,ArcGIS,robbery,161,181,181
+2026-12-11,Fairfax County,ArcGIS,robbery,161,181,181
+2026-12-18,Fairfax County,ArcGIS,robbery,161,181,181
+2026-12-25,Fairfax County,ArcGIS,robbery,161,181,181
+2026-07-10,St. Louis County,ArcGIS,rape,79,95,82
+2026-07-17,St. Louis County,ArcGIS,rape,79,95,82
+2026-07-24,St. Louis County,ArcGIS,rape,80,95,83
+2026-07-31,St. Louis County,ArcGIS,rape,81,95,83
+2026-08-07,St. Louis County,ArcGIS,rape,81,95,83
+2026-08-14,St. Louis County,ArcGIS,rape,82,95,83
+2026-08-21,St. Louis County,ArcGIS,rape,82,95,85
+2026-08-28,St. Louis County,ArcGIS,rape,82,95,85
+2026-09-04,St. Louis County,ArcGIS,rape,82,95,85
+2026-09-11,St. Louis County,ArcGIS,rape,82,95,86
+2026-09-18,St. Louis County,ArcGIS,rape,82,95,87
+2026-09-25,St. Louis County,ArcGIS,rape,82,95,88
+2026-10-02,St. Louis County,ArcGIS,rape,82,95,88
+2026-10-09,St. Louis County,ArcGIS,rape,83,95,88
+2026-10-16,St. Louis County,ArcGIS,rape,83,95,88
+2026-10-23,St. Louis County,ArcGIS,rape,83,95,88
+2026-10-30,St. Louis County,ArcGIS,rape,83,96,88
+2026-11-06,St. Louis County,ArcGIS,rape,83,96,88
+2026-11-13,St. Louis County,ArcGIS,rape,84,96,89
+2026-11-20,St. Louis County,ArcGIS,rape,84,96,92
+2026-11-27,St. Louis County,ArcGIS,rape,84,96,92
+2026-12-04,St. Louis County,ArcGIS,rape,84,96,92
+2026-12-11,St. Louis County,ArcGIS,rape,84,97,92
+2026-12-18,St. Louis County,ArcGIS,rape,84,97,92
+2026-12-25,St. Louis County,ArcGIS,rape,84,97,92
+2026-07-10,St. Louis County,ArcGIS,fraud,1082,966,886
+2026-07-17,St. Louis County,ArcGIS,fraud,1094,966,894
+2026-07-24,St. Louis County,ArcGIS,fraud,1100,966,900
+2026-07-31,St. Louis County,ArcGIS,fraud,1105,966,908
+2026-08-07,St. Louis County,ArcGIS,fraud,1109,967,912
+2026-08-14,St. Louis County,ArcGIS,fraud,1116,968,917
+2026-08-21,St. Louis County,ArcGIS,fraud,1118,968,920
+2026-08-28,St. Louis County,ArcGIS,fraud,1124,969,922
+2026-09-04,St. Louis County,ArcGIS,fraud,1130,969,922
+2026-09-11,St. Louis County,ArcGIS,fraud,1130,969,924
+2026-09-18,St. Louis County,ArcGIS,fraud,1135,969,926
+2026-09-25,St. Louis County,ArcGIS,fraud,1136,969,927
+2026-10-02,St. Louis County,ArcGIS,fraud,1138,969,929
+2026-10-09,St. Louis County,ArcGIS,fraud,1140,969,930
+2026-10-16,St. Louis County,ArcGIS,fraud,1145,970,931
+2026-10-23,St. Louis County,ArcGIS,fraud,1146,970,933
+2026-10-30,St. Louis County,ArcGIS,fraud,1151,970,937
+2026-11-06,St. Louis County,ArcGIS,fraud,1151,970,937
+2026-11-13,St. Louis County,ArcGIS,fraud,1153,971,938
+2026-11-20,St. Louis County,ArcGIS,fraud,1153,971,941
+2026-11-27,St. Louis County,ArcGIS,fraud,1153,971,941
+2026-12-04,St. Louis County,ArcGIS,fraud,1154,971,941
+2026-12-11,St. Louis County,ArcGIS,fraud,1154,971,942
+2026-12-18,St. Louis County,ArcGIS,fraud,1154,971,943
+2026-12-25,St. Louis County,ArcGIS,fraud,1154,971,943
+2026-07-10,St. Louis County,ArcGIS,robbery,156,161,160
+2026-07-17,St. Louis County,ArcGIS,robbery,156,161,161
+2026-07-24,St. Louis County,ArcGIS,robbery,156,161,161
+2026-07-31,St. Louis County,ArcGIS,robbery,156,161,161
+2026-08-07,St. Louis County,ArcGIS,robbery,156,161,161
+2026-08-14,St. Louis County,ArcGIS,robbery,156,161,161
+2026-08-21,St. Louis County,ArcGIS,robbery,156,161,161
+2026-08-28,St. Louis County,ArcGIS,robbery,156,161,161
+2026-09-04,St. Louis County,ArcGIS,robbery,156,161,161
+2026-09-11,St. Louis County,ArcGIS,robbery,156,161,161
+2026-09-18,St. Louis County,ArcGIS,robbery,156,161,161
+2026-09-25,St. Louis County,ArcGIS,robbery,156,161,161
+2026-10-02,St. Louis County,ArcGIS,robbery,156,161,161
+2026-10-09,St. Louis County,ArcGIS,robbery,156,161,161
+2026-10-16,St. Louis County,ArcGIS,robbery,156,161,161
+2026-10-23,St. Louis County,ArcGIS,robbery,156,161,161
+2026-10-30,St. Louis County,ArcGIS,robbery,156,161,161
+2026-11-06,St. Louis County,ArcGIS,robbery,156,161,161
+2026-11-13,St. Louis County,ArcGIS,robbery,156,161,161
+2026-11-20,St. Louis County,ArcGIS,robbery,156,161,161
+2026-11-27,St. Louis County,ArcGIS,robbery,156,161,161
+2026-12-04,St. Louis County,ArcGIS,robbery,156,161,161
+2026-12-11,St. Louis County,ArcGIS,robbery,156,161,161
+2026-12-18,St. Louis County,ArcGIS,robbery,156,161,161
+2026-12-25,St. Louis County,ArcGIS,robbery,156,161,161
+2026-07-10,Boise,ArcGIS,rape,74,75,66
+2026-07-17,Boise,ArcGIS,rape,75,75,68
+2026-07-24,Boise,ArcGIS,rape,76,75,69
+2026-07-31,Boise,ArcGIS,rape,76,75,69
+2026-08-07,Boise,ArcGIS,rape,77,75,69
+2026-08-14,Boise,ArcGIS,rape,77,75,69
+2026-08-21,Boise,ArcGIS,rape,78,75,69
+2026-08-28,Boise,ArcGIS,rape,79,75,69
+2026-09-04,Boise,ArcGIS,rape,80,75,69
+2026-09-11,Boise,ArcGIS,rape,80,75,69
+2026-09-18,Boise,ArcGIS,rape,80,75,69
+2026-09-25,Boise,ArcGIS,rape,80,75,69
+2026-10-02,Boise,ArcGIS,rape,80,75,69
+2026-10-09,Boise,ArcGIS,rape,81,75,69
+2026-10-16,Boise,ArcGIS,rape,81,75,69
+2026-10-23,Boise,ArcGIS,rape,81,75,70
+2026-10-30,Boise,ArcGIS,rape,81,75,70
+2026-11-06,Boise,ArcGIS,rape,82,75,70
+2026-11-13,Boise,ArcGIS,rape,82,75,71
+2026-11-20,Boise,ArcGIS,rape,82,75,71
+2026-11-27,Boise,ArcGIS,rape,82,77,71
+2026-12-04,Boise,ArcGIS,rape,82,77,71
+2026-12-11,Boise,ArcGIS,rape,82,77,71
+2026-12-18,Boise,ArcGIS,rape,82,77,71
+2026-12-25,Boise,ArcGIS,rape,82,77,71
+2026-07-10,Boise,ArcGIS,fraud,417,576,520
+2026-07-17,Boise,ArcGIS,fraud,423,576,523
+2026-07-24,Boise,ArcGIS,fraud,423,576,526
+2026-07-31,Boise,ArcGIS,fraud,425,576,530
+2026-08-07,Boise,ArcGIS,fraud,425,576,532
+2026-08-14,Boise,ArcGIS,fraud,429,576,536
+2026-08-21,Boise,ArcGIS,fraud,430,576,538
+2026-08-28,Boise,ArcGIS,fraud,431,576,540
+2026-09-04,Boise,ArcGIS,fraud,432,576,543
+2026-09-11,Boise,ArcGIS,fraud,433,576,545
+2026-09-18,Boise,ArcGIS,fraud,436,576,548
+2026-09-25,Boise,ArcGIS,fraud,436,576,548
+2026-10-02,Boise,ArcGIS,fraud,437,577,549
+2026-10-09,Boise,ArcGIS,fraud,439,577,549
+2026-10-16,Boise,ArcGIS,fraud,441,577,552
+2026-10-23,Boise,ArcGIS,fraud,443,577,555
+2026-10-30,Boise,ArcGIS,fraud,445,577,555
+2026-11-06,Boise,ArcGIS,fraud,445,577,557
+2026-11-13,Boise,ArcGIS,fraud,445,577,559
+2026-11-20,Boise,ArcGIS,fraud,445,577,560
+2026-11-27,Boise,ArcGIS,fraud,445,577,561
+2026-12-04,Boise,ArcGIS,fraud,446,577,561
+2026-12-11,Boise,ArcGIS,fraud,446,577,561
+2026-12-18,Boise,ArcGIS,fraud,446,577,561
+2026-12-25,Boise,ArcGIS,fraud,446,577,561
+2026-07-10,Bellevue,ArcGIS,fraud,168,195,174
+2026-07-17,Bellevue,ArcGIS,fraud,170,195,176
+2026-07-24,Bellevue,ArcGIS,fraud,171,195,178
+2026-07-31,Bellevue,ArcGIS,fraud,172,195,179
+2026-08-07,Bellevue,ArcGIS,fraud,174,195,179
+2026-08-14,Bellevue,ArcGIS,fraud,177,195,179
+2026-08-21,Bellevue,ArcGIS,fraud,179,196,181
+2026-08-28,Bellevue,ArcGIS,fraud,181,196,183
+2026-09-04,Bellevue,ArcGIS,fraud,182,196,184
+2026-09-11,Bellevue,ArcGIS,fraud,182,196,184
+2026-09-18,Bellevue,ArcGIS,fraud,182,196,184
+2026-09-25,Bellevue,ArcGIS,fraud,182,196,184
+2026-10-02,Bellevue,ArcGIS,fraud,182,196,186
+2026-10-09,Bellevue,ArcGIS,fraud,182,196,187
+2026-10-16,Bellevue,ArcGIS,fraud,182,196,187
+2026-10-23,Bellevue,ArcGIS,fraud,183,196,188
+2026-10-30,Bellevue,ArcGIS,fraud,183,196,188
+2026-11-06,Bellevue,ArcGIS,fraud,184,196,188
+2026-11-13,Bellevue,ArcGIS,fraud,184,196,188
+2026-11-20,Bellevue,ArcGIS,fraud,184,196,188
+2026-11-27,Bellevue,ArcGIS,fraud,184,196,188
+2026-12-04,Bellevue,ArcGIS,fraud,184,196,188
+2026-12-11,Bellevue,ArcGIS,fraud,184,196,188
+2026-12-18,Bellevue,ArcGIS,fraud,184,196,188
+2026-12-25,Bellevue,ArcGIS,fraud,184,196,188
+2026-07-10,Yakima,ArcGIS,fraud,136,137,128
+2026-07-17,Yakima,ArcGIS,fraud,137,138,128
+2026-07-24,Yakima,ArcGIS,fraud,139,139,128
+2026-07-31,Yakima,ArcGIS,fraud,140,139,129
+2026-08-07,Yakima,ArcGIS,fraud,140,139,129
+2026-08-14,Yakima,ArcGIS,fraud,141,140,130
+2026-08-21,Yakima,ArcGIS,fraud,141,141,132
+2026-08-28,Yakima,ArcGIS,fraud,142,141,132
+2026-09-04,Yakima,ArcGIS,fraud,142,141,132
+2026-09-11,Yakima,ArcGIS,fraud,142,141,132
+2026-09-18,Yakima,ArcGIS,fraud,142,141,133
+2026-09-25,Yakima,ArcGIS,fraud,143,141,133
+2026-10-02,Yakima,ArcGIS,fraud,143,141,133
+2026-10-09,Yakima,ArcGIS,fraud,143,141,134
+2026-10-16,Yakima,ArcGIS,fraud,143,141,134
+2026-10-23,Yakima,ArcGIS,fraud,143,141,134
+2026-10-30,Yakima,ArcGIS,fraud,143,141,134
+2026-11-06,Yakima,ArcGIS,fraud,143,141,134
+2026-11-13,Yakima,ArcGIS,fraud,143,141,135
+2026-11-20,Yakima,ArcGIS,fraud,143,141,135
+2026-11-27,Yakima,ArcGIS,fraud,143,141,135
+2026-12-04,Yakima,ArcGIS,fraud,143,141,135
+2026-12-11,Yakima,ArcGIS,fraud,143,141,135
+2026-12-18,Yakima,ArcGIS,fraud,143,141,135
+2026-12-25,Yakima,ArcGIS,fraud,143,141,135
