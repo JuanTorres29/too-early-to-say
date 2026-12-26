@@ -35,5 +35,5 @@ if (silent.length > PLACES.length / 3) throw new Error(`${silent.length} portals
 writeFileSync(file('docs/watch.json'), `${JSON.stringify({ read: today, silent, cells }, null, 1)}\n`);
 
 const HEADER = 'read,place,crime,to,this_year,last_year,last_year_then,usual,same_age', path = file('results/readings.csv');
-const before = existsSync(path) ? readFileSync(path, 'utf8').trim().split('\n').slice(1).filter((line) => !line.startsWith(today)) : [];
+const before = existsSync(path) ? readFileSync(path, 'utf8').trim().split(/\r?\n/).slice(1).filter((line) => !line.startsWith(today)) : [];
 writeFileSync(path, `${[HEADER, ...before, ...cells.map((c) => [today, c.place, c.crime, c.to, c.now, c.last, c.then, c.usual ?? '', c.fair ?? ''].join(','))].join('\n')}\n`);
