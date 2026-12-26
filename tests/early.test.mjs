@@ -180,6 +180,12 @@ test('what the README says about December 26, 2026', () => {
   }
 });
 
+test('what the README and the page say about June', () => {
+  const june = rows('../results/first-half-2026-by-month.csv').filter((r) => r.month === '2026-06'), change = (some) => 100 * (some.reduce((s, r) => s + +r.this_year, 0) / some.reduce((s, r) => s + +r.last_year, 0) - 1);
+  const [july, now] = [june.filter((r) => r.as_of === '2026-07-10'), june.filter((r) => r.as_of > '2026-07-10')].map((some) => `${Math.abs(change(some)).toFixed(1)}%`);
+  for (const path of ['../README.md', '../docs/index.html']) { const text = readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\s+/g, ' '); assert.ok(text.includes(`down ${july}`) && text.includes(`down ${now}`), `${path}: ${july}, ${now}`); }
+});
+
 test('what the README says about the first half of 2026', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8'), all = rows('../results/first-half-2026.csv');
   const signed = (x) => `${+(100 * x).toFixed(1) > 0 ? '+' : ''}${(100 * x).toFixed(1)}%`;
