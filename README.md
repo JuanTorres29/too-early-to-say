@@ -28,6 +28,15 @@ reports, and today it is up in 46.
 
 The reports warn that their figures are preliminary. For sexual assault they have moved one way: up.
 
+## It has been in the headlines
+
+In the spring of 2024 the Oakland police had crime down 33%, and the mayor, the governor and several newsrooms
+repeated it. In July the San Francisco Chronicle, which had printed it too,
+[found the problem](https://governing.com/management-and-administration/oakland-overstates-reductions-in-crime-due-to-faulty-data):
+the weekly report set an unfinished count of 2024 beside a finished count of 2023. It showed 17,969 crimes
+against 26,903. The report of a year earlier, for almost the same dates, had 24,244, so at the same age the
+fall was 26%. The Chronicle thought that the real one could be 20% or less.
+
 ## It is not one city, and it is not every crime
 
 We rebuilt the same comparison in seven cities: the year that just ended against the one before, read on
@@ -72,7 +81,11 @@ age they were up 7.3% in July, and they are up 7.0% today.
 | Fraud | 16 | -13.6% | -6.0% | -0.4% | -0.4% |
 | Robbery | 16 | -15.3% | -15.0% | -14.9% | -14.7% |
 
-[`results/first-half-2026.csv`](results/first-half-2026.csv) has the counts of each place and each week.
+The newest month moved the most. On July 10, rapes in June were down 11.2% from June of 2025, and now they are
+down 0.3%.
+
+[`results/first-half-2026.csv`](results/first-half-2026.csv) has the counts of each place and each week, and
+[`first-half-2026-by-month.csv`](results/first-half-2026-by-month.csv) those of rape by month.
 
 ## Where it is too early today
 
@@ -157,6 +170,7 @@ python -m pytest -q tests                   # the study
 node --test tests/early.test.mjs            # the check that runs in the browser
 node study/watch.mjs                        # the 17 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
+node study/months.mjs                       # rapes by month: results/first-half-2026-by-month.csv
 python -m http.server --directory docs      # the page
 ```
 
