@@ -150,12 +150,58 @@ PANELS.forEach(([crime, title], n) => onWidth($(`dots-${crime}`), (W) => {
 $('crimes').innerHTML = '<tr><th>The change from the year before</th><th>Times it was read</th><th>Too low</th><th>Points off, on average</th><th>Pointed the wrong way</th><th>At the same age: points off</th><th>Wrong way</th></tr>'
   + PANELS.map(([crime, title]) => { const s = D.summary[crime]; return `<tr><td>${title}</td><td>${s.comparisons}</td><td>${s.too_low}</td><td>${Math.abs(s.mean_miss).toFixed(1)}</td><td>${s.wrong_way}</td><td>${s.fair_size.toFixed(1)}</td><td>${s.fair_wrong_way} of ${s.fair_comparisons}</td></tr>`; }).join('');
 
+// --- Where it is too early today ---
+
+const [W, PLACES] = await Promise.all(['watch.json', 'places.json'].map(async (file) => (await fetch(file)).json()));
+const placeOf = (cell) => PLACES.find((p) => p.place === cell.place), ready = (cell) => cell.fair !== null && ['early', 'settled'].includes(cell.verdict);
+const called = (cell) => ({ what: placeOf(cell).crimes[cell.crime].what ?? NAMES[cell.crime][1], where: `in ${cell.place}` });
+const points = (x) => { const n = (100 * x).toFixed(1); return `${n} ${n === '1.0' ? 'point' : 'points'}`; };
+const drawn = W.cells.filter(ready).flatMap((c) => [c.usual, c.fair]), LOW = Math.floor(10 * Math.min(...drawn)) / 10, HIGH = Math.ceil(10 * Math.max(...drawn)) / 10;
+const across = (v) => `${((100 * (v - LOW)) / (HIGH - LOW)).toFixed(2)}%`, TENS = Array.from({ length: Math.round(10 * (HIGH - LOW)) + 1 }, (_, n) => Math.round(10 * LOW + n) / 10);
+const guides = TENS.map((v) => el('line', { x1: across(v), x2: across(v), y1: 0, y2: '100%', stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 })).join('');
+const lane = (c) => `<svg width="100%" height="44" aria-hidden="true">${guides}${el('line', { x1: across(c.usual), x2: across(c.fair), y1: 22, y2: 22, stroke: 'var(--wet)', 'stroke-width': 2 })}${el('rect', { x: across(c.usual), y: 13, width: 6, height: 18, transform: 'translate(-3 0)', fill: 'var(--wet)' })}${el('circle', { cx: across(c.fair), cy: 22, r: 6, fill: 'var(--ink)', stroke: 'var(--paper)', 'stroke-width': 1.5 })}</svg>`;
+let picked = 'rape';
+
+function watch() {
+  const cells = W.cells.filter((c) => c.crime === picked).sort((a, b) => ready(b) - ready(a) || (b.fair - b.usual) - (a.fair - a.usual)), good = cells.filter(ready), plain = NAMES[picked][1];
+  const turned = good.filter((c) => c.usual < 0 && c.fair > 0).length, gap = good.reduce((s, c) => s + c.fair - c.usual, 0) / good.length, old = plusDays(W.read, -21);
+  $('watch-says').textContent = gap < 0.01 ? `For ${plain} the two ways agree: on average they are ${points(gap)} apart, so the usual comparison can be printed.`
+    : `On average, the two ways are ${points(gap)} apart.${turned ? ` In ${turned} of the ${good.length} places, the usual one says that ${plain} fell this year, and at the same age they did not.` : ''}`;
+  $('watch').innerHTML = `<thead><tr><th scope="col">This year so far</th><th scope="col" class="lane"><svg width="100%" height="18" aria-hidden="true">${TENS.map((v) => el('text', { x: across(v), y: 13, 'text-anchor': 'middle' }, v ? signed(v, 0) : '0')).join('')}</svg></th><th scope="col">Usual</th><th scope="col">Same age</th></tr></thead><tbody>${cells.map((c) => `<tr><th scope="row"><button type="button" aria-expanded="false" data-cell="${W.cells.indexOf(c)}">${c.place}</button>${c.to < old ? `<span class="small quiet">to ${long(c.to, false)}</span>` : ''}</th>${ready(c)
+    ? `<td class="lane">${lane(c)}</td><td class="quiet">${signed(c.usual)}</td><td><b>${signed(c.fair)}</b></td>` : `<td colspan="3" class="small quiet none">${c.verdict === 'few' ? `Too few cases to compare: ${count(c.now)} this year and ${count(c.last)} last year` : 'These data cannot tell yet'}</td>`}</tr>`).join('')}</tbody>`;
+  for (const b of document.querySelectorAll('[data-crime]')) b.setAttribute('aria-pressed', b.dataset.crime === picked);
+  tell($('watch').querySelector('button'));
+}
+
+/** Opens a row: the sentence that can be printed, and why. */
+function tell(button) {
+  const shut = button.getAttribute('aria-expanded') === 'true';
+  $('watch').querySelector('.told')?.remove();
+  $('watch').querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded', 'false');
+  if (shut) return;
+  const c = W.cells[button.dataset.cell], links = placeOf(c).links;
+  button.setAttribute('aria-expanded', 'true');
+  button.closest('tr').insertAdjacentHTML('afterend', `<tr class="told"><td colspan="4">${story({ ...c, lastThen: c.then, fair: c.fair ?? NaN, past: [] }, { ...called(c), from: `${c.to.slice(0, 4)}-01-01`, to: c.to, asOf: c.asOf, off: c.off === null ? null : [c.off, c.offFair] })}
+    <p class="small quiet foot"><button type="button" class="again" data-again="${button.dataset.cell}">Ask the portal again now</button><span>From ${links.map((link, n) => `<a href="${link}">${n ? `and ${n + 1}` : new URL(link).hostname}</a>`).join(' ')}</span></p></td></tr>`);
+}
+$('watch').addEventListener('click', (e) => {
+  const { cell, again } = e.target.dataset;
+  if (cell !== undefined) tell(e.target);
+  if (again === undefined) return;
+  const c = W.cells[again], p = placeOf(c);
+  $('link').value = p.links.join(' ');
+  $('check').scrollIntoView();
+  read($('link').value, { ...p, ...called(c), words: p.crimes[c.crime].words }, true).then(() => $('answer').scrollIntoView({ block: 'nearest' }));
+});
+document.querySelector('.kinds').addEventListener('click', (e) => { if (e.target.dataset.crime) { picked = e.target.dataset.crime; watch(); } });
+$('watch-when').textContent = `Read on ${long(W.read)}.${W.silent.length ? ` ${W.silent.join(' and ')} did not answer that day.` : ''}`;
+
 // --- The check ---
 
 const TRIES = [
+  ['Rape in New York', 'https://data.cityofnewyork.us/d/5uac-w243 https://data.cityofnewyork.us/d/qgea-i56i', { words: 'rape', what: 'rapes', where: 'in New York' }],
   ['Sexual assault in Chicago', 'https://data.cityofchicago.org/d/ijzp-q8t2', { words: 'sexual assault', what: 'sexual assaults', where: 'in Chicago' }],
   ['Fraud in Seattle', 'https://cos-data.seattle.gov/d/tazs-3rd5', { words: 'fraud, identity theft, swindle, impersonation', what: 'fraud cases', where: 'in Seattle' }],
-  ['Identity theft in Mesa, Arizona', 'https://citydata.mesaaz.gov/d/t445-fism', { words: 'identity theft', what: 'identity thefts', where: 'in Mesa' }],
   ['Robbery in Austin', 'https://datahub.austintexas.gov/d/fdj4-gpfu', { words: 'robbery', what: 'robberies', where: 'in Austin' }],
   ['Drivers in crashes in Montgomery County, Maryland', 'https://data.montgomerycountymd.gov/d/mmzv-x632', { kind: '', words: '', what: 'drivers in crashes', where: 'in Montgomery County' }],
 ];
@@ -168,8 +214,8 @@ const busy = (on, text = '') => { document.querySelectorAll('.check button').for
 const explain = (e) => (e instanceof TypeError ? 'The portal did not answer. If it is not on Socrata, download the table as a CSV and open it here.' : /40[13]/.test(e.message) ? `${e.message}: it does not let other pages read it. Download the table as a CSV and open it here.` : /404/.test(e.message) ? `${e.message}: it has no data set with that link.` : `${e.message}.`);
 
 function fields(dates, texts, picked, more) {
-  options($('happened'), dates.map((c) => [c.field, c.name]), picked.happened);
-  options($('reported'), dates.map((c) => [c.field, c.name]).concat(source.data ? [[ENTERED, 'The day the row entered the portal']] : []), picked.reported);
+  options($('happened'), dates.map((c) => [c.field, c.name]), more.happened ?? picked.happened);
+  options($('reported'), dates.map((c) => [c.field, c.name]).concat(source.data ? [[ENTERED, 'The day the row entered the portal']] : []), more.reported ?? picked.reported);
   options($('kind'), [['', 'All the cases']].concat(texts.map((c) => [c.field, c.name])), more.kind ?? picked.kind ?? '');
   for (const key of ['words', 'what', 'where']) $(key).value = more[key] ?? '';
   $('columns').hidden = false;
@@ -203,8 +249,9 @@ async function read(link, more = {}, run = false) {
   const mine = ++turn;
   fail(''); $('columns').hidden = true; busy(true, 'Reading the columns…');
   try {
-    source = { data: await open(link) };
-    $('found').innerHTML = `<b>${escape(source.data.name)}</b>, on ${escape(source.data.domain)}. These columns are a guess: change them if they are wrong.`;
+    source = { data: await open(link), years: more.years };
+    const names = source.data.sets.map((s) => `<b>${escape(s.name)}</b>`);
+    $('found').innerHTML = `${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}, on ${escape(source.data.domain)}. ${more.happened ? 'These are the columns that the table above uses.' : 'These columns are a guess: change them if they are wrong.'}`;
     fields(source.data.dates, source.data.texts, source.data.guess, more);
     await dates();
     $('answer').innerHTML = '';
@@ -215,7 +262,7 @@ async function read(link, more = {}, run = false) {
 async function answer() {
   busy(true, 'The portal is counting. In the largest cities it takes half a minute…');
   try {
-    const o = { happened: $('happened').value, reported: $('reported').value, kind: $('kind').value, words: words(), from: $('from').value, to: $('to').value };
+    const o = { happened: $('happened').value, reported: $('reported').value, kind: $('kind').value, words: words(), from: $('from').value, to: $('to').value, years: source.years };
     if (!(o.from <= o.to)) throw new Error('The first day comes after the last one');
     if (o.happened === o.reported) throw new Error('The two dates are the same column');
     const [lists] = await Promise.all([source.data ? periods(source.data, o) : fromTable(source.table, o), match().catch(() => {})]);
@@ -224,27 +271,40 @@ async function answer() {
 }
 
 function result(c, o) {
-  const what = $('what').value.trim() || 'cases', where = $('where').value.trim(), them = `${what}${where ? ` ${where}` : ''}`, They = them[0].toUpperCase() + them.slice(1), year = o.to.slice(0, 4), before = String(+year - 1);
-  const whole = o.from === `${year}-01-01` && o.to === `${year}-12-31`, asOf = long(plusDays(source.span.reading, -1)), inside = whole ? `in ${year}` : `from ${long(o.from, o.from.slice(0, 4) !== year)} to ${long(o.to)}`;
+  if (c.verdict === 'unknown' && source.data && source.span.first.slice(5) < '01-10') c.verdict = 'alone';          // a file that begins on January 1
+  const tried = c.past.filter((p) => !Number.isNaN(p.fair)), mean = (key) => tried.reduce((s, p) => s + Math.abs(p[key] - p.now), 0) / tried.length;
+  $('answer').innerHTML = story(c, { ...o, what: $('what').value.trim() || 'cases', where: $('where').value.trim(), asOf: plusDays(source.span.reading, -1), first: source.span.first, off: tried.length > 1 ? [mean('read'), mean('fair')] : null });
+}
+
+/** What the numbers of a check say, for a person who has to write them. */
+function story(c, o) {
+  const { what } = o, them = `${what}${o.where ? ` ${o.where}` : ''}`, They = them[0].toUpperCase() + them.slice(1), year = o.to.slice(0, 4), before = String(+year - 1);
+  const whole = o.from === `${year}-01-01` && o.to === `${year}-12-31`, asOf = long(o.asOf), inside = whole ? `in ${year}` : `from ${long(o.from, o.from.slice(0, 4) !== year)} to ${long(o.to)}`;
   const usual = `${They} ${moved(c.usual)} ${inside}, compared with ${whole ? before : `the same dates of ${before}`}.`;
   const kept = !Number.isNaN(c.fair), alike = Math.abs(c.fair) < c.chance, versus = alike ? 'the two are about the same' : `this year is ${c.fair > 0 ? 'up' : 'down'} ${size(c.fair)}%`;
   const fair = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}. A year earlier there were ${count(c.lastThen)} for ${whole ? before : 'the same dates'}, so ${versus}. More reports are still coming in for both years.`;
-  const tried = c.past.filter((p) => !Number.isNaN(p.fair)), off = (key) => ((tried.reduce((s, p) => s + Math.abs(p[key] - p.now), 0) / tried.length) * 100).toFixed(1);
   const arrived = (digits) => `${(100 * c.arrived).toFixed(digits)}%`, line = (text) => `<p class="text">${text}</p>`;
   const luck = kept ? line(`With counts of this size, chance alone moves the change by up to ${(100 * c.chance).toFixed(0)} points either way${alike ? ', so this is neither a rise nor a fall' : ''}.`) : '';
-  const missed = tried.length > 1 ? line(`In the years before, the usual comparison ended ${off('read')} points away from what the data say now, on average. At the same age it was ${off('fair')}.`) : '';
+  const missed = o.off ? line(`In the years before, the usual comparison ended ${(100 * o.off[0]).toFixed(1)} points away from what the data say now, on average. At the same age it was ${(100 * o.off[1]).toFixed(1)}.`) : '';
   const history = c.past.length ? `<div class="scroll"><table><tr><th>On the same day of</th><th>You would have printed</th><th>At the same age</th><th>The data say now</th></tr>${c.past.map((p) => `<tr><td>${+year - p.back}</td><td>${signed(p.read)}</td><td>${Number.isNaN(p.fair) ? 'not kept' : signed(p.fair)}</td><td>${signed(p.now)}</td></tr>`).join('')}</table></div>` : '';
   const steady = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}, about the same as the ${count(c.last)} ${whole ? `of ${before}` : `for the same dates of ${before}`}.`;
-  const print = (good, bad) => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p id="sentence">${escape(good)}</p><button type="button" id="copy">Copy the sentence</button></div>`;
+  const print = (good, bad) => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy the sentence</button></div>`;
   const parts = {
     early: () => ['Too early to say', kept ? print(fair, usual) : '', line(`On this day of past years, only ${arrived(0)} of the cases that are now on record had come in. ${kept ? 'The year before has had twelve more months.' : 'The portal did not keep last year’s count at the same age, so give the count and no comparison.'}`) + luck + missed, history],
     settled: () => ['Good to print', print(alike ? steady : usual), line(`These cases come in almost at once: on this day of past years, ${arrived(1)} were already on record. The usual comparison works.`) + luck, history],
     few: () => ['Too few cases', '', line(`There are ${count(c.now)} ${escape(what)} now and ${count(c.last)} a year before. With fewer than ${FEW}, one or two cases change the story: give both counts and no percentage.`), ''],
-    unknown: () => ['These data cannot tell', '', line(`They keep the day each case came in only since ${long(source.span.first)}, so last year’s count cannot be rebuilt as it stood. Save a copy today and compare with it in a year, or ask for the counts by the day of the report.`), ''],
+    alone: () => ['Last year is not here', '', line(`There are ${count(c.now)} ${escape(what)} for these dates and ${count(c.last)} for the same dates of ${before}. Some cities keep each year in its own data set: paste the link of last year’s too, after this one.`), ''],
+    unknown: () => ['These data cannot tell', '', line(`They keep the day each case came in only since ${long(o.first ?? o.asOf)}, so last year’s count cannot be rebuilt as it stood. Save a copy today and compare with it in a year, or ask for the counts by the day of the report.`), ''],
   }[c.verdict]();
-  $('answer').innerHTML = `<p class="verdict">${parts[0]}</p>${parts[1]}<div class="why">${parts[2]}</div>${parts[3]}`;
-  $('copy')?.addEventListener('click', async (e) => { await navigator.clipboard.writeText($('sentence').textContent); e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy the sentence'; }, 1600); });
+  return `<p class="verdict">${parts[0]}</p>${parts[1]}<div class="why">${parts[2]}</div>${parts[3]}`;
 }
+document.addEventListener('click', async (e) => {
+  if (!e.target.matches?.('.copy')) return;
+  await navigator.clipboard.writeText(e.target.parentNode.querySelector('.sentence').textContent);
+  e.target.textContent = 'Copied';
+  setTimeout(() => { e.target.textContent = 'Copy the sentence'; }, 1600);
+});
+watch();
 
 $('ask').addEventListener('submit', (e) => { e.preventDefault(); read($('link').value); });
 $('columns').addEventListener('submit', (e) => { e.preventDefault(); fail(''); answer(); });
