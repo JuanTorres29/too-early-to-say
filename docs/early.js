@@ -99,7 +99,7 @@ async function openOne(link) {
   }
   if (!dates.length) throw new Error('This data set has no column with a date');
   const words = texts.filter((c) => !shapes[c.field]), found = guess(dates, words);
-  if (!found.happened) throw new Error('This data set only has the day of the report. Counts by that day do not keep growing, so they can be compared');
+  if (!found.happened) throw new Error('This data set only has the day of the report, so this page cannot see how late its cases come in. Counts by that day move less, but compare them with what was printed a year ago');
   return { ...place, name: about.name, dates, texts: words, shapes, guess: found };
 }
 

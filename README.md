@@ -53,6 +53,12 @@ of 20 in 65. Then write the day of the reading, which keeps the sentence true wh
 
 The usual comparison would have said that fraud in Seattle fell 11%.
 
+Ask first how they count. Many departments count a case on the day it was reported, and those numbers move
+less. They move too, because cases are reclassified: Vital City found that
+[all 95 monthly totals of major crime in New York](https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/),
+from 2018 to 2025, were later revised up, by 2.7% on average. Its advice to reporters takes five minutes:
+look up what the press release of a year ago said.
+
 ## Where it is too early today
 
 Every Monday the page reads the open police data of 17 places in 12 states and compares this year with the
@@ -69,9 +75,6 @@ In New York, rapes from January to September were down 14.3% the usual way and 0
 
 Each reading is added to [`results/readings.csv`](results/readings.csv), so in a year anybody can see how
 each number ended.
-
-Some departments count a case on the day it was reported. Those numbers do not have this problem, so the
-first thing is to ask how they count.
 
 ## The check
 
