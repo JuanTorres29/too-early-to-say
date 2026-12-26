@@ -106,13 +106,19 @@
    "verdict": "early",
    "now": 1768,
    "last": 1765,
-   "then": 1551,
+   "then": 1676,
    "usual": 0.0017,
-   "fair": 0.1399,
-   "chance": 0.0682,
-   "arrived": 0.853,
-   "off": 0.053,
-   "offFair": 0.0231
+   "fair": 0.0549,
+   "chance": 0.0668,
+   "arrived": 0.9166,
+   "off": 0.0482,
+   "offFair": 0.0239,
+   "added": [
+    [
+     "2026-09-09",
+     125
+    ]
+   ]
   },
   {
    "place": "Chicago",

@@ -15,12 +15,29 @@ export const change = (now, then) => (then > 0 ? now / then - 1 : NaN);
 export const FEW = 50;                       // with fewer cases, chance decides
 const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;
 
+/** Days on which a portal took in at once old cases of several years, and the largest part of a year that came in that way. */
+export function loads(periods, reading, start = '') {
+  const found = new Map();
+  periods.slice(1).forEach((list, n) => {
+    const enough = Math.max(10, before(list, reading) / 50), days = new Map();
+    for (const [day, cases] of list) if (day > start && day >= plusYears(reading, -n - 1) && day < reading) days.set(day, (days.get(day) ?? 0) + cases);
+    for (const [day, cases] of days) if (cases >= enough) found.set(day, [...(found.get(day) ?? []), cases / before(list, reading)]);
+  });
+  return [...found].filter(([, parts]) => parts.length > 1).map(([day, parts]) => ({ day, part: Math.max(...parts) }));
+}
+
 /**
  * Reads one comparison the usual way and at the same age, and tries both on the years before.
  * periods[k] has the cases of the same dates k years back; reading is the day after the last one in the data;
  * start is the day from which the data keep the date each case came in.
+ * A load of old cases is a change in the records, not people who reported late, so it counts as if it had been there from the
+ * first day. If it brought more than a third of a year, the portal loaded everything again: nothing can be read before it.
  */
-export function check(periods, reading, start = '') {
+export function check(lists, reading, start = '') {
+  const loaded = loads(lists, reading, start);
+  start = loaded.filter((l) => l.part > 1 / 3).reduce((last, l) => (l.day > last ? l.day : last), start);
+  const added = loaded.map((l) => l.day).filter((day) => day > start);
+  const periods = lists.map((list) => list.map(([day, cases]) => [added.includes(day) ? '' : day, cases]));
   const on = (k, back) => before(periods[k], plusYears(reading, -back));
   const kept = (back) => plusYears(reading, -back) > start;
   const now = on(0, 0), last = on(1, 0), lastThen = kept(1) ? on(1, 1) : 0;
@@ -40,7 +57,8 @@ export function check(periods, reading, start = '') {
   else if (now < FEW || last < FEW) verdict = 'few';
   else if (Number.isNaN(arrived)) verdict = 'unknown';
   else if (arrived > 0.985 && !(Math.abs(miss) > 0.01)) verdict = 'settled';
-  return { now, last, lastThen, usual, fair, past, arrived, chance, miss, verdict };
+  const late = added.filter((day) => day >= plusYears(reading, -1)).map((day) => [day, lists[1].reduce((sum, [d, cases]) => sum + (d === day ? cases : 0), 0)]).filter(([, cases]) => cases);
+  return { now, last, lastThen, usual, fair, past, arrived, chance, miss, verdict, start, added: kept(1) ? late : [] };
 }
 
 // --- What an open data portal of a city answers. They run on Socrata, which has the same address in all of them. ---
