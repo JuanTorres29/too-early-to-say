@@ -3324,6 +3324,13 @@ Boston,2026-12-20,murder,30,32
 Boston,2026-12-20,rape,154,154
 Boston,2026-12-20,robbery,727,755
 Boston,2026-12-20,total,16056,16411
+Boston,2026-12-27,aggravated assault,2512,2483
+Boston,2026-12-27,burglary,927,1038
+Boston,2026-12-27,car theft,1192,1215
+Boston,2026-12-27,murder,30,32
+Boston,2026-12-27,rape,154,155
+Boston,2026-12-27,robbery,743,763
+Boston,2026-12-27,total,16378,16685
 Chicago,2025-03-30,burglary,1361,1674
 Chicago,2025-03-30,murder,95,109
 Chicago,2025-03-30,rape,379,396
@@ -3918,6 +3925,11 @@ Dallas,2026-12-26,murder,123,143
 Dallas,2026-12-26,rape,231,266
 Dallas,2026-12-26,robbery,1662,2000
 Dallas,2026-12-26,total,43941,48920
+Dallas,2026-12-27,aggravated assault,4937,5194
+Dallas,2026-12-27,murder,124,143
+Dallas,2026-12-27,rape,231,266
+Dallas,2026-12-27,robbery,1665,2005
+Dallas,2026-12-27,total,44010,49080
 Detroit,2023-01-08,aggravated assault,233,191
 Detroit,2023-01-08,burglary,87,95
 Detroit,2023-01-08,car theft,201,126
@@ -9324,6 +9336,14 @@ New York,2026-12-20,murder,275,301
 New York,2026-12-20,rape,2047,2013
 New York,2026-12-20,robbery,13009,14770
 New York,2026-12-20,total,112205,119000
+New York,2026-12-27,aggravated assault,30157,29624
+New York,2026-12-27,burglary,11171,12752
+New York,2026-12-27,car theft,12186,13420
+New York,2026-12-27,larceny,45118,47833
+New York,2026-12-27,murder,279,305
+New York,2026-12-27,rape,2090,2048
+New York,2026-12-27,robbery,13246,14988
+New York,2026-12-27,total,114247,120970
 Oakland,2025-08-24,aggravated assault,1912,2288
 Oakland,2025-08-24,burglary,4986,6712
 Oakland,2025-08-24,car theft,4213,7591
@@ -16546,3 +16566,11 @@ Washington,2026-12-23,rape,99,106
 Washington,2026-12-23,robbery,1299,1309
 Washington,2026-12-23,total,21634,23748
 Washington,2026-12-23,violent,2737,2454
+Washington,2026-12-28,burglary,841,711
+Washington,2026-12-28,car theft,2389,3911
+Washington,2026-12-28,murder,92,126
+Washington,2026-12-28,property,20038,22315
+Washington,2026-12-28,rape,101,107
+Washington,2026-12-28,robbery,1310,1320
+Washington,2026-12-28,total,22811,24790
+Washington,2026-12-28,violent,2773,2474
