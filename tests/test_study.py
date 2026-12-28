@@ -149,4 +149,4 @@ def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
     sheriff = [p for p in some if p["department"] == "Los Angeles County" and p["crime"] == "total"]
     assert f"in the {len(sheriff)} reports that we could compare" in words and all(0 <= p["last_year_then"] - p["last_year"] <= 1 for p in sheriff)
     for text in (words, PAGE):
-        assert f"the newest report of {len(printed.NEWEST)} of them is read" in text
+        assert f"the newest report of {len(printed.NEWEST.keys() - printed.BY_NAME)} of them is read" in text

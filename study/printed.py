@@ -434,18 +434,21 @@ NEWEST = {
     "Richmond": richmond,
     "Virginia Beach": lambda: links("https://police.virginiabeach.gov/your-vbpd/department-data", r"https://[^\"'<>\\ ]+WAVES[^\"'<>\\ ]*?\.pdf")[:1],
     "Detroit": detroit,
-    "Houston": lambda: ["https://houstontx.gov/police/department_reports/operational_summary/NIBRS_MonthlyOperationalSummary.pdf"],
+    "Houston": lambda: ["https://www.houstontx.gov/police/department_reports/operational_summary/NIBRS_MonthlyOperationalSummary.pdf"],
     "Los Angeles County": lambda: ["http://shq.lasdnews.net/CrimeStats/CAASS/Department-CurrentMonth-YTD.PDF"],
     "Boston": lambda: [link for post in json.loads(get("https://police.boston.gov/wp-json/wp/v2/posts?categories=21&per_page=1&_fields=content")) for link in re.findall(r'href="([^"]+\.pdf)"', post["content"]["rendered"])[:1]],
     "Dallas": lambda: ["https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf"],
 }
 
 
+BY_NAME = {"Detroit"}    # refuses the servers where the weekly reading runs, so it is only read when asked for by its name
+
+
 def fetch(names=()):
     """One or two requests for each department. One that does not answer stays as it was."""
     with tempfile.TemporaryDirectory() as folder:
         for name, addresses in NEWEST.items():
-            if names and name not in names:
+            if name not in names if names else name in BY_NAME:
                 continue
             try:
                 for address in addresses() or []:
