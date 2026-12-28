@@ -155,7 +155,7 @@ before, or one case less. That department is not in the table.
 - A count can also move because cases are reclassified, and the reports do not say how many were. In Baltimore the
   count of rapes went down when it was printed again.
 
-Every Monday the newest report of 13 of them is read and its counts are added to
+Every Monday the newest report of 12 of them is read and its counts are added to
 [`data/printed.csv`](data/printed.csv). The link of each report is in
 [`data/printed_reports.csv`](data/printed_reports.csv), and each comparison in
 [`results/printed.csv`](results/printed.csv).
