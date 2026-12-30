@@ -42,7 +42,42 @@ fall was 26%. The Chronicle thought that the real one could be 20% or less.
 The report is still made in the same way. The one of August 23, 2026, had crime down 20% for the year, and beside
 [the one of a year earlier](#when-the-police-only-publish-a-report) it was down 13%.
 
-## The national numbers do it too
+## The newest months of the FBI's site
+
+The [site of the FBI](https://cde.ucr.cjis.gov) gives the crimes of each month in the whole country. This is what it had on
+December 15, 2026, and what the last release of the [Crime Index](https://crimeindex.org/) has of the same months. The index
+leaves out a department until its newest months are complete. Each number is the change from the same month of the year
+before:
+
+| | Rape, FBI | Rape, Crime Index | Robbery, FBI | Robbery, Crime Index |
+| --- | ---: | ---: | ---: | ---: |
+| November 2026 | -35% | | -35% | |
+| October 2026 | -17% | -1% | -27% | -11% |
+| September 2026 | -14% | -1% | -21% | -12% |
+| August 2026 | -9% | +1% | -18% | -9% |
+| June 2026 | -10% | -2% | -16% | -13% |
+| March 2026 | -6% | 0% | -13% | -10% |
+| January 2026 | -5% | -2% | -21% | -22% |
+| October 2025 | -9% | -8% | -20% | -22% |
+| July 2025 | -4% | -6% | -20% | -20% |
+
+In the months of 2025 the two say almost the same. They are 2 points apart on average in rapes and 1 in robberies.
+In October 2026 they are 16 points apart in both, because the newer the month, the more cases the FBI's site is missing.
+Its rates count only the people of the places whose departments sent something that month, so a department that has sent
+nothing does not pull them down. One that has sent a part of the month does, and so do the cases that people report later.
+
+It has already moved. In August the FBI said that in the first half of 2026
+[rapes had fallen 18.6% and robberies 19.6%](https://kiowacountypress.net/content/violent-crime-us-fell-record-pace-2025), with
+preliminary data (Stateline, August 18, 2026). On December 15 the rates of those six months added up to a drop of 7.5% in
+rapes and 16% in robberies. Nobody outside the FBI can say how much of that gap is cases that came in late and how much is
+departments that had not sent theirs, because its site keeps only its last version.
+
+So [`data/fbi.csv`](data/fbi.csv) keeps them: the rate of each month, its cases and the people that they cover, in each
+version, from the one of December 15, 2026 on. Of the robberies of that first one we only have the rates, which the site
+rounds to two decimals. The numbers of the index are those of the 549 departments of its last release that have every month
+since 2024, or 555 for robberies. They are not the whole country, but they are the same ones in every month.
+
+## The survey of the largest departments
 
 Every three months the Major Cities Chiefs Association publishes
 [what almost 70 of the largest departments](https://majorcitieschiefs.com/resources/) in the country have counted so far
@@ -150,7 +185,7 @@ The usual comparison would have said that fraud in Seattle fell 11%.
 Ask first how they count. Many departments count a case on the day it was reported, and those numbers move
 less. They move too, because cases are reclassified: Vital City found that
 [all 95 monthly totals of major crime in New York](https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/),
-from 2018 to 2025, were later revised up, by 2.7% on average. Its advice to reporters takes five minutes:
+from January 2018 to November 2025, were later revised up, by 2.7% on average. Its advice to reporters takes five minutes:
 look up what the press release of a year ago said.
 
 ## The first half of 2026, read again every week
@@ -223,7 +258,7 @@ On December 19, 2026, the Los Angeles police printed that rapes were down 4.7%, 
 own reports of a year earlier had about 1,199 for the same dates, so they were up 5.4%.
 [The page](https://juantorres29.github.io/too-early-to-say/#report) does the same for each department, with the newest
 report that has another one to stand beside, and also with what it sends to
-[the national survey](#the-national-numbers-do-it-too) and with what [the Crime Index](#the-newer-the-months-the-better-they-look)
+[the national survey](#the-survey-of-the-largest-departments) and with what [the Crime Index](#the-newer-the-months-the-better-they-look)
 has of it. On December 30, 2026, it had 557 departments, in 46 states and Washington, D.C., and 529 of them could be compared.
 In the first half of a year it also keeps the last counts of the year that ended. They go first until the new year has two
 months and at least 50 cases of the crime.
@@ -352,6 +387,8 @@ python -m study.survey                      # the national survey: results/surve
 python -m study.survey fetch                # adds a new national survey to data/survey.csv, if there is one
 python -m study.crime_index                 # the Crime Index: results/index.csv and docs/index.json
 python -m study.crime_index fetch           # adds the new releases of the index to data/index.csv, if there are any
+python -m study.fbi                         # the FBI's site, month by month: docs/fbi.json
+python -m study.fbi fetch                   # adds its new version to data/fbi.csv, with a free key in FBI_KEY
 node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
