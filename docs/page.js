@@ -1,5 +1,5 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { MONTHS, THEM, alike, alone, answers, asPrinted, asTwo, beside as sideBySide, better, both, byChance, count, drops, ended, faded, far, first, gone, habitual, half2026, holding, indexed, kept, lastYear, later, leap, linkOf, long, luck, month, monthly, national, nationalEnded, newest, part, past, period, question, readLink, size, title, tried, typed, upper } from './report.js';
+import { MONTHS, SIX, THEM, alike, alone, answers, asPrinted, asTwo, beside as sideBySide, better, both, byChance, count, drops, ended, faded, far, first, gone, habitual, half2026, holding, indexed, kept, lastYear, later, leap, linkOf, long, luck, month, monthly, national, nationalEnded, newest, part, past, period, question, readLink, size, title, together, tried, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
 const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi', 'record'].map(json)), D = await json('data');
@@ -406,8 +406,8 @@ $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime'
 
 { const all = Object.values(DEPARTMENTS).flatMap((towns) => Object.values(towns)), sources = all.map((some) => Object.keys(FROM).map((by) => some.filter((p) => p.by === by)).filter((years) => years.length));
   const those = (crime) => sources.map((list) => list.map((years) => first(years, crime))), each = ['rape', 'murder', 'larceny', 'aggravated assault', 'burglary', 'car theft', 'robbery'].map((crime) => ({ crime, ...drops(those(crime), crime) }));
-  const share = (t) => t.gone.length / Math.max(1, t.down.length), part = (kind, n) => (n ? `<i class="${kind}" style="flex:${n}"></i>` : ''), lost = (list) => `<b>${gone(list).length}</b> of ${list.length}`;
-  [...holding(each), lastYear(...['rape', 'robbery'].map((crime) => faded(those(crime), crime)))].forEach((text, k) => { $(`drops-${k}`).textContent = text; });
+  const ago = (crime) => faded(those(crime), crime), share = (t) => t.gone.length / Math.max(1, t.down.length), part = (kind, n) => (n ? `<i class="${kind}" style="flex:${n}"></i>` : ''), lost = (list) => `<b>${gone(list).length}</b> of ${list.length}`;
+  [...holding(each), lastYear(ago('rape'), together(SIX.map(ago)))].forEach((text, k) => { $(`drops-${k}`).textContent = text; });
   $('stack').innerHTML = `<thead><tr><th scope="col">Drops in</th><th class="lane"></th><th scope="col">Not there</th><th scope="col" class="h">Over half is not there</th><th scope="col">Not there, of the drops of 5% or more</th></tr></thead><tbody>${each.sort((a, b) => share(b) - share(a)).map(({ crime, down, half }) => `<tr><th scope="row">${upper(THEM[crime])}</th><td class="lane"><div class="stack" aria-hidden="true">${part('g', gone(down).length)}${part('h', half.length)}${part('w', down.length - gone(down).length - half.length)}</div></td><td>${lost(down)}</td><td class="h">${half.length}</td><td>${lost(far(down))}</td></tr>`).join('')}</tbody>`;
   const every = each.flatMap(({ crime, gone: some }) => some.sort((a, b) => b.now - a.now).map((r) => ({ ...r, crime })));
   $('gone-many').textContent = `The ${every.length} drops that are not there, small and large`;

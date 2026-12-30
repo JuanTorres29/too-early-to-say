@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { THEM, alike, alone, answers, asPrinted, asTwo, beside, better, both, byChance, drops, ended, faded, far, first, gone, habitual, half2026, headline, holding, kept, lastYear, later, leap, linkOf, luck, month, national, nationalEnded, newest, part, past, period, question, readLink, title, tried, typed } from '../docs/report.js';
+import { SIX, THEM, alike, alone, answers, asPrinted, asTwo, beside, better, both, byChance, drops, ended, faded, far, first, gone, habitual, half2026, headline, holding, kept, lastYear, later, leap, linkOf, luck, month, national, nationalEnded, newest, part, past, period, question, readLink, title, together, tried, typed } from '../docs/report.js';
 
 const [P, N, X, FBI, R] = ['printed', 'survey', 'index', 'fbi', 'record'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
@@ -253,12 +253,12 @@ test('how the change of a year ago ended', () => {
   const town = (last, then, ago) => [{ crimes: { rape: [100, last, then] }, ago: { rape: ago } }];
   const some = faded([town(90, 80, 100), town(87, 80, 100), town(86, 80, 100), town(100, 80, 100), town(110, 80, 100), town(100, 96, 100), town(140, 120, 100), [{ crimes: { rape: [100, 20, 10] }, ago: {} }], [{ keeps: true, ...town(90, 80, 100)[0] }]], 'rape');
   assert.deepEqual([some.seen, some.down, some.smaller, some.gone].map((list) => list.length), [7, 5, 4, 2]);
-  assert.equal(lastYear(some, { down: [1, 2, 3], smaller: [], gone: [] }), 'We know how the drops of a year ago ended. Then, 5 departments had rapes down 5% or more. With the counts that they have now, 4 of those drops are at least a third smaller, and 2 of them are gone. In robberies, none of 3 is at least a third smaller.');
-  assert.match(lastYear(some, { down: [...Array(146).keys()], smaller: [1, 2, 3, 4], gone: [] }), /In robberies, 4 of 146 are at least a third smaller, and none is gone\.$/);
-  assert.match(lastYear(some, { down: [1, 2, 3], smaller: [1], gone: [1] }), /In robberies, 1 of 3 is at least a third smaller, and 1 is gone\.$/);
-  // With what the page has today: more than one in five of the drops in rapes, and hardly any in robberies.
-  const each = [P.places, N.places, X.places].flat().reduce((all, p) => ((all[`${p.name}, ${p.state}`] ??= []).push(p), all), {}), [rape, robbery] = ['rape', 'robbery'].map((crime) => faded(Object.values(each), crime));
-  assert.ok(rape.down.length > 40 && rape.smaller.length > rape.down.length / 5 && robbery.down.length > 100 && robbery.smaller.length < robbery.down.length / 15, `${rape.smaller.length} of ${rape.down.length}, ${robbery.smaller.length} of ${robbery.down.length}`);
+  assert.equal(lastYear(some, { down: [1, 2, 3], smaller: [], gone: [] }), 'We know how the drops of a year ago ended. Then, 5 departments had rapes down 5% or more. With the counts that they have now, 4 of those drops are at least a third smaller, and 2 of them are gone. In the other six crimes together, none of 3 is at least a third smaller.');
+  assert.match(lastYear(some, { down: [...Array(1381).keys()], smaller: [1, 2, 3, 4], gone: [] }), /In the other six crimes together, 4 of 1,381 are at least a third smaller, and none is gone\.$/);
+  assert.match(lastYear(some, together([{ down: [1, 2], smaller: [1], gone: [1] }, { down: [3], smaller: [], gone: [] }])), /In the other six crimes together, 1 of 3 is at least a third smaller, and 1 is gone\.$/);
+  // With what the page has today: more than one in five of the drops in rapes, and hardly any in the other six crimes.
+  const each = [P.places, N.places, X.places].flat().reduce((all, p) => ((all[`${p.name}, ${p.state}`] ??= []).push(p), all), {}), ago = (crime) => faded(Object.values(each), crime), rape = ago('rape'), others = together(SIX.map(ago));
+  assert.ok(rape.down.length > 40 && rape.smaller.length > rape.down.length / 5 && others.down.length > 1000 && others.smaller.length < others.down.length / 15, `${rape.smaller.length} of ${rape.down.length}, ${others.smaller.length} of ${others.down.length}`);
 });
 
 test('which drops are still there beside the first count of last year', () => {
