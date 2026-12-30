@@ -392,7 +392,13 @@ before, or one case less. That department is not in the table.
 - Late cases come in little by little. When the count of last year jumps from one report to the next, and the reports
   of a year ago do not, that comparison is left out too: it happened in 62 of 11,659.
 - A count can also move because cases are reclassified, and the reports do not say how many were. In Baltimore the
-  count of rapes went down when it was printed again.
+  count of rapes went down when it was printed again from 2022 to 2024. It grew in 2026, the first year that can be
+  compared since the department changed what it counts.
+- Baltimore also publishes [each case](https://www.arcgis.com/home/item.html?id=204beefe92a645d79fdf0969957bbdf8), and
+  that is how the drop of June can be checked. The report of June 20, 2026, had 116 rapes and 137 a year earlier, down
+  15%, and the report of June 21, 2025, had 116 too. On December 30, 2026, the open data had 138 and 141 cases of rape
+  from January 1 to June 20 of each year. Its reports say that comparing one with an earlier one is "strictly
+  prohibited," and the page says so.
 - **Correction.** Until December 29, 2026, the page showed the rapes and the total of Chicago in 2026, and the total of
   Washington on December 28, beside reports that did not count the same thing. The two checks above came from that.
 

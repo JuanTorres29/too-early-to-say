@@ -28,6 +28,15 @@ NUMBER = re.compile(r"\*\*\*\.\*|N/?\.?C\.?|N/A|INF|--|-?\d[\d,]*(?:\.\d+)?\s?%?
 MONTHS = {name.lower(): i for i, name in enumerate(calendar.month_name) if name}
 DAY = r"(\d{1,2}/\d{1,2}/\d{2,4}|[A-Z][a-z]+ \d{1,2}, ?\d{4})"
 
+# What only one department's answer needs, for one crime or for all of them, by year: pieces of text, and the link of those that have one.
+FILE = "https://www.arcgis.com/sharing/rest/content/items/{}/data"
+TELLS = {"Baltimore": {2026: {
+    "rape": [["The same happened in June. The report of ", None], ["June 20, 2026", FILE.format("30b825258a9147ed8fab8e87d3d26c28")], [", had 116 rapes and 137 for the same dates of 2025, down 15%. The one of ", None],
+             ["June 21, 2025", FILE.format("b2e1d881735d48b78d9b2b0117a146c9")], [", had 116 too, with one more day. On December 30, ", None], ["the city’s open data", "https://www.arcgis.com/home/item.html?id=204beefe92a645d79fdf0969957bbdf8"],
+             [" had 138 and 141 for the dates of the first one. It has not always gone this way: from 2022 to 2024, before the department changed what it counts, last year’s count of rapes went down when it was printed again.", None]],
+    "all": [["The report says that its counts are preliminary, and that comparing them with those of an earlier report is “strictly prohibited.” Ask about that too before you print either change.", None]],
+}}}
+
 # For each department: the label of each row, where its numbers are (this year, last year, change) and how it says the day.
 DEPARTMENTS = {
     "New York": dict(state="NY", every="week", at=(6, 7, 8), day=rf"Through\s+{DAY}", rows={
@@ -615,7 +624,7 @@ def report(rows, reports):
                     crimes[pair["crime"]] += [pair["last_year_then"], *(str(day) for day in pair["read_from"])]
                     if enough(pair):
                         ago[pair["crime"]] = pair["before_that"]
-            places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
+            places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False), **({"tells": TELLS[name][through.year]} if through.year in TELLS.get(name, {}) else {}),
                                jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, through, crime) in before],
                                through=str(through), report=reports[name, through][0], crimes=crimes, ago=ago, **(habit(some, name, through) if "rape" in ago else {}),
                                before=[[day, reports[name, date.fromisoformat(day)][0], {crime: rows[name, date.fromisoformat(day), crime][0] for crime, counts in crimes.items() if day in counts[3:]}]
