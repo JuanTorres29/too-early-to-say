@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too early to say: why this year's crime numbers look better than they are</title>
-<meta name="description" content="Crimes are reported months and years later, so the last year always looks better than it was. Watch a headline change its mind, and check your own number before it runs.">
+<meta name="description" content="Crimes are reported months and years later, so the newest year looks better than it was. Watch a headline change its mind, and check the number of your police before it runs.">
 <meta property="og:title" content="Too early to say">
-<meta property="og:description" content="Watch a headline change its mind, and check your own number before it runs.">
+<meta property="og:description" content="Watch a headline change its mind, and check the number of your police before it runs.">
 <meta property="og:image" content="https://juantorres29.github.io/too-early-to-say/card.png">
 <meta property="og:url" content="https://juantorres29.github.io/too-early-to-say/">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,13 +66,13 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 .scroll { overflow-x: auto; margin-top: 32px; } .scroll table { min-width: 540px; } details { margin-top: 18px; } summary { cursor: pointer; color: var(--quiet); } details .scroll { margin-top: 12px; max-height: 380px; }
 
 /* --- where it is too early today --- */
-.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; } .kinds button { padding: 9px 16px; } .kinds button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-#watch-says { margin-top: 20px; font-weight: 600; } .key { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 10px; } .key span::before { content: ""; display: inline-block; margin-right: 8px; } .key .p::before { width: 6px; height: 15px; background: var(--wet); vertical-align: -2px; } .key .n::before { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); vertical-align: -1px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; } .kinds button { padding: 9px 16px; } .kinds button[aria-pressed=true] { background: var(--ink); color: var(--paper); } #sources { margin-top: 14px; } #sources button { font-size: 15px; font-weight: 500; }
+#watch-says { margin-top: 20px; font-weight: 600; } .key { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 10px; } .key span::before { content: ""; display: inline-block; margin-right: 8px; } .key .p::before { width: 6px; height: 15px; background: var(--wet); vertical-align: -2px; } .key .n::before { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); vertical-align: -1px; } .key .d::before { width: 20px; height: 2.5px; background: var(--ink); vertical-align: 4px; }
 #watch { margin-top: 18px; } #watch th, #watch td { padding: 0 0 0 20px; vertical-align: middle; white-space: nowrap; } #watch thead th { padding-bottom: 4px; } #watch th:first-child { padding-left: 0; } #watch td.lane, #watch th.lane { width: 62%; } #watch td.none { text-align: left; height: 44px; white-space: normal; }
 #watch tbody th { border-top: 1px solid var(--rule); font-size: 16px; color: var(--ink); } #watch tbody th button { border: 0; padding: 0; min-height: 44px; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 4px; } #watch tbody th button:hover { background: none; color: var(--wet); } #watch tbody th span { margin-left: 8px; font-weight: 400; }
 #watch .told td { border: 0; padding: 14px 0 34px; text-align: left; white-space: normal; } #watch .verdict { font-size: 26px; letter-spacing: -.02em; } #watch .proof { background: var(--sheet); margin-top: 14px; } #watch .why { margin-top: 18px; } .foot { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; margin-top: 12px; } .foot .again { border: 0; padding: 0; min-height: 32px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .foot .again:hover { background: none; color: var(--wet); }
-#survey-table { min-width: 860px; } #survey-table td:first-child { white-space: nowrap; }
-#beside .scroll { margin-top: 22px; max-width: 900px; } #beside td b { font-weight: 700; } #beside tr.on td { background: var(--tint); } #beside .proof { background: var(--sheet); }
+#survey-table { min-width: 860px; } #index-table { min-width: 760px; } #survey-table td:first-child, #index-table td:first-child { white-space: nowrap; }
+#beside .scroll { margin-top: 38px; max-width: 900px; } #beside td b { font-weight: 700; } #beside tr.on td { background: var(--tint); }
 
 /* --- the check --- */
 .check { background: var(--sheet); padding: 72px 0; } section + .check, .check + section { padding-top: 72px; }
@@ -81,7 +81,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 .tries { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 16px; } .tries button { border: 0; padding: 4px 0; min-height: 32px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .tries button:hover { background: none; color: var(--wet); }
 .file { display: inline-block; position: relative; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .file:focus-within { outline: 3px solid var(--wet); outline-offset: 3px; }
 #columns { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--rule); } #columns > p { margin-bottom: 18px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 22px; align-items: end; } .grid select, .grid input { width: 100%; } #caught { margin: 14px 0 20px; }
-.typed { margin-top: 30px; } .typed .grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .typed .main { margin-top: 20px; } #typed-answer:not(:empty) { margin-top: 40px; } .or { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--rule); font-size: 26px; } .or + .text { margin-top: 10px; }
+.typed { margin-top: 30px; } .typed .grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .typed .main { margin-top: 20px; } #typed-answer:not(:empty) { margin-top: 40px; } .or { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--rule); font-size: 26px; scroll-margin-top: 12px; } .or + .text { margin-top: 10px; } .check .text + .or { margin-top: 40px; }
 .ask-them { margin-top: 26px; max-width: 860px; padding-left: 28px; } .ask-them h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; } .ask-them p { max-width: 68ch; } .ask-them button { margin-top: 14px; }
 #answer { margin-top: 40px; scroll-margin-top: 24px; } .verdict { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.028em; line-height: 1.05; }
 .proof { margin-top: 24px; padding: 26px 28px 28px; background: var(--paper); border-radius: 4px; max-width: 860px; } .proof p { font: 500 25px/1.42 var(--print); text-wrap: pretty; } .proof p + p { margin-top: 18px; }
@@ -102,7 +102,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 <header class="top"><div class="wrap">
   <h1>Too early to say</h1>
   <p class="text quiet">Many crimes are reported months or years after they happen, so the count of a year keeps growing long after the year is over. Move the date and watch a headline change its mind.</p>
-  <p class="now"><a href="#check">On deadline? Check the number in front of you</a></p>
+  <p class="now"><a href="#check">On deadline? Look up your police, or type the number in front of you</a></p>
   <p class="headline" id="headline"></p>
   <p class="asof" id="asof" aria-live="polite"></p>
   <div class="time" id="time"><div id="line"></div><input type="range" id="when" min="0" value="0" aria-label="Day on which the data are read"></div>
@@ -112,6 +112,55 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
     <button id="play" type="button">Let time pass</button>
   </div>
 </div></header>
+
+<div class="check" id="check"><div class="wrap">
+  <h2>Check a number before it runs</h2>
+  <p class="text">The police say that crime went up or down. Look up what they had counted a year ago, or type the numbers in front of you. You get a sentence that can be printed, and what to ask them first.</p>
+  <h3 class="or" id="report">Look up your police department</h3>
+  <p class="text" id="report-many"></p>
+  <div class="pick"><select id="state" aria-label="State"></select><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
+  <div class="kinds" id="sources" role="group" aria-label="Whose counts"></div>
+  <div id="beside" aria-live="polite"></div>
+  <h3 class="or" id="type">Or type the numbers of their report</h3>
+  <p class="text">For any town, also if its police only hand out a sheet of paper. Copy three numbers from it, or two if you do not have the third.</p>
+  <form class="typed" id="typed">
+    <div class="grid">
+      <label>The crime<select id="typed-crime"></select></label>
+      <label>Who counted them<input type="text" id="typed-who" autocomplete="off" placeholder="the Springfield police"></label>
+      <label>From January 1 to<input type="date" id="typed-to" required></label>
+      <label>This year<input type="text" inputmode="numeric" autocomplete="off" id="typed-now" placeholder="212" required></label>
+      <label>Last year, in the same report<input type="text" inputmode="numeric" autocomplete="off" id="typed-last" placeholder="225" required></label>
+      <label>Last year, in the report of a year ago<input type="text" inputmode="numeric" autocomplete="off" id="typed-then" placeholder="if you have it"></label>
+    </div>
+    <button class="main">Check it</button>
+  </form>
+  <p class="error" id="typed-error" role="alert" hidden></p>
+  <div id="typed-answer" aria-live="polite"></div>
+  <h3 class="or" id="open-data">Or ask the open data of a city</h3>
+  <p class="text">Paste the link of a data set from a city, county or state that publishes on Socrata or ArcGIS, as many do. If they keep each year in its own data set, paste all the links. This page asks the portal how late its cases come in, tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.</p>
+  <form class="ask" id="ask">
+    <div class="link"><input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="link" placeholder="https://data.cityofchicago.org/…/ijzp-q8t2" aria-label="Link of the data set, or several" required><button class="main">Read it</button><label class="file">Open a CSV<input type="file" id="file" accept=".csv,text/csv" aria-label="Open a CSV from your computer"></label></div>
+    <p class="small quiet" style="margin-top:10px">A CSV needs two dates in each row: the day it happened and the day it was reported. It is read on your computer and goes nowhere.</p>
+    <div class="tries" id="tries"></div>
+  </form>
+  <form id="columns" hidden>
+    <p class="text" id="found"></p>
+    <div class="grid">
+      <label>The day it happened<select id="happened"></select></label>
+      <label>The day it was reported<select id="reported"></select></label>
+      <label>The kind of case is in<select id="kind"></select></label>
+      <label>Count only those with<input type="text" id="words" placeholder="fraud, identity theft"></label>
+      <label>From<input type="date" id="from" required></label>
+      <label>To<input type="date" id="to" required></label>
+      <label>In the sentence, call them<input type="text" id="what"></label>
+      <label>Where<input type="text" id="where" placeholder="in Chicago"></label>
+    </div>
+    <p class="small quiet" id="caught"></p>
+    <button class="main" id="go">Check it</button>
+  </form>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div id="answer" aria-live="polite"></div>
+</div></div>
 
 <section><div class="wrap">
   <h2>Two lines of the same police report</h2>
@@ -138,6 +187,14 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <div class="pair" id="surveys" style="margin-top:22px"></div>
   <p class="text small quiet" style="margin-top:18px">Each bar with its dot is a survey, and each year has up to four: to March, June, September and December. Only the departments that counted the same thing both times are here, <span id="survey-many"></span>. Robberies and aggravated assaults hardly come in late, so if last year’s count of either is more than 10% away from what a department had sent, it counts something else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5. With other limits, or with all the departments, the drop of 2026 is not there either.<span id="survey-when"></span></p>
   <details><summary>The surveys in a table</summary><div class="scroll"><table id="survey-table"></table></div></details>
+  <h3 class="or">The newer the months, the better they look</h3>
+  <p class="text">The <a href="https://crimeindex.org/">Crime Index</a> puts together every month what more than 500 departments have counted. It says that its last months are preliminary, and it keeps every old release, so each one can stand beside the one of a year before, and anybody can see how it ended.</p>
+  <p class="text" id="index-worst"></p>
+  <p class="text" id="index-off"></p>
+  <p class="key small" style="margin-top:26px"><span class="p">as published</span><span class="n">beside the release of a year before</span><span class="d">the same months, as the index has them now</span></p>
+  <div class="pair" id="index" style="margin-top:22px"></div>
+  <p class="text small quiet" style="margin-top:18px">Each bar is a release, from January 1 to the end of that month. Only the departments that counted the same thing both times are here, <span id="index-many"></span>, with the same limits as in the survey. The index stops reading a year again around March of the next one, so what it says of 2026 can still move. Source: Crime Index, AH Datalytics, with the counts of each department, of the state programs and of the FBI.</p>
+  <details><summary>The releases in a table</summary><div class="scroll"><table id="index-table"></table></div></details>
 </div></section>
 
 <section><div class="wrap">
@@ -166,54 +223,8 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <h3 style="margin-top:34px">How much the count of a year had grown when the same police printed it again, a year later</h3>
   <div id="grew" style="margin-top:14px"></div>
   <p class="text small quiet" style="margin-top:14px">Each dot is a department in one year, with the last report of that year. The filled ones pointed the wrong way: the report printed a fall, and beside its own report of a year before it was a rise.</p>
-  <h3 id="report" style="margin-top:48px;scroll-margin-top:28px">One department, beside what it had counted a year before</h3>
-  <p class="text" style="margin-top:10px" id="report-many"></p>
-  <div class="pick" style="margin-top:16px"><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
-  <div id="beside" aria-live="polite"></div>
-  <p class="text small quiet" style="margin-top:22px">Every Monday the newest report of 12 of them is read, and its counts are saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/printed.csv">a table</a>. So are those of each new <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/survey.csv">national survey</a>. If nobody keeps what is printed this year, nobody can compare with it in the next one.</p>
+  <p class="text small quiet" style="margin-top:14px">Every Monday the newest report of 12 of them is read, and its counts are saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/printed.csv">a table</a>. So are those of each new <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/survey.csv">national survey</a>. If nobody keeps what is printed this year, nobody can compare with it in the next one.</p>
 </div></section>
-
-<div class="check" id="check"><div class="wrap">
-  <h2>Check a number before it runs</h2>
-  <p class="text">For any town, also if its police only hand out a sheet of paper. Copy three numbers from the report, or two if you do not have the third. The page tells you what can be printed, and what to ask the department.</p>
-  <form class="typed" id="typed">
-    <div class="grid">
-      <label>The crime<select id="typed-crime"></select></label>
-      <label>Who counted them<input type="text" id="typed-who" autocomplete="off" placeholder="the Springfield police"></label>
-      <label>From January 1 to<input type="date" id="typed-to" required></label>
-      <label>This year<input type="text" inputmode="numeric" autocomplete="off" id="typed-now" placeholder="212" required></label>
-      <label>Last year, in the same report<input type="text" inputmode="numeric" autocomplete="off" id="typed-last" placeholder="225" required></label>
-      <label>Last year, in the report of a year ago<input type="text" inputmode="numeric" autocomplete="off" id="typed-then" placeholder="if you have it"></label>
-    </div>
-    <button class="main">Check it</button>
-  </form>
-  <p class="error" id="typed-error" role="alert" hidden></p>
-  <div id="typed-answer" aria-live="polite"></div>
-  <h3 class="or">Or ask the data of a city</h3>
-  <p class="text">Paste the link of a data set from a city, county or state that publishes on Socrata or ArcGIS, as many do. If they keep each year in its own data set, paste all the links. This page asks the portal how late its cases come in, tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.</p>
-  <form class="ask" id="ask">
-    <div class="link"><input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="link" placeholder="https://data.cityofchicago.org/…/ijzp-q8t2" aria-label="Link of the data set, or several" required><button class="main">Read it</button><label class="file">Open a CSV<input type="file" id="file" accept=".csv,text/csv" aria-label="Open a CSV from your computer"></label></div>
-    <p class="small quiet" style="margin-top:10px">A CSV needs two dates in each row: the day it happened and the day it was reported. It is read on your computer and goes nowhere.</p>
-    <div class="tries" id="tries"></div>
-  </form>
-  <form id="columns" hidden>
-    <p class="text" id="found"></p>
-    <div class="grid">
-      <label>The day it happened<select id="happened"></select></label>
-      <label>The day it was reported<select id="reported"></select></label>
-      <label>The kind of case is in<select id="kind"></select></label>
-      <label>Count only those with<input type="text" id="words" placeholder="fraud, identity theft"></label>
-      <label>From<input type="date" id="from" required></label>
-      <label>To<input type="date" id="to" required></label>
-      <label>In the sentence, call them<input type="text" id="what"></label>
-      <label>Where<input type="text" id="where" placeholder="in Chicago"></label>
-    </div>
-    <p class="small quiet" id="caught"></p>
-    <button class="main" id="go">Check it</button>
-  </form>
-  <p class="error" id="error" role="alert" hidden></p>
-  <div id="answer" aria-live="polite"></div>
-</div></div>
 
 <section><div class="wrap">
   <h2>Before you print a rise or a fall</h2>

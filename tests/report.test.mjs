@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { alone, asPrinted, beside, both, byChance, headline, luck, national, period, question, title, typed } from '../docs/report.js';
+import { THEM, alone, asPrinted, beside, both, byChance, headline, luck, month, national, part, past, period, question, title, typed } from '../docs/report.js';
 
-const [P, N] = ['printed', 'survey'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
+const [P, N, X] = ['printed', 'survey', 'index'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
 const houston = { who: 'the Houston police', what: 'rapes', to: '2026-06-30', now: 397, last: 428, then: 384 };
 const angeles = { who: 'the Los Angeles police', what: 'rapes', to: '2026-12-19', now: 1264, last: 1326, then: 1199.1, about: true };
@@ -50,8 +50,6 @@ test('without it, the old reports decide', () => {
   assert.equal(rape.verdict, 'early');
   assert.ok(rape.of >= 46);
   assert.equal(rape.times, P.grew.rape.filter(([, , g]) => 1264 / (1326 / (1 + g)) >= 1).length, 'the times that the drop would not have been one');
-  const gone = (drop) => { const c = typed({ now: 1000 * (1 - drop), last: 1000 }, grew('rape')); return c.times / c.of; };
-  assert.ok(gone(0.05) > 0.4 && gone(0.05) < 0.6 && gone(0.2) === 0, 'what the README says of a drop of 5% and of 20%');
   assert.equal(typed({ now: 100, last: 130 }, grew('rape')).verdict, 'less');    // no old report grew that much
   assert.equal(typed({ now: 130, last: 100 }, grew('rape')).verdict, 'more');
   assert.equal(typed({ now: 900, last: 1000 }, grew('robbery')).verdict, 'print');
@@ -84,24 +82,49 @@ test('what to ask the police', () => {
 
 test('every department of the page has words that make sense', () => {
   let said = 0;
-  for (const p of [...P.places, ...N.places]) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
-    if (!then) continue;
-    const text = beside({ who: p.who, what: p.calls?.[crime] ?? crime, to: p.through, now, last, then, about: P.places.includes(p) && from.length > 0, survey: N.places.includes(p) });
-    assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
-    assert.ok(text.startsWith('The '), text);
+  for (const [by, places] of [['own', P.places], ['survey', N.places], ['index', X.places]]) for (const p of places) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
+    if (then === undefined || then === null) continue;
+    const r = { who: p.who ?? `the ${p.name} police`, what: p.calls?.[crime] ?? THEM[crime], to: p.through, now, last, then, about: by === 'own' && from.length > 0, by };
+    for (const text of [Math.min(now, last, then) < 50 ? both(r) : beside(r), question(r)]) assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
+    assert.ok(alone(r).startsWith('The '), alone(r));
     said++;
   }
-  assert.ok(said > 300, `${said}`);
+  assert.ok(said > 3000, `${said}`);
   assert.equal(alone({ who: 'the police', what: 'murders', to: '2026-01-05', now: 1 }), 'The police had counted 1 murder in 2026 by January 5.');
   assert.match(alone({ who: 'the police', what: 'robberies', to: '2026-01-05', now: 1 }), /1 robbery in/);
 });
 
 test('a department in the national survey', () => {
-  const dallas = { who: 'the Dallas police', what: 'rapes', to: '2026-09-30', now: 178, last: 202, then: 165, survey: true };
+  const dallas = { who: 'the Dallas police', what: 'rapes', to: '2026-09-30', now: 178, last: 202, then: 165, by: 'survey' };
   assert.equal(beside(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey calls that a drop of 12%, but the 2025 count in it has grown since they first sent it. A year ago the survey had 165 for the same dates, and from that number rapes are up 7.9%.');
   assert.equal(both(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey has 202 for the same dates of 2025, and a year ago it had 165.');
   assert.match(question(dallas), /^In the national survey of police chiefs of September 30, 2026, your department has 202 rapes for January 1 to September 30, 2025\. In the one of a year ago it had 165\. Are the others cases that were reported later, or did you/);
   assert.match(question({ ...dallas, last: 150 }), /it had 165\. Were those cases removed, or did you/);
+});
+
+test('a department in the Crime Index', () => {
+  const portland = { who: 'the Portland police', what: 'rapes', to: '2026-10-31', now: 284, last: 285, then: 228, by: 'index' };
+  assert.equal(beside(portland), 'The Portland police had counted 284 rapes in 2026 by October 31. The Crime Index calls that a drop of 0.4%, but the 2025 count in it has grown since it first came out. A year ago the index had 228 for the same dates, and from that number rapes are up 25%.');
+  assert.match(question(portland), /^In the Crime Index of October 2026, your department has 285 rapes for January 1 to October 31, 2025\. In the one of a year ago it had 228\. Are the others cases that were reported later, or did you/);
+  assert.equal(both({ ...portland, who: 'the Columbia police', to: '2026-09-30', now: 31, last: 40, then: 35 }), 'The Columbia police had counted 31 rapes in 2026 by September 30. The Crime Index has 40 for the same dates of 2025, and a year ago it had 35.');
+  assert.match(both({ ...portland, now: 0, last: 1, then: 0 }), /had counted 0 rapes .* has 1 for the same dates of 2025, and a year ago it had 0\.$/, 'a town with no case is not one with no count');
+  assert.equal(month('2026-10-31'), 'October 2026');
+});
+
+test('what old counts say of the numbers of any report', () => {
+  const survey = (crime, to) => { const quarter = Math.ceil(to.slice(5, 7) / 3) - 1; return { grew: N.grew[crime][quarter].map((g) => g / 1000), departments: N.departments[crime][quarter], dates: part(to) }; };
+  const say = (now, last, crime, to) => { const old = survey(crime, to); return past(typed({ now, last }, old.grew), { what: THEM[crime], ...old }); };
+  assert.deepEqual(['2026-01-05', '2026-03-31', '2026-04-01', '2026-09-30', '2026-12-30'].map(part), ['January to March', 'January to March', 'January to June', 'January to September', 'the whole year']);
+  assert.match(say(950, 1000, 'rape', '2026-03-20'), /^Last year’s count has had twelve more months to fill up\. We put what \d+ large departments had sent to the national survey of police chiefs for January to March beside what they sent a year later: in \d+ of \d+ comparisons, the count of rapes had grown enough to erase a drop like this one\.$/);
+  assert.match(say(700, 1000, 'rape', '2026-12-30'), /for the whole year, the count of rapes had grown \d\.\d% on average a year later, and in (only \d+|none) of \d+ comparisons (it had|had it) grown enough to erase a drop like this one\.$/);
+  assert.match(say(1000, 900, 'rape', '2026-12-30'), /had grown a year later in \d+ of \d+ comparisons, by \d\.\d% on average over all of them\. Beside the count of a year ago, this year would probably look higher/);
+  assert.match(say(800, 1000, 'robbery', '2026-12-30'), /^The count of robberies hardly moves once it is printed\. In what \d+ large departments had sent .*, it had grown 0\.\d% on average a year later, in \d+ comparisons\.$/);
+  assert.match(past(typed({ now: 1000, last: 900 }, grew('burglary')), { what: 'burglaries', departments: 13 }), /In old reports of 13 departments, the count of burglaries had grown a year later in/);
+  // What the README says of a drop of 5% in rapes and of one of 20%. A new survey adds more comparisons.
+  const gone = (drop, to) => { const c = typed({ now: 1000 * (1 - drop), last: 1000 }, survey('rape', to).grew); return c.times / c.of; };
+  const share = (drop, to) => `${(100 * gone(drop, to)).toFixed(0)}%`, words = readFileSync(new URL('../README.md', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  if (N.surveys.at(-1).through === '2026-09-30') assert.ok(words.includes(`At the end of March, a drop of 5% in rapes would be gone in ${share(0.05, '2026-03-31')} of those comparisons, and one of 20% in ${share(0.2, '2026-03-31')}. At the end of the year it is ${share(0.05, '2026-12-31')} and ${share(0.2, '2026-12-31')}.`));
+  for (const [crime, all] of Object.entries(N.grew)) all.forEach((some, quarter) => assert.ok(some.length > 30 && N.departments[crime][quarter] >= 12, `${crime}, ${quarter}`));
 });
 
 test('what the national survey says, whatever it is', () => {

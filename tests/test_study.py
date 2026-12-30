@@ -5,7 +5,7 @@ import pathlib
 import re
 from datetime import date
 
-from study import printed, survey
+from study import crime_index, printed, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -152,7 +152,7 @@ def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
     monkeypatch.chdir(ROOT)
     words = README.replace("\n", " ")
     rows, reports = printed.load()
-    old = {key for key, (_, read) in reports.items() if read <= "2026-12-26"}          # each Monday adds more
+    old = {key for key, (_, read) in reports.items() if read <= "2026-12-30"}          # each Monday adds more
     some = printed.pairs({key: counts for key, counts in rows.items() if key[:2] in old})
     assert f"We found {len(old):,} old reports of {len({name for name, _ in old})} departments" in words
     for crime, name in (("rape", "Rape"), ("aggravated assault", "Aggravated assault"), ("burglary", "Burglary"), ("robbery", "Robbery"), ("total", "All in the report")):
@@ -268,3 +268,84 @@ def test_late_cases_weigh_more_early_in_the_year(monkeypatch):
     assert "by {:.1f}% on average in the surveys to March, {:.1f}% to June, {:.1f}% to September and {:.1f}% in those of the whole year".format(*means) in README.replace("\n", " ")
     every = [g for some in grew.values() for g in some]
     assert min(every) > 0 and f"In the {len(every)} surveys since 2021" in README.replace("\n", " ") and f"by {100 * sum(every) / len(every):.1f}% on average" in README.replace("\n", " ")
+
+
+# --- The Crime Index ---
+
+def release(rows):
+    """A file of the index with these rows: the department, the year, the month, if it is in the sample, and the seven counts."""
+    head = ["id", "size", "year", "month", "sample", *(f"{crime}_{end}" for crime in crime_index.CRIMES for end in ("total", "ytd"))]
+    return [",".join(head) + "\n"] + [",".join(map(str, [name, "", year, month, sample, *(n for count in counts for n in (count, "9999"))])) + "\n" for name, year, month, sample, *counts in rows]
+
+
+def test_a_release_of_the_index_is_added_up_from_its_months():
+    town, other, twice, state = "MO0100200", "TX1010100", "CA0010900", "MO"
+    counts = lambda rape: (1, rape, 3, 4, 5, 6, 7)
+    rows = [(name, year, month, 1, *counts(month if name == town else 2)) for name in (town, other) for year in (2025, 2026) for month in (1, 2, 3)]
+    rows += [(twice, year, month, 1, *counts(rape)) for year in (2025, 2026) for month in (1, 2, 3) for rape in (8, 9)] + [(state, 2026, 3, 1, *counts(99))]
+    rows = [row for row in rows if row[:3] != (other, 2025, 2)]                                                     # a month that is missing
+    table = crime_index.months(release(rows), 2025)
+    assert table.keys() == {town, other}                                                                           # not the states, and not a department that comes twice with other numbers
+    assert crime_index.upto(table[town], 2026, 3) == [3, 6, 9, 12, 15, 18, 21] and crime_index.upto(table[other], 2025, 3) == [None] * 7
+    new = crime_index.totals(table, 2026, 3)
+    assert new[town, date(2026, 3, 31), "rape"] == (6, 6) and new[town, date(2026, 3, 31), "larceny"] == (18, 18)
+    assert {name for name, _, _ in new} == {town}
+    out = crime_index.months(release([(name, year, month, int(name == other), *some) for name, year, month, _, *some in rows]), 2025)
+    assert crime_index.totals(out, 2026, 3) == {}, "neither has both: one is not in the sample, and the other has no February"
+
+
+def test_a_town_with_no_case_is_compared_and_one_that_counts_something_else_is_not():
+    old, new = date(2025, 10, 31), date(2026, 10, 31)
+    rows = {}
+    for name, crime, last, then in (("quiet", "rape", 1, 0), ("quiet", "burglary", 400, 398), ("late", "rape", 130, 100), ("other", "rape", 160, 100), ("other", "robbery", 80, 80), ("part", "robbery", 90, 80), ("part", "rape", 60, 60), ("shops", "larceny", 900, 700), ("shops", "rape", 55, 52), ("few", "robbery", 60, 40)):
+        rows[name, old, crime], rows[name, new, crime] = (then, 77), (70, last)
+    good, out = crime_index.compared(list(crime_index.pairs(rows)))
+    assert {name for _, name in out} == {"other", "part"}                                                           # a rape count times 1.6, and robberies that moved 12%
+    assert {(pair["department"], pair["crime"]) for pair in good} == {("quiet", "rape"), ("quiet", "burglary"), ("late", "rape"), ("shops", "rape"), ("few", "robbery")}     # the larcenies of a department can be out alone
+    assert survey.add_up(good, new, "rape") == [3, 210, 1 + 130 + 55, 0 + 100 + 52]
+
+
+def test_how_a_release_ended():
+    day = date(2026, 2, 28)
+    today = {("whole", "rape"): {(year, month): 10 * month + year - 2025 for year in (2025, 2026) for month in (1, 2)}, ("hole", "rape"): {(2026, 1): 1, (2026, 2): 1, (2025, 1): 1}}
+    good = [dict(department=name, crime="rape", through=day) for name in ("whole", "hole", "gone")]
+    assert crime_index.ended(good, today, day, "rape") == [1, 32, 30]
+
+
+def test_the_names_of_the_index():
+    page = r'{\"id\":\"NY0303000\",\"name\":\"New York City\",\"state\":\"NY\",\"population\":8,\"type\":\"Agency\"}{\"id\":\"MO0100200\",\"name\":\"Columbia\",\"state\":\"MO\",\"type\":\"State UCR\"}{\"id\":\"TX1010000\",\"name\":\"Harris County\",\"state\":\"TX\",\"x\":1,\"type\":\"Crime Data Explorer\"}{\"id\":\"NJ0011200\",\"name\":\"Hamilton Township, Atlantic County\",\"state\":\"NJ\",\"type\":\"State UCR\"}'
+    assert crime_index.named(page) == {"NY0303000": ("New York", "NY", "department"), "MO0100200": ("Columbia", "MO", "state"), "TX1010000": ("Harris County", "TX", "FBI"), "NJ0011200": ("Hamilton Township", "NJ", "state")}
+    of = crime_index.sheriff
+    assert of("TX1010000", "Harris County", "TX") and of("FL0160000", "Jacksonville", "FL") and not of("NY0290000", "Nassau County", "NY") and not of("MO0100200", "Columbia", "MO") and not of("KY0568000", "Louisville", "KY")
+
+
+def test_the_table_of_the_index_in_the_readme(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    *_, releases = crime_index.load()
+    words, then = README.replace("\n", " "), sorted(release for release in releases if "2025-06" <= release <= "2026-10")
+    results = {(row["release"], row["crime"]): row for row in table("results/index.csv")}
+    pc = lambda row, a, b: f"{100 * (int(row[a]) / int(row[b]) - 1):+.1f}%".replace("+0.0%", "0.0%").replace("-0.0%", "0.0%")
+    last = max(releases) == "2026-10"                                                                              # what the last release says is in the README as it was that day
+    for release_, name in (("2025-06", "January to June 2025"), ("2025-12", "2025"), ("2026-01", "January 2026"), ("2026-04", "January to April 2026"), ("2026-07", "January to July 2026"), ("2026-10", "January to October 2026")):
+        row = results[release_, "rape"]
+        now = pc(row, "this_year_today", "last_year_today") + " " if release_ != "2026-10" else ""
+        assert f"| {name} | {row['departments']} | {pc(row, 'this_year', 'last_year')} | {pc(row, 'this_year', 'last_year_as_it_was')} | {now if last else ''}" in README, name
+    grew = [100 * float(results[r, "rape"]["last_year_grew"]) for r in ("2026-01", "2026-04", "2026-07", "2026-10")]
+    assert "{:.0f}% with only January in, {:.1f}% to April, {:.1f}% to July and {:.1f}% to October".format(*grew) in words
+    if last:
+        off = lambda crime, key: sum(abs(float(results[r, crime][key]) - float(results[r, crime]["change_today"])) for r in then[:-1]) / len(then[:-1]) * 100
+        assert f"In the {len(then) - 1} releases before the last one" in words
+        assert f"{off('rape', 'printed_change'):.1f} points away from it, on average" in words and f"was {off('rape', 'same_age_change'):.1f} points away" in words
+        assert f"For robberies they were {off('robbery', 'printed_change'):.1f} and {off('robbery', 'same_age_change'):.1f}" in words
+        assert all(float(results[r, "rape"]["printed_change"]) < float(results[r, "rape"]["change_today"]) for r in then[:-1]), "always lower"
+
+
+def test_every_department_of_the_page_was_in_one_of_the_last_two_releases(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    page = json.loads((ROOT / "docs" / "index.json").read_text(encoding="utf8"))
+    days = sorted({place["through"] for place in page["places"]})
+    assert len(days) <= 2 and len(page["places"]) > 450
+    assert len({(place["name"], place["state"]) for place in page["places"]}) == len(page["places"]), "two departments with one name"
+    for place in page["places"]:
+        assert place["name"] and place["source"] in ("state", "FBI", "department") and place["crimes"], place
+        assert all(len(counts) in (2, 3) for counts in place["crimes"].values())
