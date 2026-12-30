@@ -397,9 +397,12 @@ is read on your computer and goes nowhere.
 ## A class of one hour
 
 [Is the count finished?](https://juantorres29.github.io/too-early-to-say/class.html) is an exercise for a reporting or data
-journalism class. The students open two reports of the Dallas police, find out what is left of a drop of 13%, and write the
-sentence and the question that they would send to the police. The answers for the teacher are on the same page, closed, and a
-test checks that they are what the two reports have. Nobody has used it in a class yet.
+journalism class. The students open two reports of the Dallas police, find out what is left of a drop of 13% and of the one of
+21% that the police had a year before, and write a sentence for the story and a question for the police.
+
+[The answers](https://juantorres29.github.io/too-early-to-say/class-answers.html) are for the teacher. They have the mistakes to
+expect, what students will say, a way to grade it and another version without rape. A test checks that they are what the
+reports have. Nobody has used it in a class yet.
 
 ## How the counts were rebuilt
 

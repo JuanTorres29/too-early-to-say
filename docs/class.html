@@ -4,70 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the count finished? A one-hour exercise for a reporting class</title>
-<meta name="description" content="Students read two reports of the same police department, decide what can be published, and write the sentence and the question they would send to the police. With answers for the teacher.">
+<meta name="description" content="Students read two reports of the same police department, decide what can be published, and write a sentence for the story and a question for the police.">
 <meta property="og:title" content="Is the count finished? A one-hour exercise for a reporting class">
-<meta property="og:description" content="Two reports of the same police department, one headline that does not hold up, and answers for the teacher.">
+<meta property="og:description" content="Two reports of the same police department, and a headline that does not hold up.">
 <meta property="og:image" content="https://juantorres29.github.io/too-early-to-say/card.png">
 <meta property="og:url" content="https://juantorres29.github.io/too-early-to-say/class.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c6 8 9 12 9 17a9 9 0 0 1-18 0c0-5 3-9 9-17z' fill='%2310151c'/%3E%3C/svg%3E">
-<style>
-@font-face { font-family: "Libre Franklin"; font-weight: 400 800; font-display: swap; src: url(fonts/libre-franklin.woff2) format("woff2"); }
-@font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url(fonts/newsreader.woff2) format("woff2"); }
-:root {
-  color-scheme: light;
-  --paper: #eff2f1; --sheet: #ffffff; --ink: #10151c; --wet: #2f5bd0; --quiet: #55616b; --rule: #cfd7d5; --tint: #dfe7f8;
-  --sans: "Libre Franklin", "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif; --print: "Newsreader", Georgia, serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --paper: #12171b; --sheet: #1a2126; --ink: #f1f4f3; --wet: #86a8f7; --quiet: #a3afb7; --rule: #333d44; --tint: #22304d; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ol, ul, figure, table { margin: 0; padding: 0; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-a { color: inherit; text-decoration-color: var(--quiet); text-underline-offset: 3px; text-decoration-thickness: 1px; } a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 3px solid var(--wet); outline-offset: 3px; border-radius: 3px; }
-p { max-width: 64ch; text-wrap: pretty; } p + p { margin-top: 12px; }
-.quiet { color: var(--quiet); } .small { font-size: 15px; line-height: 1.5; }
-
-header { padding: 30px 0 64px; }
-.home { font-weight: 800; letter-spacing: -.01em; font-size: 21px; } .home a { text-decoration: none; } .home a:hover { text-decoration: underline; }
-.open { display: grid; grid-template-columns: 1fr 1.08fr; gap: 28px 56px; align-items: start; margin-top: 44px; }
-h1 { font-weight: 800; font-size: clamp(42px, 6.4vw, 76px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; margin-left: -.04em; } h1 + p { margin-top: 24px; }
-figure a { display: block; border: 1px solid var(--rule); background: #fff; } figure img { display: block; width: 100%; height: auto; } figcaption { margin-top: 10px; }
-
-main { background: var(--sheet); padding: 64px 0 72px; }
-h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; line-height: 1.06; letter-spacing: -.028em; max-width: 24ch; text-wrap: balance; } h2 + p { margin-top: 16px; }
-.work { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 64px; align-items: start; margin-top: 44px; }
-.steps { list-style: none; counter-reset: step; display: grid; gap: 34px; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; }
-.steps li::before { content: counter(step); font: 800 30px/1 var(--sans); letter-spacing: -.03em; }
-h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; } h3 span { font-weight: 400; color: var(--quiet); font-size: 16px; margin-left: 6px; white-space: nowrap; } h3 + p { margin-top: 8px; } .write + p { margin-top: 14px; }
-table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
-th, td { border-top: 1px solid var(--rule); padding: 9px 0; vertical-align: middle; } thead th { border-top: 0; padding-top: 0; }
-th { text-align: left; font-weight: 500; line-height: 1.3; } thead th { font-weight: 700; } th + th, td { text-align: right; padding-left: 14px; }
-.sheet table { margin-top: 14px; } .write { display: grid; gap: 14px; margin-top: 26px; } .write label { font-weight: 500; line-height: 1.3; } .write textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; resize: vertical; font: 500 19px/1.4 var(--print); color: var(--ink); background: var(--paper); border: 1px solid var(--quiet); border-radius: 6px; }
-.sheet input { width: 100%; min-width: 74px; max-width: 116px; min-height: 44px; padding: 8px 10px; text-align: right; font: 600 17px/1.2 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); border: 1px solid var(--quiet); border-radius: 6px; }
-details { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 28px; } summary { cursor: pointer; font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -.024em; }
-details > p:first-of-type { margin-top: 16px; } details table { max-width: 620px; margin-top: 26px; } details td { font-weight: 600; }
-.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 64px; margin-top: 34px; } blockquote { margin: 10px 0 0; font: 500 20px/1.42 var(--print); max-width: 46ch; text-wrap: pretty; } blockquote + p { margin-top: 14px; }
-.after { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 64px; margin-block: 64px; }
-footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
-@media (max-width: 860px) { .open, .work, .answers, .after { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { body { font-size: 16px; } .wrap { padding: 0 18px; } .steps li { grid-template-columns: 34px 1fr; } header { padding-bottom: 48px; } main { padding: 48px 0 56px; } }
-@media print {
-  /* Two pages for the students, the steps and the sheet, and one more for the teacher. */
-  :root { color-scheme: light; --paper: #fff; --sheet: #fff; --ink: #000; --quiet: #444; --rule: #999; } @page { margin: 15mm; }
-  body { font-size: 11.5pt; line-height: 1.45; } .wrap { max-width: none; padding: 0; } p { max-width: none; }
-  header { padding: 0; } .open { display: block; margin-top: 8pt; } .open p, figure, .after, .sheet > p, details > p { display: none; } h1 { font-size: 34pt; }
-  main { padding: 18pt 0 0; } h2 { font-size: 17pt; } h2 + p { margin-top: 6pt; } .work { display: block; margin-top: 16pt; } .steps { gap: 14pt; } .steps li { grid-template-columns: 24pt 1fr; break-inside: avoid; } .steps li::before { font-size: 17pt; } h3 { font-size: 12.5pt; } h3 span { font-size: 11pt; } h3 + p { margin-top: 3pt; }
-  .sheet { break-before: page; } th, td { padding: 6pt 0; } .sheet input, .write textarea { border: 1px solid #666; background: none; } .sheet input { min-height: 27pt; } .write { gap: 13pt; margin-top: 20pt; } .write textarea { min-height: 92pt; font-size: 13pt; } .write label:first-child textarea { min-height: 46pt; }
-  details { break-before: page; border: 0; padding: 0; margin: 0; } details:not([open]) { display: none; } summary { list-style: none; font-size: 19pt; } summary::-webkit-details-marker { display: none; } details table { margin-top: 8pt; font-size: 10.5pt; } details th, details td { padding: 2.5pt 0; }
-  .answers { grid-template-columns: 1fr 1fr; gap: 8pt 24pt; margin-top: 11pt; font-size: 10pt; line-height: 1.36; } .answers > div { break-inside: avoid; } .answers h3 { font-size: 11pt; } blockquote { margin-top: 3pt; font-size: 11.5pt; line-height: 1.34; }
-  footer { padding: 8pt 0 0; margin-top: 16pt; }
-}
-</style>
+<link rel="stylesheet" href="class.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -75,9 +19,9 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <div class="open">
     <div>
       <h1>Is the count finished?</h1>
-      <p>A one-hour exercise for a reporting or data journalism class. Students read two reports of the same police department, decide what can be published, and write the sentence and the question that they would send to the police.</p>
-      <p>It needs a browser and a calculator. The answers are at the end, and they stay closed until you open them.</p>
-      <p class="quiet">The numbers are counts of rapes and robberies, and no case is described. To leave rape out, use <a href="./?city=Oakland&amp;state=CA&amp;crime=total&amp;year=2026#report">all the crimes of Oakland</a> instead: the page links its two reports, and the steps are the same.</p>
+      <p>A one-hour exercise for a reporting or data journalism class. You read two reports of the same police department, decide what can be published, and write a sentence for the story and a question for the police.</p>
+      <p>You need a browser and a calculator. The numbers are counts of rapes and robberies, and no case is described.</p>
+      <p class="quiet">Teachers: the answers, the mistakes to expect, a way to grade it and a version without rape are on a page of their own. The link is in <a href="https://github.com/JuanTorres29/too-early-to-say#a-class-of-one-hour">the README of the project</a>.</p>
     </div>
     <figure>
       <a href="class/dallas-2026-12-28.pdf"><img src="class/dallas-2026-12-28.png" width="1400" height="1082" alt="First page of the daily report of the Dallas police of December 28, 2026: a table with one row for each crime, and columns for yesterday, this month and this year, each beside the same dates of last year."></a>
@@ -90,45 +34,65 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <h2>You are on deadline</h2>
   <p>It is December 29, 2026. The Dallas police have put out their daily report, and your editor wants to know how the city did this year.</p>
   <div class="work">
-    <ol class="steps">
-      <li><div>
-        <h3>Write the headline<span>5 minutes</span></h3>
-        <p>Open <a href="class/dallas-2026-12-28.pdf">the report of December 28, 2026</a>. The column YTD is this year so far, and YTDLY is last year to the same day. Add the two rows of rape: FV is family violence, and NFV is no family violence. Write both numbers in the table, work out the change and write your headline.</p>
-      </div></li>
-      <li><div>
-        <h3>Read the report of a year ago<span>10 minutes</span></h3>
-        <p>Open <a href="class/dallas-2025-12-31.pdf">the one of December 31, 2025</a>. How many rapes had the police counted for 2025 on the day that the year ended? How many does the new report have for the same year, with three fewer days? Read the note at the bottom of the page. What can make last year’s number grow?</p>
-      </div></li>
-      <li><div>
-        <h3>Compare again<span>10 minutes</span></h3>
-        <p>Last year’s count has had a year to grow, and this year’s has not. Work out the change from the count that the police had a year ago. That report has three more days, so first multiply its count by 362 and divide it by 365. What is left of your headline?</p>
-      </div></li>
-      <li><div>
-        <h3>Try it with robberies<span>10 minutes</span></h3>
-        <p>Add “Robbery Business” and “Robbery Individual” in both reports. One report has a third row under them that the other does not have. What would happen if you used the totals? Why do you think that this count moves less than the one of rapes?</p>
-      </div></li>
-      <li><div>
-        <h3>Write it<span>15 minutes</span></h3>
-        <p>Write one sentence about rapes in Dallas in 2026 that will still be true a year from now. Then write one question for the police.</p>
-      </div></li>
-      <li><div>
-        <h3>Do it for your city<span>10 minutes</span></h3>
-        <p>Look up <a href="./#report">your police department</a>. Which of its drops hold up? If it is not there, find the report or the press release that it published a year ago, and <a href="./#type">type the three numbers</a>.</p>
-      </div></li>
-    </ol>
+    <div>
+      <ol class="steps">
+        <li><div>
+          <h3>Write the headline<span>8 minutes</span></h3>
+          <p>Open <a href="class/dallas-2026-12-28.pdf">the report of December 28, 2026</a>. YTD is this year so far, and YTDLY is last year to the same day. Add the two rows of rape: FV means family violence, and NFV means no family violence. Write both totals in the worksheet. For the change, divide this year by last year and subtract 1. Use the totals, because the percentages of two rows cannot be averaged. Then write your headline.</p>
+          <p class="small quiet">The FBI also counts sodomy and sexual assault with an object as rape, and this report has them in other rows. We use the two rows that the Dallas police call rape. They are the number that the department sends to the national survey of police chiefs.</p>
+        </div></li>
+        <li><div>
+          <h3>Read the report of a year ago<span>8 minutes</span></h3>
+          <p>Open <a href="class/dallas-2025-12-31.pdf">the one of December 31, 2025</a>. Its YTD is 2025. How many rapes had the police counted when that year ended? The new report has more for 2025, although it stops at December 28. Read the notes under the table. What puts a case in a year, the day when it happened or the day when it was reported? What else can change last year’s number?</p>
+        </div></li>
+        <li><div>
+          <h3>Compare again<span>8 minutes</span></h3>
+          <p>Last year’s count has had twelve months to grow, and this year’s has not. So compare 2026 with the count that the police had a year ago. The old report has three more days: multiply its count by 362 and divide it by 365. Work out the change. What is left of your headline?</p>
+        </div></li>
+        <li><div>
+          <h3>See how last year’s headline ended<span>6 minutes</span></h3>
+          <p>The old report has 2024 beside 2025. What headline did it give a year ago? Now use the count of 2025 that the new report has, and take three days off 2024 too. What is left of that headline? What would you tell a reader who saw it?</p>
+        </div></li>
+        <li><div>
+          <h3>Do it with robberies<span>10 minutes</span></h3>
+          <p>Add “Robbery Business” and “Robbery Individual,” and fill in the second column. The new report has one more row under those two. What would happen if you used the totals that are printed? Why do you think that this count moves less than the one of rapes?</p>
+          <p>Then ask if chance could explain each drop. Add the counts of 2026 and 2025 in the new report, take the square root of the sum and double it. If the two years differ by less than that, the drop can be chance.</p>
+        </div></li>
+        <li><div>
+          <h3>Write it<span>10 minutes</span></h3>
+          <p>Write one or two sentences about rapes in Dallas in 2026 that will still be true when these numbers have changed again. Then write one question for the police.</p>
+        </div></li>
+        <li><div>
+          <h3>Read them aloud<span>10 minutes</span></h3>
+          <p>Does the sentence say what was counted, and by which day? Does it give a cause that the reports do not give? Could the police answer the question in a few lines?</p>
+        </div></li>
+      </ol>
+      <div class="home-work">
+        <h3>For the next class: your city</h3>
+        <p>Look up <a href="./#report">your police department</a>. Which of its drops hold up, and how did the ones of a year ago end? If it is not there, find the report or the press release that it published a year ago, and <a href="./#type">type three numbers</a>: this year’s count, last year’s count as it stands now, and last year’s count as it stood then.</p>
+      </div>
+    </div>
     <div class="sheet">
-      <h3>Fill in the table</h3>
-      <table>
-        <thead><tr><th scope="col"><span hidden>Count</span></th><th scope="col">Rapes</th><th scope="col">Robberies</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">2026, to December 28</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes in 2026, to December 28"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies in 2026, to December 28"></td></tr>
-          <tr><th scope="row">2025, in the new report</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes in 2025, in the new report"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies in 2025, in the new report"></td></tr>
-          <tr><th scope="row">Change, in the new report</th><td><input type="text" autocomplete="off" aria-label="Change in rapes, in the new report"></td><td><input type="text" autocomplete="off" aria-label="Change in robberies, in the new report"></td></tr>
-          <tr><th scope="row">2025, in the old report</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes in 2025, in the old report"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies in 2025, in the old report"></td></tr>
-          <tr><th scope="row">The same, without three days</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes in 2025, in the old report, without three days"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies in 2025, in the old report, without three days"></td></tr>
-          <tr><th scope="row">Change, from the old count</th><td><input type="text" autocomplete="off" aria-label="Change in rapes, from the old count"></td><td><input type="text" autocomplete="off" aria-label="Change in robberies, from the old count"></td></tr>
-        </tbody>
-      </table>
+      <h3>Worksheet</h3>
+        <table>
+          <thead><tr><th scope="col"><span hidden>Count</span></th><th scope="col">Rapes</th><th scope="col">Robberies</th></tr></thead>
+          <tbody>
+            <tr class="group"><th colspan="3" scope="colgroup">This year’s headline</th></tr>
+            <tr><th scope="row">2026, to December 28</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. This year’s headline 2026, to December 28"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. This year’s headline 2026, to December 28"></td></tr>
+            <tr><th scope="row">2025, in the new report</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. This year’s headline 2025, in the new report"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. This year’s headline 2025, in the new report"></td></tr>
+            <tr><th scope="row">Change</th><td><input type="text" autocomplete="off" aria-label="Rapes. This year’s headline Change"></td><td><input type="text" autocomplete="off" aria-label="Robberies. This year’s headline Change"></td></tr>
+            <tr><th scope="row">2025, in the old report</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. This year’s headline 2025, in the old report"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. This year’s headline 2025, in the old report"></td></tr>
+            <tr><th scope="row">2025, without three days</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. This year’s headline 2025, without three days"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. This year’s headline 2025, without three days"></td></tr>
+            <tr><th scope="row">Change from the old count</th><td><input type="text" autocomplete="off" aria-label="Rapes. This year’s headline Change from the old count"></td><td><input type="text" autocomplete="off" aria-label="Robberies. This year’s headline Change from the old count"></td></tr>
+            <tr class="group"><th colspan="3" scope="colgroup">Last year’s headline</th></tr>
+            <tr><th scope="row">2024, in the old report</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. Last year’s headline 2024, in the old report"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. Last year’s headline 2024, in the old report"></td></tr>
+            <tr><th scope="row">Change, in the old report</th><td><input type="text" autocomplete="off" aria-label="Rapes. Last year’s headline Change, in the old report"></td><td><input type="text" autocomplete="off" aria-label="Robberies. Last year’s headline Change, in the old report"></td></tr>
+            <tr><th scope="row">2024, without three days</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. Last year’s headline 2024, without three days"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. Last year’s headline 2024, without three days"></td></tr>
+            <tr><th scope="row">Change, with the new count of 2025</th><td><input type="text" autocomplete="off" aria-label="Rapes. Last year’s headline Change, with the new count of 2025"></td><td><input type="text" autocomplete="off" aria-label="Robberies. Last year’s headline Change, with the new count of 2025"></td></tr>
+            <tr class="group"><th colspan="3" scope="colgroup">Could this year’s drop be chance?</th></tr>
+            <tr><th scope="row">Twice the square root of the sum</th><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Rapes. Could this year’s drop be chance? Twice the square root of the sum"></td><td><input type="text" inputmode="decimal" autocomplete="off" aria-label="Robberies. Could this year’s drop be chance? Twice the square root of the sum"></td></tr>
+          </tbody>
+        </table>
       <div class="write">
         <label>Your headline<textarea rows="2" autocomplete="off"></textarea></label>
         <label>Your sentence<textarea rows="4" autocomplete="off"></textarea></label>
@@ -137,38 +101,10 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
       <p class="small quiet">Nothing that you write here is sent or saved. To hand it in, print the page or save it as a PDF.</p>
     </div>
   </div>
-
-  <details>
-    <summary>Answers, for the teacher</summary>
-    <p>Open them before you print, and they come out on a page of their own.</p>
-    <table id="answers">
-      <thead><tr><th scope="col"><span hidden>Count</span></th><th scope="col">Rapes</th><th scope="col">Robberies</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">2026, to December 28</th><td>232</td><td>1,674</td></tr>
-        <tr><th scope="row">2025, in the new report</th><td>266</td><td>2,014</td></tr>
-        <tr><th scope="row">Change, in the new report</th><td>−12.8%</td><td>−16.9%</td></tr>
-        <tr><th scope="row">2025, in the old report</th><td>233</td><td>2,019</td></tr>
-        <tr><th scope="row">The same, without three days</th><td>231</td><td>2,002</td></tr>
-        <tr><th scope="row">Change, from the old count</th><td>+0.4%</td><td>−16.4%</td></tr>
-      </tbody>
-    </table>
-    <div class="answers">
-      <div><h3>Step 1</h3><p>40 and 192 make 232 this year. 65 and 201 make 266 last year. The headline that comes out is that rapes fell 13%, and it is what the report says.</p></div>
-      <div><h3>Step 2</h3><p>57 and 176 make 233. The new report has 33 more for the same year, with three fewer days. The note gives two reasons: cases that are reclassified after they are investigated, and reports that a victim files later.</p></div>
-      <div><h3>Step 3</h3><p>Nothing is left. The change is +0.4%, and with counts of about 230, chance alone can move it 18 points either way. That is “about the same,” and not a rise. It is not the last word either, because the 232 can still grow.</p></div>
-      <div><h3>Step 4</h3><p>The new report has a row for “Shoplift Contact” inside robbery, with 26 and 15. With the totals, a student would put 1,700 next to 2,019, and they do not count the same thing. Most robberies are reported soon, so their count is almost complete when the year ends. The drop of 17% is 16% from the old count, and it can be published.</p></div>
-      <div><h3>Step 5, the sentence</h3><blockquote id="sentence">The Dallas police had counted 232 rapes in 2026 by December 28, about as many as in their report from a year earlier. The new report shows a drop of 13% because its number for 2025 has grown since then.</blockquote></div>
-      <div><h3>Step 5, the question</h3><blockquote id="question">Your report of December 28, 2026 has 266 rapes for January 1 to December 28, 2025. The one of December 31, 2025, with three more days, had 233. Why did that count grow: late reports, cases that changed category, or a new way of counting?</blockquote></div>
-      <div><h3>“Rapes did not fall”</h3><p>That goes too far. The two counts are about the same today, and both can move. The sentence has to say what was counted, and by which day.</p></div>
-      <div><h3>“The police are hiding it”</h3><p>The report says that its numbers change. What misleads is the comparison: a year that is still filling up next to one that has had twelve more months.</p></div>
-      <div><h3>“Then nothing can be published”</h3><p>This year’s count can, with its date. So can the drop in robberies.</p></div>
-      <div><h3>If there is time left</h3><p>Find another number that is still filling up, such as deaths by overdose, cancer cases or flu hospitalizations. Who publishes it, and do they say how much the newest months are likely to grow?</p></div>
-    </div>
-  </details>
 </div></main>
 
 <div class="wrap after">
-  <div><h3>Use it and change it</h3><p>It is free, and you do not have to ask. It has not been used in a class yet. If you try it, <a href="https://github.com/JuanTorres29/too-early-to-say/issues">tell us</a> where your students got stuck, and it will be fixed.</p></div>
+  <div><h3>Use it and change it</h3><p>It is free, and you do not have to ask. It has not been used in a class yet. If you try it, <a href="https://github.com/JuanTorres29/too-early-to-say/issues">tell us</a> where your students got stuck, and we will fix it.</p></div>
   <div><h3>Where the reports come from</h3><p>The Dallas police replace their report every day at <a href="https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf">the same address</a>, so the class uses copies of the first page. The one of 2025 is also in <a href="https://web.archive.org/web/20260112235550/https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf">the Internet Archive</a>.</p></div>
 </div>
 <footer><div class="wrap small quiet">Made by <a href="https://github.com/JuanTorres29">Juan Torres</a>, a data scientist in Bogotá.</div></footer>
