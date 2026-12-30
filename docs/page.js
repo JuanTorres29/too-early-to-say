@@ -1,11 +1,8 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table } from './early.js';
+import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, long, luck, question, size, title, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id);
 const D = await (await fetch('data.json')).json();
-const MONTHS = 'January February March April May June July August September October November December'.split(' ');
-const long = (d, year = true) => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}${year ? `, ${d.slice(0, 4)}` : ''}`;
-const count = (n) => n.toLocaleString('en-US');
-const size = (x) => { const p = Math.abs(100 * x); return p >= 9.95 ? p.toFixed(0) : p.toFixed(1); };
 const signed = (x, digits = 1) => { const p = (100 * x).toFixed(digits); return `${+p > 0 ? '+' : ''}${p.replace('-', '−')}%`; };
 const moved = (x) => (Math.abs(100 * x) < 0.05 ? 'did not change' : `${x > 0 ? 'rose' : 'fell'} ${size(x)}%`);
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -54,7 +51,7 @@ function say() {
   $('headline').style.setProperty('--dry', Math.min(1, Math.max(0, (p.now / end.now - 0.78) / 0.22)).toFixed(3));
   $('asof').textContent = p === end ? `That is what the city’s data say now, on ${long(p.day)}.` : `That is what the city’s data said on ${long(p.day)}.`;
   $('counts').textContent = p === end ? `There are ${count(p.now)} ${plain} of ${show.year} on record, and ${count(p.old)} of ${show.year - 1}.`
-    : `There were ${count(p.now)} ${plain} of ${show.year} on record, and ${count(p.old)} of ${show.year - 1}. Since that day, ${later[0]} more of ${show.year} have come in, and ${later[1]} more of ${show.year - 1}.${Number.isNaN(p.fair) ? '' : ` With both years at the same age, the change was ${signed(p.fair)}.`}`;
+    : `There were ${count(p.now)} ${plain} of ${show.year} on record, and ${count(p.old)} of ${show.year - 1}. Since that day, ${later[0]} more of ${show.year} have come in, and ${later[1]} more of ${show.year - 1}.${Number.isNaN(p.fair) ? '' : ` With ${show.year - 1} as it stood a year earlier, the change was ${signed(p.fair)}.`}`;
   $('when').value = i;
   $('when').setAttribute('aria-valuetext', `${long(p.day)}: ${moved(p.change)}`);
 }
@@ -74,7 +71,7 @@ function draw() {
     + ticks.map((v) => el('line', { x1: L, x2: width - R, y1: y(v), y2: y(v), stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 }) + el('text', { x: L - 8, y: y(v) + 4.5, 'text-anchor': 'end' }, v ? signed(v, 0) : '0')).join('')
     + el('path', { d: path('fair'), fill: 'none', stroke: 'var(--quiet)', 'stroke-width': 2, 'stroke-dasharray': '1 6', 'stroke-linecap': 'round' })
     + el('path', { d: path('change'), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' })
-    + (fair ? el('text', { x: x(mid), y: y(S[mid].fair) + (above ? -12 : 22), 'text-anchor': 'middle', class: 'over' }, 'both years at the same age') : '')
+    + (fair ? el('text', { x: x(mid), y: y(S[mid].fair) + (above ? -12 : 22), 'text-anchor': 'middle', class: 'over' }, 'with last year as it stood then') : '')
     + el('text', { x: x(mid), y: y(S[mid].change) + (above ? 24 : -12), 'text-anchor': 'middle', class: 'say over' }, 'as read each day')
     + (wide ? el('text', { x: width - R + 12, y: y(end.change) + 5, class: 'say' }, `${signed(end.change)} now`) : '')
     + years.filter((_, n) => n % every === 0).map(([d, n]) => el('text', { x: x(n), y: H - 3, 'text-anchor': n ? 'middle' : 'start' }, d.slice(0, 4))).join('')
@@ -147,7 +144,7 @@ PANELS.forEach(([crime, title], n) => onWidth($(`dots-${crime}`), (W) => {
         return el('circle', { cx: x(Math.max(-17.5, read - now)), cy: row * (k + 0.5), r: 5.5, fill: wrong ? 'var(--ink)' : 'var(--paper)', 'fill-opacity': wrong ? 1 : 0.4, stroke: 'var(--ink)', 'stroke-width': 1.5, 'data-tip': `${city}, ${year}. In January: ${signed(read / 100)}. Now: ${signed(now / 100)}.` });
       }).join('')).join('') + '</svg>';
 }));
-$('crimes').innerHTML = '<tr><th>The change from the year before</th><th>Times it was read</th><th>Too low</th><th>Points off, on average</th><th>Pointed the wrong way</th><th>At the same age: points off</th><th>Wrong way</th></tr>'
+$('crimes').innerHTML = '<tr><th>The change from the year before</th><th>Times it was read</th><th>Too low</th><th>Points off, on average</th><th>Pointed the wrong way</th><th>With last year as it stood then: points off</th><th>Wrong way</th></tr>'
   + PANELS.map(([crime, title]) => { const s = D.summary[crime]; return `<tr><td>${title}</td><td>${s.comparisons}</td><td>${s.too_low}</td><td>${Math.abs(s.mean_miss).toFixed(1)}</td><td>${s.wrong_way}</td><td>${s.fair_size.toFixed(1)}</td><td>${s.fair_wrong_way} of ${s.fair_comparisons}</td></tr>`; }).join('');
 
 // --- The first half of 2026 ---
@@ -157,12 +154,12 @@ $('half').innerHTML = PANELS.map(([crime, title]) => `<div><h3>${title}</h3><p c
 PANELS.forEach(([crime, title]) => onWidth($(`half-${crime}`), (W) => {
   const { usual, fair } = HALF.crimes[crime], H = 236, L = 44, R = 8, T = 6, B = 26, n = HALF.days.length - 1, x = (k) => L + (k / n) * (W - L - R), y = (v) => T + ((ceiling - v) / (ceiling - floor)) * (H - T - B), pc = (v) => signed(v / 100);
   const path = (list) => list.map((v, k) => `${k ? 'L' : 'M'}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join(''), at = (k, v, below, bold) => el('text', { x: x(k), y: y(v) + (below ? 20 : -10), 'text-anchor': k ? 'end' : 'start', class: `over ${bold ? 'say' : ''}` }, pc(v));
-  $(`half-${crime}`).innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${title}, January to June of 2026 against 2025. The usual comparison said ${pc(usual[0])} on July 10 and says ${pc(usual[n])} now. At the same age it was ${pc(fair[0])}, and it is ${pc(fair[n])}.">`
+  $(`half-${crime}`).innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${title}, January to June of 2026 against 2025. The usual comparison said ${pc(usual[0])} on July 10 and says ${pc(usual[n])} now. With last year as it stood then, it was ${pc(fair[0])}, and it is ${pc(fair[n])}.">`
     + [-15, -10, -5, 0, 5].map((v) => el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 }) + el('text', { x: L - 8, y: y(v) + 4.5, 'text-anchor': 'end' }, v ? signed(v / 100, 0) : '0')).join('')
     + el('path', { d: path(usual), fill: 'none', stroke: 'var(--wet)', 'stroke-width': 3, 'stroke-linejoin': 'round' }) + el('path', { d: path(fair), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' })
     + at(0, usual[0], true) + at(n, usual[n], true) + at(0, fair[0], false, true) + at(n, fair[n], false, true)
     + el('text', { x: L, y: H - 4, 'text-anchor': 'start' }, 'July 10') + el('text', { x: W - R, y: H - 4, 'text-anchor': 'end' }, long(HALF.days[n], false))
-    + HALF.days.map((d, k) => el('rect', { x: x(k) - (W - L - R) / n / 2, y: T, width: (W - L - R) / n, height: H - T - B, fill: 'transparent', 'data-tip': `Read on ${long(d)}: ${pc(usual[k])} the usual way, ${pc(fair[k])} at the same age.` })).join('') + '</svg>';
+    + HALF.days.map((d, k) => el('rect', { x: x(k) - (W - L - R) / n / 2, y: T, width: (W - L - R) / n, height: H - T - B, fill: 'transparent', 'data-tip': `Read on ${long(d)}: ${pc(usual[k])} the usual way, ${pc(fair[k])} with last year as it stood then.` })).join('') + '</svg>';
 }));
 
 // --- Where it is too early today ---
@@ -181,8 +178,8 @@ function watch() {
   const cells = W.cells.filter((c) => c.crime === picked).sort((a, b) => ready(b) - ready(a) || (b.fair - b.usual) - (a.fair - a.usual)), good = cells.filter(ready), plain = NAMES[picked][1];
   const turned = good.filter((c) => c.usual < 0 && c.fair > 0).length, gap = good.reduce((s, c) => s + c.fair - c.usual, 0) / good.length, old = plusDays(W.read, -21);
   $('watch-says').textContent = gap < 0.01 ? `For ${plain} the two ways agree: on average they are ${points(gap)} apart, so the usual comparison can be printed.`
-    : `On average, the two ways are ${points(gap)} apart.${turned ? ` In ${turned} of the ${good.length} places, the usual one says that ${plain} fell this year, and at the same age they did not.` : ''}`;
-  $('watch').innerHTML = `<thead><tr><th scope="col">This year so far</th><th scope="col" class="lane"><svg width="100%" height="18" aria-hidden="true">${TENS.map((v) => el('text', { x: across(v), y: 13, 'text-anchor': 'middle' }, v ? signed(v, 0) : '0')).join('')}</svg></th><th scope="col">Usual</th><th scope="col">Same age</th></tr></thead><tbody>${cells.map((c) => `<tr><th scope="row"><button type="button" aria-expanded="false" data-cell="${W.cells.indexOf(c)}">${c.place}</button>${c.to < old ? `<span class="small quiet">to ${long(c.to, false)}</span>` : ''}</th>${ready(c)
+    : `On average, the two ways are ${points(gap)} apart.${turned ? ` In ${turned} of the ${good.length} places, the usual one says that ${plain} fell this year, and with last year as it stood then, they did not.` : ''}`;
+  $('watch').innerHTML = `<thead><tr><th scope="col">This year so far</th><th scope="col" class="lane"><svg width="100%" height="18" aria-hidden="true">${TENS.map((v) => el('text', { x: across(v), y: 13, 'text-anchor': 'middle' }, v ? signed(v, 0) : '0')).join('')}</svg></th><th scope="col">Usual</th><th scope="col">As it stood</th></tr></thead><tbody>${cells.map((c) => `<tr><th scope="row"><button type="button" aria-expanded="false" data-cell="${W.cells.indexOf(c)}">${c.place}</button>${c.to < old ? `<span class="small quiet">to ${long(c.to, false)}</span>` : ''}</th>${ready(c)
     ? `<td class="lane">${lane(c)}</td><td class="quiet">${signed(c.usual)}</td><td><b>${signed(c.fair)}</b></td>` : `<td colspan="3" class="small quiet none">${c.verdict === 'few' ? `Too few cases to compare: ${count(c.now)} this year and ${count(c.last)} last year` : 'These data cannot tell yet'}</td>`}</tr>`).join('')}</tbody>`;
   for (const b of document.querySelectorAll('[data-crime]')) b.setAttribute('aria-pressed', b.dataset.crime === picked);
   tell($('watch').querySelector('button'));
@@ -214,8 +211,6 @@ $('watch-when').textContent = `Read on ${long(W.read)}.${W.silent.length ? ` ${W
 // --- What the police had printed a year before ---
 
 const P = await (await fetch('printed.json')).json(), GREW = [['rape', 'Rape'], ['aggravated assault', 'Aggravated assault'], ['burglary', 'Burglary'], ['robbery', 'Robbery'], ['total', 'All in the report']].filter(([crime]) => P.summary[crime]);
-const THEM = { rape: 'rapes', robbery: 'robberies', 'aggravated assault': 'aggravated assaults', murder: 'murders', burglary: 'burglaries', larceny: 'larcenies', 'car theft': 'car thefts', violent: 'violent crimes', property: 'property crimes', total: 'crimes' };
-const upper = (s) => s[0].toUpperCase() + s.slice(1);
 $('printed-many').textContent = `${count(P.reports)} old reports of ${P.places.length} departments`;
 { const r = P.summary.rape, b = P.summary.robbery;
   $('printed-says').textContent = `In ${r.up} of ${r.years} comparisons, the count of rapes was higher when the same police printed it again a year later: ${size(r.grew)}% higher, on average over all of them. As printed, rapes were ${r.printed < 0 ? 'down' : 'up'} ${size(r.printed)}%. Beside what the same police had printed a year before, they were ${r.same_age < 0 ? 'down' : 'up'} ${size(r.same_age)}%. The count of robberies grew ${size(b.grew)}%, so there the printed change can be trusted.`; }
@@ -228,21 +223,26 @@ onWidth($('grew'), (W) => {
       const dots = P.grew[crime].slice().sort((a, b) => a[2] - b[2]).map(([place, year, grew, printed, same]) => {
         const level = levels.find((l) => !placed.some((q) => q[1] === l && Math.abs(q[0] - x(grew)) < 7.6)) ?? 0, wrong = printed < 0 && same >= 0;
         placed.push([x(grew), level]);
-        return el('circle', { cx: x(grew), cy: middle + level * 6.4, r: 3.9, fill: wrong ? 'var(--ink)' : 'var(--paper)', 'fill-opacity': wrong ? 1 : 0.4, stroke: 'var(--ink)', 'stroke-width': 1.3, 'data-tip': `${place}, ${year}. The count of the year before had moved ${signed(grew)} when it was printed again. As printed, the change of the year was ${signed(printed)}. At the same age it was ${signed(same)}.` });
+        return el('circle', { cx: x(grew), cy: middle + level * 6.4, r: 3.9, fill: wrong ? 'var(--ink)' : 'var(--paper)', 'fill-opacity': wrong ? 1 : 0.4, stroke: 'var(--ink)', 'stroke-width': 1.3, 'data-tip': `${place}, ${year}. The count of the year before had moved ${signed(grew)} when it was printed again. As printed, the change of the year was ${signed(printed)}. Beside its own report of a year before, it was ${signed(same)}.` });
       }).join('');
       const label = `${title} <tspan style="font-weight:500;fill:var(--quiet)">${signed(P.summary[crime].grew)}</tspan>`;
       return el('text', { x: 0, y: side ? middle + 5 : row * k + 13, class: 'say over' }, label) + dots;
     }).join('') + '</svg>';
 });
 
+const cut = ({ what, now, last }) => { const x = now / last - 1; return `${upper(what)} are ${Math.abs(x) < 0.0005 ? 'the same as' : `${x > 0 ? 'up' : 'down'} ${size(x)}% from`} last year.`; };
+const proof = (good, bad = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy it</button></div>`;
+const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button></div>`;
+
+const chance = (now, then) => `<p class="text">${byChance(luck(now, then), now / then - 1)}</p>`;
+
 function beside() {
   const p = P.places.find((q) => q.name === $('department').value), rows = Object.entries(p.crimes), day0 = long(p.through), [now, last, then, ...from] = p.crimes[$('printed-crime').value];
   const crime = $('printed-crime').value, what = p.calls?.[crime] ?? THEM[crime], few = (c) => c[1] < FEW || c[2] < FEW, between = from.length > 1, near = from.length === 1 && from[0].slice(5) !== p.through.slice(5), a = then ? now / last - 1 : 0, b = then ? now / then - 1 : 0;
-  const verb = (v) => (Math.abs(v) < 0.0005 ? 'the same as' : `${v > 0 ? 'up' : 'down'} ${size(v)}% from`);
-  const good = then && `As of ${day0}, ${p.who} had counted ${count(now)} ${what} since January 1. Their ${between ? 'reports of a year earlier had about ' : `report of a year earlier had ${near ? 'about ' : ''}`}${count(Math.round(then))} for the same dates, so the count is ${Math.abs(b) < 0.0005 ? 'the same' : `${b > 0 ? 'up' : 'down'} ${size(b)}%`}.`;
+  const r = { who: p.who, what, to: p.through, now, last, then, about: between || near };
   const cells = rows.map(([c, v]) => `<tr${c === crime ? ' class="on"' : ''}><td>${upper(p.calls?.[c] ?? THEM[c])}</td><td>${count(v[0])}</td><td>${count(v[1])}</td><td>${v[2] ? count(Math.round(v[2])) : ''}</td>${v[2] && !few(v) ? `<td class="quiet">${signed(v[0] / v[1] - 1)}</td><td><b>${signed(v[0] / v[2] - 1)}</b></td>` : `<td colspan="2" class="quiet small">${v[2] ? 'too few cases' : 'not comparable'}</td>`}</tr>`).join('');
-  $('beside').innerHTML = `<div class="scroll"><table><tr><th>January 1 to ${long(p.through)}</th><th>This year</th><th>Last year, as printed now</th><th>Last year, as printed then</th><th>Change, as printed</th><th>At the same age</th></tr>${cells}</table></div>`
-    + (then && !few([now, last, then]) ? `<div class="proof">${Math.abs(a - b) >= 0.01 ? `<p class="cut"><s>${escape(`${upper(what)} are ${verb(a)} last year.`)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy the sentence</button></div>` : '')
+  $('beside').innerHTML = `<div class="scroll"><table><tr><th>January 1 to ${long(p.through)}</th><th>This year</th><th>Last year, as printed now</th><th>Last year, as printed then</th><th>Change, as printed</th><th>Change from what it printed then</th></tr>${cells}</table></div>`
+    + (then && !few([now, last, then]) ? proof(sideBySide(r), Math.abs(a - b) >= 0.01 ? cut(r) : '') + `<div class="why">${chance(now, then)}</div>` + (Math.abs(a - b) >= 0.01 ? ask(r) : '') : '')
     + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints last year’s count as it stood then, so its change can be printed as it is.</p>` : '') + `<p class="text small quiet" style="margin-top:16px">From <a href="${escape(p.report)}">the report of ${day0}</a>${p.before.length ? ` and ${p.before.map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`).join(' and ')}${between ? '. No report was found for the same day, so the count is the point between those two' : near ? '. No report was found for the same day, so the count of that one was adjusted in proportion to the days' : ''}` : ''}.${rows.some(([, v]) => !v[2]) ? ` ${p.why ?? 'Where a cell is empty, the report of a year ago was not found.'}` : ''}</p>`;
 }
 options($('department'), P.places.filter((p) => Object.values(p.crimes).some((v) => v[2])).map((p) => [p.name, `${p.name}, ${p.state}`]), 'Los Angeles');
@@ -251,6 +251,43 @@ function crimes() { const list = Object.entries(P.places.find((q) => q.name === 
 $('department').addEventListener('change', crimes);
 $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); });
 crimes();
+
+// --- The numbers of a report, typed by hand ---
+
+options($('typed-crime'), Object.keys(P.grew).map((c) => [c, upper(THEM[c])]), 'rape');
+$('typed-to').value = iso(Date.now());
+const number = (id) => { const text = $(id).value.replace(/[,. ]/g, ''); return text === '' ? null : /^[0-9]+$/.test(text) ? +text : NaN; };
+
+/** What the old reports say of a change like this one, when there is no report of a year ago. */
+function old(c, crime) {
+  const { years, departments, up } = P.summary[crime], what = THEM[crime], usual = `${size(c.mean)}%`;
+  return {
+    early: `Last year’s count has had twelve more months to fill up. We put old reports of ${departments} departments beside the ones of a year later: in ${c.times} of ${years} comparisons, last year’s count of ${what} had grown enough to erase a drop like this one.`,
+    less: `Last year’s count has had twelve more months to fill up. In old reports of ${departments} departments it had grown ${usual} on average, and ${c.times ? `in only ${c.times} of ${years} comparisons it had grown enough` : `in none of ${years} comparisons had it grown enough`} to erase a drop like this one.`,
+    more: `Last year’s count has had twelve more months to fill up. In old reports of ${departments} departments it had grown in ${up} of ${years} comparisons, by ${usual} on average over all of them. Beside the count of a year ago, this year would probably look higher than it does in the report.`,
+    print: `The count of ${what} hardly moves once it is printed: in old reports of ${departments} departments it had grown ${c.mean < 0.0005 ? 'nothing' : usual} on average, in ${years} comparisons.`,
+  }[c.verdict];
+}
+
+$('typed').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const crime = $('typed-crime').value, now = number('typed-now'), last = number('typed-last'), then = number('typed-then'), wrong = [now, last, then].some(Number.isNaN);
+  $('typed-error').hidden = !wrong;
+  if (wrong) { $('typed-error').textContent = 'Write each count with digits only.'; $('typed-answer').innerHTML = ''; return; }
+  const r = { who: $('typed-who').value.trim() || 'the police', what: THEM[crime], to: $('typed-to').value, now, last, then }, c = typed(r, P.grew[crime].map((g) => g[2]));
+  const line = (text) => `<p class="text">${text}</p>`, until = 'Until you have the report of a year ago, print the count and no percentage.';
+  const change = proof(c.small ? both(r) : asPrinted(r));
+  const parts = {
+    few: () => [proof(both(r)), line(`With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`)],
+    agree: () => [change, line('Last year’s count is about the same as when they first printed it, so the two can be compared.') + chance(now, then)],
+    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then) + ask(r)],
+    early: () => [proof(alone(r), cut(r)), line(`${old(c, crime)} ${until}`) + ask(r)],
+    less: () => [proof(alone(r), cut(r)), line(`${old(c, crime)} ${until}`) + (c.small ? chance(now, last) : '') + ask(r)],
+    more: () => [change, line(old(c, crime)) + chance(now, last) + ask(r)],
+    print: () => [change, line(old(c, crime)) + chance(now, last)],
+  }[c.verdict]();
+  $('typed-answer').innerHTML = `<p class="verdict">${title(c)}</p>${parts[0]}<div class="why">${parts[1]}</div>`;
+});
 
 // --- The check ---
 
@@ -342,15 +379,14 @@ function story(c, o) {
   const added = c.added.map(([d, n]) => `${count(n)} on ${long(d)}`).join(' and ');
   const fair = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}. A year earlier there were ${count(c.lastThen)} for ${whole ? before : 'the same dates'}${added ? `, counting the old cases that were added to the record all at once (${added})` : ''}, so ${versus}. More reports are still coming in for both years.`;
   const arrived = (digits) => `${(100 * c.arrived).toFixed(digits)}%`, line = (text) => `<p class="text">${text}</p>`;
-  const luck = kept ? line(`With counts of this size, chance alone moves the change by up to ${(100 * c.chance).toFixed(0)} points either way${alike ? ', so this is neither a rise nor a fall' : ''}.`) : '';
-  const missed = o.off ? line(`In the years before, the usual comparison ended ${(100 * o.off[0]).toFixed(1)} points away from what the data say now, on average. At the same age it was ${(100 * o.off[1]).toFixed(1)}.`) : '';
+  const luck = kept ? line(byChance(c.chance, c.fair)) : '';
+  const missed = o.off ? line(`In the years before, the usual comparison ended ${(100 * o.off[0]).toFixed(1)} points away from what the data say now, on average. With last year as it stood then, it was ${(100 * o.off[1]).toFixed(1)}.`) : '';
   const bulk = added ? line(`This portal took in old cases of several years at once: ${added}, from ${whole ? before : `the same dates of ${before}`}. That is a change in the records and not people who reported late, so here they count from the first day.`) : '';
-  const history = c.past.length ? `<div class="scroll"><table><tr><th>On the same day of</th><th>You would have printed</th><th>At the same age</th><th>The data say now</th></tr>${c.past.map((p) => `<tr><td>${+year - p.back}</td><td>${signed(p.read)}</td><td>${Number.isNaN(p.fair) ? 'not kept' : signed(p.fair)}</td><td>${signed(p.now)}</td></tr>`).join('')}</table></div>` : '';
+  const history = c.past.length ? `<div class="scroll"><table><tr><th>On the same day of</th><th>You would have printed</th><th>With last year as it stood then</th><th>The data say now</th></tr>${c.past.map((p) => `<tr><td>${+year - p.back}</td><td>${signed(p.read)}</td><td>${Number.isNaN(p.fair) ? 'not kept' : signed(p.fair)}</td><td>${signed(p.now)}</td></tr>`).join('')}</table></div>` : '';
   const steady = `As of ${asOf}, there were ${count(c.now)} ${them} on record for ${whole ? year : `${long(o.from, false)} to ${long(o.to, false)}`}, about the same as the ${count(c.last)} ${whole ? `of ${before}` : `for the same dates of ${before}`}.`;
-  const print = (good, bad) => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy the sentence</button></div>`;
   const parts = {
-    early: () => ['Too early to say', kept ? print(fair, usual) : '', line(`On this day of past years, only ${arrived(0)} of the cases that are now on record had come in. ${kept ? 'The year before has had twelve more months.' : 'The portal did not keep last year’s count at the same age, so give the count and no comparison.'}`) + bulk + luck + missed, history],
-    settled: () => ['Good to print', print(alike ? steady : usual), line(`These cases come in almost at once: on this day of past years, ${arrived(1)} were already on record. The usual comparison works.`) + luck, history],
+    early: () => ['Too early to say', kept ? proof(fair, usual) : '', line(`On this day of past years, only ${arrived(0)} of the cases that are now on record had come in. ${kept ? 'The year before has had twelve more months.' : 'The portal did not keep last year’s count as it stood then, so give the count and no comparison.'}`) + bulk + luck + missed, history],
+    settled: () => ['Good to print', proof(alike ? steady : usual), line(`These cases come in almost at once: on this day of past years, ${arrived(1)} were already on record. The usual comparison works.`) + luck, history],
     few: () => ['Too few cases', '', line(`There are ${count(c.now)} ${escape(what)} now and ${count(c.last)} a year before. With fewer than ${FEW}, one or two cases change the story: give both counts and no percentage.`), ''],
     alone: () => ['Last year is not here', '', line(`There are ${count(c.now)} ${escape(what)} for these dates and ${count(c.last)} for the same dates of ${before}. Some cities keep each year in its own data set: paste the link of last year’s too, after this one.`), ''],
     unknown: () => ['These data cannot tell', '', line(`They keep the day each case came in only since ${long(o.first ?? o.asOf)}, so last year’s count cannot be rebuilt as it stood. Save a copy today and compare with it in a year, or ask for the counts by the day of the report.`), ''],
@@ -359,9 +395,11 @@ function story(c, o) {
 }
 document.addEventListener('click', async (e) => {
   if (!e.target.matches?.('.copy')) return;
+  const label = e.target.textContent;
+  if (label === 'Copied') return;
   await navigator.clipboard.writeText(e.target.parentNode.querySelector('.sentence').textContent);
   e.target.textContent = 'Copied';
-  setTimeout(() => { e.target.textContent = 'Copy the sentence'; }, 1600);
+  setTimeout(() => { e.target.textContent = label; }, 1600);
 });
 watch();
 

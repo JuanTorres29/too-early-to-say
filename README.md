@@ -4,9 +4,11 @@ Many crimes are reported months or years after they happen, so the count of a ye
 after the year is over. Every January the year that just ended is compared with the one before, which has
 had twelve more months to fill up, and it looks better than it was.
 
-**[Watch a headline change its mind](https://juantorres29.github.io/too-early-to-say/)**, and then check
-your own number: the page reads the open data of a city that publishes on Socrata or ArcGIS, or a CSV,
-tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.
+**[Watch a headline change its mind](https://juantorres29.github.io/too-early-to-say/)**, and then
+[check your own number](https://juantorres29.github.io/too-early-to-say/#check). Type two or three numbers from the
+report of any police department, or paste the link of a city that publishes its data on Socrata or ArcGIS. The page
+tells you whether this year can be compared yet, gives you words that will still be true next year, and writes the
+question for the department.
 
 [![Rapes in New York fell 7.2% in 2017, read in January 2018. Read now, they rose 2.4%.](docs/card.png)](https://juantorres29.github.io/too-early-to-say/)
 
@@ -34,7 +36,7 @@ In the spring of 2024 the Oakland police had crime down 33%, and the mayor, the 
 repeated it. In July the San Francisco Chronicle, which had printed it too,
 [found the problem](https://governing.com/management-and-administration/oakland-overstates-reductions-in-crime-due-to-faulty-data):
 the weekly report set an unfinished count of 2024 beside a finished count of 2023. It showed 17,969 crimes
-against 26,903. The report of a year earlier, for almost the same dates, had 24,244, so at the same age the
+against 26,903. The report of a year earlier, for almost the same dates, had 24,244, and beside that count the
 fall was 26%. The Chronicle thought that the real one could be 20% or less.
 
 The report is still made in the same way. The one of August 23, 2026, had crime down 20% for the year, and beside
@@ -56,8 +58,8 @@ and only 13 of 53 were within one point: the year before keeps its head start.
 
 ## What to print instead
 
-Put this year as it stands today beside last year as it stood a year ago. With both at the same age, the
-comparison for rape was 2.5 points off instead of 7.3, and it pointed the wrong way 7 times in 64 instead
+Put this year as it stands today beside last year as it stood a year ago. That is the fair comparison. The one
+for rape was 2.5 points off instead of 7.3, and it pointed the wrong way 7 times in 64 instead
 of 20 in 65. Then write the day of the reading, which keeps the sentence true when the count grows:
 
 > As of December 24, 2026, there were 2,649 fraud cases in Seattle on record for January 1 to December 24.
@@ -75,10 +77,10 @@ look up what the press release of a year ago said.
 
 The first reports on the year come out in July. On July 10, 2026, the usual comparison said that rapes in the
 14 places below had fallen 5.7% from the first half of 2025. All that has happened to those months
-since then is that more cases came in, and the fall is gone: the same comparison now says +0.3%. At the same
-age they were up 7.3% in July, and they are up 7.0% today.
+since then is that more cases came in, and the fall is gone: the same comparison now says +0.3%. The fair
+one had them up 7.3% in July, and it has them up 7.0% today.
 
-| January to June 2026 against 2025 | Places | Usual, on July 10 | Usual, now | Same age, on July 10 | Same age, now |
+| January to June 2026 against 2025 | Places | Usual, on July 10 | Usual, now | Fair, on July 10 | Fair, now |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Rape | 14 | -5.7% | +0.3% | +7.3% | +7.0% |
 | Fraud | 16 | -13.6% | -6.0% | -0.4% | -0.4% |
@@ -89,9 +91,9 @@ down 0.3%.
 
 Those places publish on Socrata, and it is there that we found the pattern. So we tried it again in 14 more, all
 the ones we found on ArcGIS that keep both dates and have enough cases. The usual comparison moved there too, and
-the one at the same age stayed where it was:
+the fair one stayed where it was:
 
-| January to June 2026 against 2025 | New places | Usual, on July 10 | Usual, now | Same age, on July 10 | Same age, now |
+| January to June 2026 against 2025 | New places | Usual, on July 10 | Usual, now | Fair, on July 10 | Fair, now |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Rape | 8 | -11.1% | -6.3% | -1.9% | -1.9% |
 | Fraud | 13 | -10.1% | -3.5% | -0.1% | -0.3% |
@@ -106,13 +108,14 @@ Every Monday the page reads the open police data of 31 places, in 19 states and 
 this year with the last one, both ways. [See the last reading](https://juantorres29.github.io/too-early-to-say/#today), which
 also gives the sentence to print for each place. On December 26, 2026:
 
-| This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and at the same age it did not |
+| This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and the fair one says it did not |
 | --- | ---: | ---: | ---: |
 | Rape | 21 | 8.8 | 7 |
 | Fraud | 29 | 8.5 | 10 |
 | Robbery | 27 | 0.2 | 0 |
 
-In New York, rapes from January to September were down 14.3% the usual way and 0.3% at the same age.
+In New York, rapes from January to September were down 14.3% the usual way and 0.3% with last year as it
+stood then.
 
 Each reading is added to [`results/readings.csv`](results/readings.csv), so in a year anybody can see how
 each number ended.
@@ -125,7 +128,7 @@ report of a year ago, if somebody kept it. We found 2,272 old reports of 17 depa
 in the Internet Archive, and put each one beside the one of a year later. This is the last comparison of each
 department in each year:
 
-| | Comparisons | The count of last year had grown | By how much, on average | Change, as printed | Change, at the same age | Pointed the wrong way |
+| | Comparisons | The count of last year had grown | By how much, on average | Change, as printed | Change from what it printed then | Pointed the wrong way |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Rape | 47 | 43 | +5.9% | -7.5% | -2.3% | 5 |
 | Aggravated assault | 49 | 44 | +1.5% | -2.1% | -0.6% | 3 |
@@ -160,13 +163,29 @@ Every Monday the newest report of 12 of them is read and its counts are added to
 [`data/printed_reports.csv`](data/printed_reports.csv), and each comparison in
 [`results/printed.csv`](results/printed.csv).
 
-## The check
+## The numbers of any report
+
+Most departments are not in those tables, and many towns have so few cases that no percentage means anything. The first
+box of the page is for them. It takes this year's count, last year's count in the same report and, if somebody kept it,
+last year's count in the report of a year ago.
+
+- With the three, it gives the words that can be printed. They say what the report says, and what the count of a year ago
+  says instead.
+- With two, it looks at the old reports of the table above. A drop of 5% in rapes would be gone in about half of those
+  comparisons, and one of 20% in none. It says so, and it writes the request for the report that is missing.
+- With fewer than 50 cases, it gives both counts and no percentage.
+
+When chance alone can move counts of that size by more than the change, it says so and leaves the percentage out. And it
+writes the question for the department, because a story like this should not run before asking them.
+[`docs/report.js`](docs/report.js) has the rules and the words.
+
+## The check of a city's data
 
 [`docs/early.js`](docs/early.js) does the arithmetic, in the browser and with no dependencies. It asks the
 portal how many cases of the same dates had been reported by each day, for this year and the six before,
 and with that it does two things:
 
-- It compares this year with the last one the usual way and at the same age.
+- It compares this year with the last one the usual way and with last year as it stood then.
 - It tries both on the years before, to see how far each one ended from what the data say now.
 
 A city may keep each year in its own data set, as New York and Louisville do: the check takes several links
@@ -204,7 +223,7 @@ Chicago does not publish the day of the report: there it is the day each row ent
 - Los Angeles stops in 2023, before its police changed their system, and its fraud is identity theft.
 - New York is compared up to 2024, because its file ends in 2025. Chicago begins in 2016, when it loaded
   its data again.
-- The comparison at the same age misses when people start to report sooner or later than before. In New
+- The fair comparison misses when people start to report sooner or later than before. In New
   York it gave a rise of 14.4% for 2022, and the data now say 7.9%.
 
 | City | Data | Years compared |
@@ -228,7 +247,7 @@ python -m study.page                        # what the page draws: docs/data.jso
 python -m pytest -q tests                   # the study
 python -m study.printed                     # the printed reports: results/printed.csv and docs/printed.json
 python -m study.printed fetch               # adds the newest report of each department to data/printed.csv
-node --test tests/early.test.mjs            # the check that runs in the browser
+node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
 node study/months.mjs                       # rapes by month: results/first-half-2026-by-month.csv

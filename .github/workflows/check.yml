@@ -33,5 +33,5 @@ jobs:
       - name: The study against a made-up city, and the words against the results
         run: pip install pytest==9.2.0 && python -m pytest -q tests
 
-      - name: The check that runs in the browser
-        run: node --test tests/early.test.mjs
+      - name: What runs in the browser
+        run: node --test tests/*.test.mjs

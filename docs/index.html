@@ -37,7 +37,7 @@ svg { display: block; overflow: visible; } svg text { font: 500 13px var(--sans)
 /* --- the headline that changes --- */
 .top { padding: 30px 0 72px; }
 .top h1 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
-.top h1 + p { margin-top: 6px; }
+.top h1 + p { margin-top: 6px; } .now { margin-top: 12px; font-weight: 600; }
 .headline { margin: 44px 0 0 -.04em; font-weight: 800; font-size: clamp(42px, 8.1vw, 96px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; min-height: 1.96em;
   color: color-mix(in oklab, var(--wet), var(--ink) calc(var(--dry, 0) * 100%)); }
 .asof { margin-top: 22px; font: 500 22px/1.4 var(--print); }
@@ -80,6 +80,8 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 .tries { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 16px; } .tries button { border: 0; padding: 4px 0; min-height: 32px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .tries button:hover { background: none; color: var(--wet); }
 .file { display: inline-block; position: relative; } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .file:focus-within { outline: 3px solid var(--wet); outline-offset: 3px; }
 #columns { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--rule); } #columns > p { margin-bottom: 18px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 22px; align-items: end; } .grid select, .grid input { width: 100%; } #caught { margin: 14px 0 20px; }
+.typed { margin-top: 30px; } .typed .grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .typed .main { margin-top: 20px; } #typed-answer:not(:empty) { margin-top: 40px; } .or { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--rule); font-size: 26px; } .or + .text { margin-top: 10px; }
+.ask-them { margin-top: 26px; max-width: 860px; padding-left: 28px; } .ask-them h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; } .ask-them p { max-width: 68ch; } .ask-them button { margin-top: 14px; }
 #answer { margin-top: 40px; scroll-margin-top: 24px; } .verdict { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.028em; line-height: 1.05; }
 .proof { margin-top: 24px; padding: 26px 28px 28px; background: var(--paper); border-radius: 4px; max-width: 860px; } .proof p { font: 500 25px/1.42 var(--print); text-wrap: pretty; } .proof p + p { margin-top: 18px; }
 .cut { color: var(--quiet); } .cut s { text-decoration: line-through var(--pencil) 2.5px; } .proof button { margin-top: 20px; }
@@ -99,6 +101,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 <header class="top"><div class="wrap">
   <h1>Too early to say</h1>
   <p class="text quiet">Many crimes are reported months or years after they happen, so the count of a year keeps growing long after the year is over. Move the date and watch a headline change its mind.</p>
+  <p class="now"><a href="#check">On deadline? Check the number in front of you</a></p>
   <p class="headline" id="headline"></p>
   <p class="asof" id="asof" aria-live="polite"></p>
   <div class="time" id="time"><div id="line"></div><input type="range" id="when" min="0" value="0" aria-label="Day on which the data are read"></div>
@@ -122,14 +125,14 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <p class="text">Each January we compare the year that just ended with the one before, which has had twelve more months to fill up. This is that comparison in seven cities, read every January 15, against what the same data say now. Each dot is a year, and it shows how many points too low the January reading was. The filled ones pointed the wrong way: a rise that looked like a fall.</p>
   <div class="three" id="cities"></div>
   <div class="scroll"><table id="crimes"></table></div>
-  <p class="text small quiet" style="margin-top:14px">“At the same age” puts the new year beside the year before as it stood twelve months earlier. It is the comparison to print.</p>
+  <p class="text small quiet" style="margin-top:14px">“Last year as it stood then” is the count that the police had twelve months earlier, when last year had been filling up for as long as this one has. It is the comparison to print.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2>The first half of 2026, read again every week</h2>
-  <p class="text">The first reports on the year come out in July. On July 10, the usual comparison said that rapes in 14 places had fallen 5.7% from the first half of 2025. All that has happened to those months since then is that more cases came in, and the fall is gone: now it says +0.3%. At the same age they were up 7.3% in July, and they are up 7.0% today. June, the newest month, moved the most: it was down 11.2%, and now it is down 0.3%.</p>
-  <p class="text">We found the pattern in those places, so we tried it again in 14 more that we had not read. In the 8 of them that publish rapes, the usual comparison said −11.1% on July 10 and it says −6.3% now. At the same age it said −1.9% that day, and it still says −1.9%.</p>
-  <p class="key small" style="margin-top:26px"><span class="p">the usual comparison</span><span class="n">both years at the same age</span></p>
+  <p class="text">The first reports on the year come out in July. On July 10, the usual comparison said that rapes in 14 places had fallen 5.7% from the first half of 2025. All that has happened to those months since then is that more cases came in, and the fall is gone: now it says +0.3%. With last year as it stood then, they were up 7.3% in July, and they are up 7.0% today. June, the newest month, moved the most: it was down 11.2%, and now it is down 0.3%.</p>
+  <p class="text">We found the pattern in those places, so we tried it again in 14 more that we had not read. In the 8 of them that publish rapes, the usual comparison said −11.1% on July 10 and it says −6.3% now. With last year as it stood then, it said −1.9% that day, and it still says −1.9%.</p>
+  <p class="key small" style="margin-top:26px"><span class="p">the usual comparison</span><span class="n">with last year as it stood then</span></p>
   <div class="three even" id="half"></div>
   <p class="text small quiet" style="margin-top:18px">January to June of 2026 against the same months of 2025, in the first 17 places we read, together. New York publishes its cases every three months, and the last ones here are from September 30.</p>
 </div></section>
@@ -139,7 +142,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <p class="text">Every Monday this page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares this year with the last one, both ways. Where the two marks are far apart, the usual comparison is not ready to print. Pick a place to get a sentence that is.</p>
   <div class="kinds"><button type="button" data-crime="rape">Rape</button><button type="button" data-crime="fraud">Fraud</button><button type="button" data-crime="robbery">Robbery</button></div>
   <p class="text" id="watch-says" aria-live="polite"></p>
-  <p class="key small"><span class="p">the usual comparison</span><span class="n">both years at the same age</span></p>
+  <p class="key small"><span class="p">the usual comparison</span><span class="n">with last year as it stood then</span></p>
   <table id="watch"></table>
   <p class="text small quiet" style="margin-top:14px"><span id="watch-when"></span> Every reading is saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/results/readings.csv">a table</a>, so that in a year anybody can see how each number ended.</p>
 </div></section>
@@ -158,6 +161,21 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <div class="check" id="check"><div class="wrap">
   <h2>Check a number before it runs</h2>
+  <p class="text">For any town, also if its police only hand out a sheet of paper. Copy three numbers from the report, or two if you do not have the third. The page tells you what can be printed, and what to ask the department.</p>
+  <form class="typed" id="typed">
+    <div class="grid">
+      <label>The crime<select id="typed-crime"></select></label>
+      <label>Who counted them<input type="text" id="typed-who" autocomplete="off" placeholder="the Springfield police"></label>
+      <label>From January 1 to<input type="date" id="typed-to" required></label>
+      <label>This year<input type="text" inputmode="numeric" autocomplete="off" id="typed-now" placeholder="212" required></label>
+      <label>Last year, in the same report<input type="text" inputmode="numeric" autocomplete="off" id="typed-last" placeholder="225" required></label>
+      <label>Last year, in the report of a year ago<input type="text" inputmode="numeric" autocomplete="off" id="typed-then" placeholder="if you have it"></label>
+    </div>
+    <button class="main">Check it</button>
+  </form>
+  <p class="error" id="typed-error" role="alert" hidden></p>
+  <div id="typed-answer" aria-live="polite"></div>
+  <h3 class="or">Or ask the data of a city</h3>
   <p class="text">Paste the link of a data set from a city, county or state that publishes on Socrata or ArcGIS, as many do. If they keep each year in its own data set, paste all the links. This page asks the portal how late its cases come in, tells you whether this year can be compared yet, and gives you a sentence that will still be true next year.</p>
   <form class="ask" id="ask">
     <div class="link"><input type="text" inputmode="url" autocomplete="off" spellcheck="false" id="link" placeholder="https://data.cityofchicago.org/…/ijzp-q8t2" aria-label="Link of the data set, or several" required><button class="main">Read it</button><label class="file">Open a CSV<input type="file" id="file" accept=".csv,text/csv" aria-label="Open a CSV from your computer"></label></div>
@@ -187,7 +205,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <h2>Before you print a rise or a fall</h2>
   <ul class="rules">
     <li><h3>Ask how they count</h3><p>Open data usually sorts cases by the day they happened, and so does the Chicago report. Many departments count by the day of the report instead. Those numbers move less, but they move: in New York, <a href="https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/">all 95 monthly totals from 2018 to 2025</a> were later revised up, by 2.7% on average, as cases were reclassified.</p></li>
-    <li><h3>Compare at the same age</h3><p>Put this year as it stands today beside last year as it stood a year ago. The press release of a year ago has that number. If nobody saved it, the date of each report lets you rebuild it. In July 2024, Oakland’s weekly report had crime down 33%. Beside the report of a year before it was down 26%, and <a href="https://governing.com/management-and-administration/oakland-overstates-reductions-in-crime-due-to-faulty-data">the San Francisco Chronicle</a> thought that the real fall could be 20% or less.</p></li>
+    <li><h3>Compare with last year as it stood then</h3><p>Put this year as it stands today beside last year as it stood a year ago. The press release of a year ago has that number. If nobody saved it, the date of each report lets you rebuild it. In July 2024, Oakland’s weekly report had crime down 33%. Beside the report of a year before it was down 26%, and <a href="https://governing.com/management-and-administration/oakland-overstates-reductions-in-crime-due-to-faulty-data">the San Francisco Chronicle</a> thought that the real fall could be 20% or less.</p></li>
     <li><h3>Write the day of the reading</h3><p>“As of January 15” costs four words, and it keeps the sentence true when the count grows.</p></li>
     <li><h3>Do not wait it out</h3><p>A year later, the usual comparison for rape was still 2.2 points too low on average, and only 13 of 53 were within one point. The year before keeps its head start.</p></li>
   </ul>
@@ -202,7 +220,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
     <p>Sometimes a portal takes in old cases of several years on one day, as Chicago did with 789 sexual assaults on September 9, 2026. That is a change in the records and not people who reported late, so the check counts them from the first day and says so. Without them, the January readings of rape would be 7.2 points too low instead of 7.3.</p>
     <p>Not every city can be read this way. Some erase their data and load them again every day, so the day a row came in says nothing. Others only publish the day of the report, or leave out sexual crimes.</p>
     <p>Rape is each city's own category. Los Angeles stops in 2023, before the police changed their system, and its fraud is identity theft. New York is compared up to 2024, because its file ends in 2025. New York's law widened the definition of rape in September 2024, so part of that year's rise is the law.</p>
-    <p>The same-age comparison is not perfect. It misses when people start to report sooner or later than before: in New York it gave 14.4% for 2022, and the data now say 7.9%.</p>
+    <p>The comparison with last year as it stood then is not perfect. It misses when people start to report sooner or later than before: in New York it gave 14.4% for 2022, and the data now say 7.9%.</p>
     <p>Insurers have worked this way for decades: they do not close a year without adding the accidents that already happened and that nobody has reported yet.</p>
     <p>The code, the counts and the tests are <a href="https://github.com/JuanTorres29/too-early-to-say">on GitHub</a>, free to use.</p>
   </div>
