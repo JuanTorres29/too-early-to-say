@@ -186,7 +186,8 @@ the fair one stayed where it was:
 
 Every Monday the page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares
 this year with the last one, both ways. [See the last reading](https://juantorres29.github.io/too-early-to-say/#today), which
-also gives the sentence to print for each place. On December 26, 2026:
+also gives the sentence to print for each place. In January and February it reads the whole year that ended, because the
+new one has few cases yet. On December 26, 2026:
 
 | This year so far | Places with enough cases | Points between the two ways, on average | The usual one says it fell, and the fair one says it did not |
 | --- | ---: | ---: | ---: |
@@ -224,8 +225,11 @@ own reports of a year earlier had about 1,199 for the same dates, so they were u
 report that has another one to stand beside, and also with what it sends to
 [the national survey](#the-national-numbers-do-it-too) and with what [the Crime Index](#the-newer-the-months-the-better-they-look)
 has of it. On December 30, 2026, it had 557 departments, in 46 states and Washington, D.C., and 529 of them could be compared.
+In the first half of a year it also keeps the last counts of the year that ended. They go first until the new year has two
+months and at least 50 cases of the crime.
+
 A link can open one city and one crime, as in [Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report). If two
-states have that name, add `&state=OR`, and to ask for the Crime Index, `&from=index`.
+states have that name, add `&state=OR`. To ask for the Crime Index, add `&from=index`, and for the year that ended, `&year=2026`.
 
 It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
 10 reports that we could compare, from 2022 to 2026, the total is the same as in the report of a year

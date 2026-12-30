@@ -1,7 +1,7 @@
 // Reads the police data of every place in docs/places.json as they stand today, with the same code as the page.
 // It writes docs/watch.json, which the page draws, and adds the reading to results/readings.csv.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { check, iso, open, periods, plusDays, span } from '../docs/early.js';
+import { check, iso, open, periods, plusDays, span, yearAt } from '../docs/early.js';
 import { patient } from './patient.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
@@ -16,7 +16,7 @@ for (const p of PLACES) {
   try {
     const data = await patient(() => open(p.links.join(' ')));
     const s = await patient(() => span(data, p.happened, p.reported));
-    const to = s.lastCase < s.reading ? s.lastCase : plusDays(s.reading, -1), from = `${to.slice(0, 4)}-01-01`;
+    const [from, to] = yearAt(s.lastCase < s.reading ? s.lastCase : plusDays(s.reading, -1));
     for (const [crime, { words }] of Object.entries(p.crimes)) {
       const lists = await patient(() => periods(data, { ...p, words: words.split(', '), from, to }));
       const c = check(lists, s.reading, plusDays(s.first, 30), from), tried = c.past.filter((q) => !Number.isNaN(q.fair));

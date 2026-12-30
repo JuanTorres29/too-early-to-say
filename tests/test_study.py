@@ -148,6 +148,14 @@ def test_chicago_counts_something_else_since_2026():
     assert {pair["crime"] for pair in printed.pairs(rows)} == {"robbery"}
 
 
+def test_in_the_first_half_of_a_year_the_page_also_has_the_one_that_ended():
+    old, before, last, new = date(2025, 12, 28), date(2026, 12, 20), date(2026, 12, 27), date(2027, 1, 3)
+    assert printed.shown({old, before, last, new}, new) == [new, last]
+    assert printed.shown({old, before, last}, date(2027, 2, 22)) == [last], "nothing of the new year yet"
+    assert printed.shown({old, before, last, new}, date(2027, 7, 4)) == [new]
+    assert printed.shown({date(2025, 12, 31), date(2026, 6, 30)}, last) == [date(2026, 6, 30)], "in December nobody writes about the year before"
+
+
 def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
     monkeypatch.chdir(ROOT)
     words = README.replace("\n", " ")
@@ -312,6 +320,20 @@ def test_how_a_release_ended():
     assert crime_index.ended(good, today, day, "rape") == [1, 32, 30]
 
 
+def test_the_last_release_has_every_month_that_was_compared(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    rows, today, _, releases = crime_index.load()
+    compared = {pair["through"] for pair in crime_index.pairs(rows)}
+    needed = {(year, month) for day in compared for year in (day.year, day.year - 1) for month in range(1, day.month + 1)}
+    assert needed <= {when for some in today.values() for when in some} and min(needed)[0] == crime_index.SINCE
+    counts = lambda year: [("MO0100200", y, month, 1, *[y - 2020 + month] * 7) for y in range(2022, year + 1) for month in range(1, 13)]
+    for year in (2024, 2027):                                                                                      # the first release that there is, and one of a year that has not come
+        rows, today = {}, {}
+        crime_index.add(release(counts(year)), year, 1, "", rows, today, {})
+        assert rows["MO0100200", date(year, 1, 31), "rape"] == (year - 2019, year - 2020)
+        assert (2024, 12) in today["MO0100200", "rape"]
+
+
 def test_the_names_of_the_index():
     page = r'{\"id\":\"NY0303000\",\"name\":\"New York City\",\"state\":\"NY\",\"population\":8,\"type\":\"Agency\"}{\"id\":\"MO0100200\",\"name\":\"Columbia\",\"state\":\"MO\",\"type\":\"State UCR\"}{\"id\":\"TX1010000\",\"name\":\"Harris County\",\"state\":\"TX\",\"x\":1,\"type\":\"Crime Data Explorer\"}{\"id\":\"NJ0011200\",\"name\":\"Hamilton Township, Atlantic County\",\"state\":\"NJ\",\"type\":\"State UCR\"}'
     assert crime_index.named(page) == {"NY0303000": ("New York", "NY", "department"), "MO0100200": ("Columbia", "MO", "state"), "TX1010000": ("Harris County", "TX", "FBI"), "NJ0011200": ("Hamilton Township", "NJ", "state")}
@@ -343,9 +365,13 @@ def test_the_table_of_the_index_in_the_readme(monkeypatch):
 def test_every_department_of_the_page_was_in_one_of_the_last_two_releases(monkeypatch):
     monkeypatch.chdir(ROOT)
     page = json.loads((ROOT / "docs" / "index.json").read_text(encoding="utf8"))
-    days = sorted({place["through"] for place in page["places"]})
-    assert len(days) <= 2 and len(page["places"]) > 450
-    assert len({(place["name"], place["state"]) for place in page["places"]}) == len(page["places"]), "two departments with one name"
+    newest, years = {}, []
+    for place in page["places"]:
+        who = place["name"], place["state"]
+        newest[who] = max(place["through"], newest.get(who, ""))
+        years.append((*who, place["through"][:4]))
+    assert len(newest) > 450 and {day[:7] for day in newest.values()} <= {release["month"] for release in page["releases"][-2:]}
+    assert len(set(years)) == len(years), "two departments with one name"
     for place in page["places"]:
         assert place["name"] and place["source"] in ("state", "FBI", "department") and place["crimes"], place
         assert all(len(counts) in (2, 3) for counts in place["crimes"].values())

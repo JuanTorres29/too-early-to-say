@@ -1,5 +1,5 @@
 // The words for a report that the police print: what can be published, what to ask them, and what to think of a change
-// when nobody kept the report of a year ago.
+// when nobody kept the report of a year earlier.
 import { FEW, change, plusYears } from './early.js';
 
 export const MONTHS = 'January February March April May June July August September October November December'.split(' ');
@@ -13,17 +13,17 @@ export const THEM = { rape: 'rapes', robbery: 'robberies', 'aggravated assault':
 /** How far chance alone can move the change between two counts, either way. */
 export const luck = (now, then) => 1.96 * Math.sqrt(1 / now + 1 / then);
 
-/** The same in words, and whether this change is inside of it. */
+/** The same in words, and whether this change is inside of it. If it rounds to nothing, there is no rise or drop to talk about. */
 export function byChance(far, x) {
   const n = Math.round(100 * far), points = n < 1 ? 'less than a point' : n === 1 ? 'up to a point' : `up to ${n} points`;
-  return `With counts of this size, chance alone moves the change by ${points} either way${x && Math.abs(x) < far ? `, so this ${x > 0 ? 'rise' : 'drop'} could be chance` : ''}.`;
+  return `With counts of this size, chance alone moves the change by ${points} either way${Math.abs(x) >= 0.005 && Math.abs(x) < far ? `, so this ${x > 0 ? 'rise' : 'drop'} could be chance` : ''}.`;
 }
 
 // Who printed the numbers: the department, the national survey with what the department sent, or the Crime Index.
 const PAPERS = {
-  own: { now: 'Their report', since: 'they first printed it', then: 'A year ago their report' },
-  survey: { now: 'The national survey', since: 'they first sent it', then: 'A year ago the survey' },
-  index: { now: 'The Crime Index', since: 'it first came out', then: 'A year ago the index' },
+  own: { now: 'Their report', since: 'they first printed it', then: 'their report' },
+  survey: { now: 'The national survey', since: 'they first sent it', then: 'the survey' },
+  index: { now: 'The Crime Index', since: 'it first came out', then: 'the index' },
 };
 const paper = (r) => PAPERS[r.by ?? 'own'];
 
@@ -35,26 +35,26 @@ const counted = ({ who, what, to, now }) => `${upper(who)} had counted ${count(n
 export const alone = (r) => `${counted(r)}.`;
 
 /** Both counts, without a percentage: for a handful of cases. */
-export const both = (r) => `${counted(r)}. ${paper(r).now} has ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}${r.then != null && Math.round(r.then) !== r.last ? `, and a year ago it had ${r.about ? 'about ' : ''}${count(Math.round(r.then))}` : ''}.`;
+export const both = (r) => `${counted(r)}. ${paper(r).now} has ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}${r.then != null && Math.round(r.then) !== r.last ? `, and a year earlier it had ${r.about ? 'about ' : ''}${count(Math.round(r.then))}` : ''}.`;
 
 /** The change as the report has it. */
 export const asPrinted = (r) => { const a = change(r.now, r.last); return `${counted(r)}, ${way(a, `${size(a)}% more than`, `${size(a)}% fewer than`, 'the same as')} the ${count(r.last)} of the same dates of ${r.to.slice(0, 4) - 1}.`; };
 
-/** With the report of a year ago at hand. `about` is for a count that falls between the reports of two days, and `by` says who printed it. */
+/** With the report of a year earlier at hand. `about` is for a count that falls between the reports of two days, and `by` says who printed it. */
 export function beside(r) {
   const a = change(r.now, r.last), b = change(r.now, r.then), before = r.to.slice(0, 4) - 1, near = r.about ? 'about ' : '', by = paper(r);
   if (Math.abs(a - b) < 0.01) return asPrinted(r);
   const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`;
-  return `${alone(r)} ${by.now} ${way(a, `calls that a rise of ${size(a)}%`, `calls that a drop of ${size(a)}%`, 'shows no change')}, but the ${before} count in it has ${r.last > r.then ? 'grown' : 'gone down'} since ${by.since}. ${by.then} had ${near}${count(Math.round(r.then))} for the same dates, and from that number ${r.what} are ${way(b, `up ${much}`, `down ${much}`, `${near}the same`, r.about ? 0.005 : 0.0005)}.`;
+  return `${alone(r)} ${by.now} ${way(a, `calls that a rise of ${size(a)}%`, `calls that a drop of ${size(a)}%`, 'shows no change')}, but the ${before} count in it has ${r.last > r.then ? 'grown' : 'gone down'} since ${by.since}. A year earlier, ${by.then} had ${near}${count(Math.round(r.then))} for the same dates, and from that number ${r.what} are ${way(b, `up ${much}`, `down ${much}`, `${near}the same`, r.about ? 0.005 : 0.0005)}.`;
 }
 
 /** What to ask the department before the story runs. */
 export function question({ what, to, last, then = null, about = false, by = 'own' }) {
   const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`, changed = `did you change ${what === THEM.total ? 'which crimes you count' : `what you count as ${what}`}`;
   if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since. And ${changed} in between?`;
-  const both = by === 'own' ? `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year ago had`
-    : `In the ${by === 'survey' ? `national survey of police chiefs of ${long(to)}` : `Crime Index of ${month(to)}`}, your department has ${count(last)} ${what} for ${dates}. In the one of a year ago it had`;
-  return `${both} ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does this year look beside the count of a year ago?`;
+  const both = by === 'own' ? `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year earlier had`
+    : `In the ${by === 'survey' ? `national survey of police chiefs of ${long(to)}` : `Crime Index of ${month(to)}`}, your department has ${count(last)} ${what} for ${dates}. In the one of a year earlier it had`;
+  return `${both} ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does ${to.slice(0, 4)} look beside that count?`;
 }
 
 /**
@@ -73,16 +73,25 @@ export function typed({ now, last, then = null }, grew) {
 /** The dates that a national survey may cover, in words: the ones where a day of the year falls. */
 export const part = (to) => ['January to March', 'January to June', 'January to September', 'the whole year'][Math.ceil(to.slice(5, 7) / 3) - 1];
 
-/** What old counts say of a change like this one, when nobody has the one of a year ago. They come from the national survey, for some of the year, or from the reports of some departments. */
+/** What old counts say of a change like this one, when nobody has the one of a year earlier. They come from the national survey, for some of the year, or from the reports of some departments. */
 export function past({ verdict, times, of, mean, up }, { what, departments, dates = null }) {
   const usual = mean < 0.0005 ? 'nothing' : `${size(mean)}%`, more = 'Last year’s count has had twelve more months to fill up.', they = dates ? `${departments} large departments` : `old reports of ${departments} departments`;
   const sent = dates ? `In what ${they} had sent to the national survey of police chiefs for ${dates}` : `In ${they}`;
   return {
     early: `${more} We put ${dates ? `what ${they} had sent to the national survey of police chiefs for ${dates} beside what they sent` : `${they} beside the ones of`} a year later: in ${times} of ${of} comparisons, the count of ${what} had grown enough to erase a drop like this one.`,
     less: `${more} ${sent}, the count of ${what} had grown ${usual} on average a year later, and ${times ? `in only ${times} of ${of} comparisons it had grown enough` : `in none of ${of} comparisons had it grown enough`} to erase a drop like this one.`,
-    more: `${more} ${sent}, the count of ${what} had grown a year later in ${up} of ${of} comparisons, by ${usual} on average over all of them. Beside the count of a year ago, this year would probably look higher than it does in the report.`,
+    more: `${more} ${sent}, the count of ${what} had grown a year later in ${up} of ${of} comparisons, by ${usual} on average over all of them. Beside the count of a year earlier, the new one would probably look higher than it does in the report.`,
     print: `The count of ${what} hardly moves once it is printed. ${sent}, it had grown ${usual} on average a year later, in ${of} comparisons.`,
   }[verdict];
+}
+
+/** There is a count of a year earlier to stand beside. */
+export const kept = (counts) => counts?.[2] !== undefined && counts[2] !== null;
+
+/** In the first half of a year there are two for each source, the new year and the one that ended. The new one goes first once it has two months and enough cases. */
+export function first(years, crime) {
+  const ready = years.filter((p) => p.through.slice(5, 7) > '02' && kept(p.crimes[crime]));
+  return ready.find((p) => Math.min(...p.crimes[crime].slice(0, 3)) >= FEW) ?? ready[0] ?? years[0];
 }
 
 const CLOSE = 'Too close to call';

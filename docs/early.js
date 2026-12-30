@@ -8,6 +8,12 @@ export function plusYears(day, n) {
   return year + (day.slice(4) === '-02-29' && !leap ? '-02-28' : day.slice(4));
 }
 
+/** What to compare on a day: the year so far or, in January and February, the whole one that ended, because the new one has few cases yet. */
+export function yearAt(day) {
+  const year = +day.slice(0, 4), ended = day.slice(5, 7) < '03';
+  return ended ? [`${year - 1}-01-01`, `${year - 1}-12-31`] : [`${year}-01-01`, day];
+}
+
 /** Cases reported before a day, in a list of [day reported, cases]. */
 export const before = (list, day) => list.reduce((sum, [reported, cases]) => sum + (reported < day ? cases : 0), 0);
 export const change = (now, then) => (then > 0 ? now / then - 1 : NaN);

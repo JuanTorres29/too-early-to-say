@@ -66,7 +66,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 .scroll { overflow-x: auto; margin-top: 32px; } .scroll table { min-width: 540px; } details { margin-top: 18px; } summary { cursor: pointer; color: var(--quiet); } details .scroll { margin-top: 12px; max-height: 380px; }
 
 /* --- where it is too early today --- */
-.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; } .kinds button { padding: 9px 16px; } .kinds button[aria-pressed=true] { background: var(--ink); color: var(--paper); } #sources { margin-top: 14px; } #sources button { font-size: 15px; font-weight: 500; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; } .kinds button { padding: 9px 16px; } .kinds button[aria-pressed=true] { background: var(--ink); color: var(--paper); } #sources { margin-top: 14px; } #years { margin-top: 8px; } #sources button, #years button { font-size: 15px; font-weight: 500; }
 #watch-says { margin-top: 20px; font-weight: 600; } .key { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 10px; } .key span::before { content: ""; display: inline-block; margin-right: 8px; } .key .p::before { width: 6px; height: 15px; background: var(--wet); vertical-align: -2px; } .key .n::before { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); vertical-align: -1px; } .key .d::before { width: 20px; height: 2.5px; background: var(--ink); vertical-align: 4px; }
 #watch { margin-top: 18px; } #watch th, #watch td { padding: 0 0 0 20px; vertical-align: middle; white-space: nowrap; } #watch thead th { padding-bottom: 4px; } #watch th:first-child { padding-left: 0; } #watch td.lane, #watch th.lane { width: 62%; } #watch td.none { text-align: left; height: 44px; white-space: normal; }
 #watch tbody th { border-top: 1px solid var(--rule); font-size: 16px; color: var(--ink); } #watch tbody th button { border: 0; padding: 0; min-height: 44px; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 4px; } #watch tbody th button:hover { background: none; color: var(--wet); } #watch tbody th span { margin-left: 8px; font-weight: 400; }
@@ -115,11 +115,12 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <div class="check" id="check"><div class="wrap">
   <h2>Check a number before it runs</h2>
-  <p class="text">The police say that crime went up or down. Look up what they had counted a year ago, or type the numbers in front of you. You get a sentence that can be printed, and what to ask them first.</p>
+  <p class="text">The police say that crime went up or down. Look up what they had counted a year earlier, or type the numbers in front of you. You get a sentence that can be printed, and what to ask them first.</p>
   <h3 class="or" id="report">Look up your police department</h3>
   <p class="text" id="report-many"></p>
   <div class="pick"><select id="state" aria-label="State"></select><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
   <div class="kinds" id="sources" role="group" aria-label="Whose counts"></div>
+  <div class="kinds" id="years" role="group" aria-label="Which year"></div>
   <div id="beside" aria-live="polite"></div>
   <h3 class="or" id="type">Or type the numbers of their report</h3>
   <p class="text">For any town, also if its police only hand out a sheet of paper. Copy three numbers from it, or two if you do not have the third.</p>
@@ -128,9 +129,9 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
       <label>The crime<select id="typed-crime"></select></label>
       <label>Who counted them<input type="text" id="typed-who" autocomplete="off" placeholder="the Springfield police"></label>
       <label>From January 1 to<input type="date" id="typed-to" required></label>
-      <label>This year<input type="text" inputmode="numeric" autocomplete="off" id="typed-now" placeholder="212" required></label>
-      <label>Last year, in the same report<input type="text" inputmode="numeric" autocomplete="off" id="typed-last" placeholder="225" required></label>
-      <label>Last year, in the report of a year ago<input type="text" inputmode="numeric" autocomplete="off" id="typed-then" placeholder="if you have it"></label>
+      <label><span>Cases in <span data-year-of="0">this year</span></span><input type="text" inputmode="numeric" autocomplete="off" id="typed-now" placeholder="212" required></label>
+      <label><span>Cases in <span data-year-of="1">last year</span>, in the same report</span><input type="text" inputmode="numeric" autocomplete="off" id="typed-last" placeholder="225" required></label>
+      <label><span>Cases in <span data-year-of="1">last year</span>, in the report of a year earlier</span><input type="text" inputmode="numeric" autocomplete="off" id="typed-then" placeholder="if you have it"></label>
     </div>
     <button class="main">Check it</button>
   </form>
@@ -208,7 +209,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <section id="today"><div class="wrap">
   <h2>Where it is too early today</h2>
-  <p class="text">Every Monday this page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares this year with the last one, both ways. Where the two marks are far apart, the usual comparison is not ready to print. Pick a place to get a sentence that is.</p>
+  <p class="text">Every Monday this page reads the open police data of 31 places, in 19 states and Washington, D.C., and compares this year with the last one, both ways. In January and February it reads the whole year that ended, because the new one has few cases yet. Where the two marks are far apart, the usual comparison is not ready to print. Pick a place to get a sentence that is.</p>
   <div class="kinds"><button type="button" data-crime="rape">Rape</button><button type="button" data-crime="fraud">Fraud</button><button type="button" data-crime="robbery">Robbery</button></div>
   <p class="text" id="watch-says" aria-live="polite"></p>
   <p class="key small"><span class="p">the usual comparison</span><span class="n">with last year as it stood then</span></p>
