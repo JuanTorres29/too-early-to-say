@@ -158,10 +158,13 @@ export function faded(each, crime) {
   return { seen, down, smaller: down.filter((r) => r.now >= (2 / 3) * r.said), gone: down.filter((r) => r.now >= 0) };
 }
 
+/** The same for several crimes, put together. */
+export const together = (crimes) => Object.fromEntries(['down', 'smaller', 'gone'].map((kind) => [kind, crimes.flatMap((t) => t[kind])]));
+
 /** The same in words: a warning about this year is worth what it would have been worth a year ago. */
-export function lastYear(rape, robbery) {
+export function lastYear(rape, others) {
   const many = (n) => (n ? count(n) : 'none');
-  return `We know how the drops of a year ago ended. Then, ${rape.down.length} departments had rapes down 5% or more. With the counts that they have now, ${many(rape.smaller.length)} of those drops are at least a third smaller${rape.gone.length ? `, and ${rape.gone.length} of them ${rape.gone.length === 1 ? 'is' : 'are'} gone` : ''}. In robberies, ${many(robbery.smaller.length)} of ${robbery.down.length} ${robbery.smaller.length > 1 ? 'are' : 'is'} at least a third smaller${robbery.gone.length ? `, and ${robbery.gone.length} ${robbery.gone.length === 1 ? 'is' : 'are'} gone` : robbery.smaller.length ? ', and none is gone' : ''}.`;
+  return `We know how the drops of a year ago ended. Then, ${rape.down.length} departments had rapes down 5% or more. With the counts that they have now, ${many(rape.smaller.length)} of those drops are at least a third smaller${rape.gone.length ? `, and ${rape.gone.length} of them ${rape.gone.length === 1 ? 'is' : 'are'} gone` : ''}. In the other six crimes together, ${many(others.smaller.length)} of ${count(others.down.length)} ${others.smaller.length > 1 ? 'are' : 'is'} at least a third smaller${others.gone.length ? `, and ${others.gone.length} ${others.gone.length === 1 ? 'is' : 'are'} gone` : others.smaller.length ? ', and none is gone' : ''}.`;
 }
 
 /** The drops of 5% or more, and which of any drops are not there beside the first count. */
@@ -176,7 +179,7 @@ export function holding(each) {
     `The same gap hides rises. In ${rape.more.length} of the ${rape.up.length} departments where rapes look higher, the rise is larger beside the first count.`];
 }
 
-const SIX = ['robbery', 'aggravated assault', 'murder', 'burglary', 'larceny', 'car theft'];
+export const SIX = ['robbery', 'aggravated assault', 'murder', 'burglary', 'larceny', 'car theft'];
 
 /** How often the change from the first count was the better one in all the old numbers: the words, and the rows of a table with one column for each source. */
 export function tried(R) {
