@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { THEM, alone, asPrinted, beside, both, byChance, first, headline, luck, month, national, part, past, period, question, title, typed } from '../docs/report.js';
+import { THEM, alone, asPrinted, beside, both, byChance, first, headline, later, luck, month, national, part, past, period, question, title, typed } from '../docs/report.js';
 
 const [P, N, X] = ['printed', 'survey', 'index'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
@@ -10,13 +10,13 @@ const houston = { who: 'the Houston police', what: 'rapes', to: '2026-06-30', no
 const angeles = { who: 'the Los Angeles police', what: 'rapes', to: '2026-12-19', now: 1264, last: 1326, then: 1199.1, about: true };
 
 test('what can be printed says what the police say, and what they had said a year before', () => {
-  assert.equal(beside(houston), 'The Houston police had counted 397 rapes in 2026 by June 30. Their report calls that a drop of 7.2%, but the 2025 count in it has grown since they first printed it. A year earlier, their report had 384 for the same dates, and from that number rapes are up 3.4%.');
+  assert.equal(beside(houston), 'The Houston police had counted 397 rapes in 2026 by June 30, 3.4% more than the 384 in their report from a year earlier. The new report shows a drop of 7.2% because its number for 2025 now includes cases that were added later.');
   // A count that falls between two reports is about right, and so is its change.
-  assert.equal(beside(angeles), 'The Los Angeles police had counted 1,264 rapes in 2026 by December 19. Their report calls that a drop of 4.7%, but the 2025 count in it has grown since they first printed it. A year earlier, their report had about 1,199 for the same dates, and from that number rapes are up about 5%.');
-  assert.match(beside({ ...houston, now: 384, last: 400 }), /and from that number rapes are the same\.$/);
-  assert.match(beside({ ...angeles, now: 1200 }), /and from that number rapes are about the same\.$/);
-  assert.match(beside({ ...houston, last: 397 }), /Their report shows no change, but the 2025 count/);
-  assert.match(beside({ ...houston, last: 350 }), /a rise of 13%, but the 2025 count in it has gone down since they first printed it.*up 3\.4%\.$/);
+  assert.equal(beside(angeles), 'The Los Angeles police had counted 1,264 rapes in 2026 by December 19, about 5% more than in their report from a year earlier. The new report shows a drop of 4.7% because its number for 2025 now includes cases that were added later.');
+  assert.match(beside({ ...houston, now: 384, last: 400 }), /by June 30, as many as the 384 in their report from a year earlier\./);
+  assert.match(beside({ ...angeles, now: 1200 }), /by December 19, about as many as in their report from a year earlier\./);
+  assert.match(beside({ ...houston, last: 397 }), /The new report shows no change because its number for 2025 now includes/);
+  assert.match(beside({ ...houston, last: 350 }), /3\.4% more than .* shows a rise of 13% because some cases are no longer in its number for 2025\.$/);
 });
 
 test('when the count of last year did not move, the change goes as it was printed', () => {
@@ -81,6 +81,20 @@ test('what to ask the police', () => {
   assert.match(question({ what: 'rapes', to: '2028-02-29', last: 25 }), /around February 28, 2027/);
 });
 
+test('with no report of the same day, the question has the count of a later one that had fewer cases', () => {
+  const dallas = { through: '2026-12-28', crimes: { rape: [232, 266, 231.1, '2025-12-31'], robbery: [1674, 2014, 2002.4, '2025-12-31'] }, before: [['2025-12-31', 'https://', { rape: 233, robbery: 2019 }]] };
+  assert.deepEqual(later(dallas, 'rape'), { day: '2025-12-31', count: 233, more: 3 });
+  assert.equal(later(dallas, 'robbery'), null, 'three more days, and more cases: that says nothing');
+  assert.equal(question({ what: 'rapes', to: '2026-12-28', last: 266, then: 231.1, about: true, old: later(dallas, 'rape') }), 'Your report of December 28, 2026 has 266 rapes for January 1 to December 28, 2025. The one of December 31, 2025, with three more days, had 233. Are the others cases that were reported later, or did you change what you count as rapes? And how does 2026 look beside that count?');
+  assert.match(question({ ...angeles, old: { day: '2025-12-20', count: 1210, more: 1 } }), /with one more day, had 1,210\. Are the others/);
+  assert.match(question(angeles), /The one that you published a year earlier had about 1,199\./);
+  const leap = { through: '2028-02-29', crimes: { rape: [30, 40, 31, '2027-03-07'] }, before: [['2027-03-07', 'https://', { rape: 33 }]] };
+  assert.equal(later(leap, 'rape').more, 7);
+  let exact = 0;
+  for (const p of P.places) for (const [crime, counts] of Object.entries(p.crimes)) if (counts.length > 3) { const old = later(p, crime); if (old) { assert.ok(old.count < counts[1] && old.more > 0 && old.more < 40, `${p.name}, ${crime}`); exact++; } }
+  assert.ok(exact > 10, `${exact}`);
+});
+
 test('every department of the page has words that make sense', () => {
   let said = 0;
   for (const [by, places] of [['own', P.places], ['survey', N.places], ['index', X.places]]) for (const p of places) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
@@ -108,7 +122,7 @@ test('of a new year and the one that ended, which one goes first', () => {
 
 test('a department in the national survey', () => {
   const dallas = { who: 'the Dallas police', what: 'rapes', to: '2026-09-30', now: 178, last: 202, then: 165, by: 'survey' };
-  assert.equal(beside(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey calls that a drop of 12%, but the 2025 count in it has grown since they first sent it. A year earlier, the survey had 165 for the same dates, and from that number rapes are up 7.9%.');
+  assert.equal(beside(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30, 7.9% more than the 165 in the national survey from a year earlier. The new survey shows a drop of 12% because its number for 2025 now includes cases that were added later.');
   assert.equal(both(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey has 202 for the same dates of 2025, and a year earlier it had 165.');
   assert.match(question(dallas), /^In the national survey of police chiefs of September 30, 2026, your department has 202 rapes for January 1 to September 30, 2025\. In the one of a year earlier it had 165\. Are the others cases that were reported later, or did you/);
   assert.match(question({ ...dallas, last: 150 }), /it had 165\. Were those cases removed, or did you/);
@@ -116,7 +130,7 @@ test('a department in the national survey', () => {
 
 test('a department in the Crime Index', () => {
   const portland = { who: 'the Portland police', what: 'rapes', to: '2026-10-31', now: 284, last: 285, then: 228, by: 'index' };
-  assert.equal(beside(portland), 'The Portland police had counted 284 rapes in 2026 by October 31. The Crime Index calls that a drop of 0.4%, but the 2025 count in it has grown since it first came out. A year earlier, the index had 228 for the same dates, and from that number rapes are up 25%.');
+  assert.equal(beside(portland), 'The Portland police had counted 284 rapes in 2026 by October 31, 25% more than the 228 in the Crime Index from a year earlier. The new one shows a drop of 0.4% because its number for 2025 now includes cases that were added later.');
   assert.match(question(portland), /^In the Crime Index of October 2026, your department has 285 rapes for January 1 to October 31, 2025\. In the one of a year earlier it had 228\. Are the others cases that were reported later, or did you/);
   assert.equal(both({ ...portland, who: 'the Columbia police', to: '2026-09-30', now: 31, last: 40, then: 35 }), 'The Columbia police had counted 31 rapes in 2026 by September 30. The Crime Index has 40 for the same dates of 2025, and a year earlier it had 35.');
   assert.match(both({ ...portland, now: 0, last: 1, then: 0 }), /had counted 0 rapes .* has 1 for the same dates of 2025, and a year earlier it had 0\.$/, 'a town with no case is not one with no count');

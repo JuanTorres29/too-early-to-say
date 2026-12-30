@@ -277,7 +277,8 @@ last year's count in the report of a year ago.
 When chance alone can move counts of that size by more than the change, it says so and leaves the percentage out. And it
 writes the question for the department, because a story like this should not run before asking them. The page cannot see
 whether they changed what they count between the two reports, so the question asks for that too.
-[`docs/report.js`](docs/report.js) has the rules and the words.
+The sentences are fixed forms, filled with counts that were published, so the same numbers always give the same words.
+[`docs/report.js`](docs/report.js) has them, and the rules.
 
 ## The check of a city's data
 

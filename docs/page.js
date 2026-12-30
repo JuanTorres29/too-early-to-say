@@ -1,5 +1,5 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, first, kept, long, luck, month, national, part, past, period, question, size, title, typed, upper } from './report.js';
+import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, first, kept, later, long, luck, month, national, part, past, period, question, size, title, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
 const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places'].map(json)), D = await json('data');
@@ -285,7 +285,7 @@ onWidth($('grew'), (W) => {
 });
 
 const cut = ({ what, to, now, last }) => { const x = now / last - 1; return `${upper(what)} are ${Math.abs(x) < 0.0005 ? 'the same as in' : `${x > 0 ? 'up' : 'down'} ${size(x)}% from`} ${to.slice(0, 4) - 1}.`; };
-const proof = (good, bad = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p><button type="button" class="copy">Copy it</button></div>`;
+const proof = (good, bad = '', from = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p>${from && `<p class="from">${from}</p>`}<button type="button" class="copy">Copy it</button></div>`;
 const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button></div>`;
 
 const SMALL = `With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`;
@@ -318,20 +318,21 @@ let shown;                                               // whose counts are on 
 function beside() {
   const crime = $('printed-crime').value, p = shown, { by } = p, rows = Object.entries(p.crimes), [now, last, then, ...from] = p.crimes[crime], year = +p.through.slice(0, 4);
   const what = p.calls?.[crime] ?? THEM[crime], few = (c) => Math.min(...c.slice(0, 3)) < FEW, between = from.length > 1, near = from.length === 1 && from[0].slice(5) !== p.through.slice(5), a = now / last - 1, b = now / then - 1;
-  const r = { who: p.who, what, to: p.through, now, last, then, about: between || near, by };
+  const about = between || near, r = { who: p.who, what, to: p.through, now, last, then, about, by, old: about ? later(p, crime) : null };
   const [here, before, change] = { own: ['as printed now', 'as printed a year earlier', 'printed'], survey: ['in this survey', 'in the survey of a year earlier', 'published'], index: ['in this release', 'in the release of a year earlier', 'published'] }[by];
   const head = [year, `${year - 1}, ${here}`, `${year - 1}, ${before}`, `Change, as ${change}`, 'Change from the count of a year earlier'];
   const cells = rows.map(([c, v]) => `<tr${c === crime ? ' class="on"' : ''}><td>${upper(p.calls?.[c] ?? THEM[c])}</td><td>${count(v[0])}</td><td>${count(v[1])}</td><td>${kept(v) ? count(Math.round(v[2])) : ''}</td>${kept(v) && !few(v) ? `<td class="quiet">${signed(v[0] / v[1] - 1)}</td><td><b>${signed(v[0] / v[2] - 1)}</b></td>` : `<td colspan="2" class="quiet small">${kept(v) ? 'too few cases' : 'not comparable'}</td>`}</tr>`).join('');
-  const days = { own: () => { const read = [[p.through, p.report], ...p.before].map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`);
-      return `From the report${read.length > 1 ? 's' : ''} of ${read.length > 1 ? `${read.slice(0, -1).join(', ')} and ` : ''}${read.at(-1)}.${between ? ` No report was found for the same day of ${year - 1}, so that count is the point between those two.` : near ? ` No report was found for the same day of ${year - 1}, so that count was adjusted in proportion to the days.` : ''}`; },
-    survey: () => `From <a href="${escape(p.report)}">the national survey of ${long(p.through)}</a> and <a href="${escape(p.before[0][1])}">${long(p.before[0][0])}</a>.`,
-    index: () => `From the Crime Index of ${month(p.through)} and the one of ${month(p.before[0][0])}, which are both <a href="${INDEX}">on its page</a>. It gets these counts from ${{ state: 'the state', FBI: 'the FBI' }[p.source] ?? 'the department'}, and it says that the last months are preliminary.` }[by]();
+  const papers = { own: () => { const read = [[p.through, p.report], ...p.before].map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`);
+      return `the report${read.length > 1 ? 's' : ''} of ${read.length > 1 ? `${read.slice(0, -1).join(', ')} and ` : ''}${read.at(-1)}`; },
+    survey: () => `the national survey of <a href="${escape(p.report)}">${long(p.through)}</a> and in the one of <a href="${escape(p.before[0][1])}">${long(p.before[0][0])}</a>`,
+    index: () => `the Crime Index of ${month(p.through)} and in the one of ${month(p.before[0][0])}, which are both <a href="${INDEX}">on its page</a>` }[by]();
+  const note = between || near ? `No report was found for the same day of ${year - 1}, so that count ${between ? 'is the point between the ones of two days' : 'was adjusted in proportion to the days'}.` : by === 'index' ? `The index gets these counts from ${{ state: 'the state', FBI: 'the FBI' }[p.source] ?? 'the department'}, and it says that the last months are preliminary.` : '';
   const moved = p.moved && `The ${year - 1} count of ${THEM[p.moved[0]]} was ${count(p.moved[1])} ${before} and it is ${count(p.moved[2])} ${here}. That is too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake.`;
   const why = moved || (rows.some(([, v]) => !kept(v)) ? p.why : ''), can = kept(p.crimes[crime]), apart = Math.abs(a - b) >= 0.01;
-  $('beside').innerHTML = (!can ? `<p class="text" style="margin-top:22px"><b>These counts cannot be compared.</b> ${why}</p>` : few([now, last, then]) ? `${proof(both(r))}<div class="why"><p class="text">${SMALL}</p></div>`
-      : `${proof(sideBySide(r), apart ? cut(r) : '')}<div class="why">${chance(now, then)}</div>${apart ? ask(r) : ''}`)
+  $('beside').innerHTML = (!can ? `<p class="text" style="margin-top:22px"><b>These counts cannot be compared.</b> ${why}</p>` : few([now, last, then]) ? `${proof(both(r), '', `Check it in ${papers}.`)}<div class="why"><p class="text">${SMALL}</p></div>`
+      : `${proof(sideBySide(r), apart ? cut(r) : '', `Check it in ${papers}.`)}<div class="why">${chance(now, then)}</div>${apart ? ask(r) : ''}`)
     + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints the ${year - 1} count as it stood then, so its change can be printed as it is.</p>` : '')
-    + `<div class="scroll"><table><tr><th>January 1 to ${long(p.through, false)}</th>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${cells}</table></div><p class="text small quiet" style="margin-top:14px">${days}${can && why ? ` ${why}` : ''}</p>`;
+    + `<div class="scroll"><table><tr><th>January 1 to ${long(p.through, false)}</th>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${cells}</table></div><p class="text small quiet" style="margin-top:14px">${[can ? '' : `These counts are in ${papers}.`, note, can ? why : ''].filter(Boolean).join(' ')}</p>`;
 }
 
 { const states = Object.keys(DEPARTMENTS), all = states.flatMap((s) => Object.values(DEPARTMENTS[s])), good = all.filter((some) => some.some((p) => Object.values(p.crimes).some(kept))), of = (source) => all.filter((some) => some.some((p) => p.by === source)).length;

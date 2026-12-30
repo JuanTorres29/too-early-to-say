@@ -592,7 +592,8 @@ def report(rows, reports):
             places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
                                jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, through, crime) in before],
                                through=str(through), report=reports[name, through][0], crimes=crimes,
-                               before=sorted({day: reports[name, date.fromisoformat(day)][0] for counts in crimes.values() for day in counts[3:]}.items())))
+                               before=[[day, reports[name, date.fromisoformat(day)][0], {crime: rows[name, date.fromisoformat(day), crime][0] for crime, counts in crimes.items() if day in counts[3:]}]
+                                       for day in sorted({day for counts in crimes.values() for day in counts[3:]})]))      # the reports of a year earlier, and what they had counted
     grew = {crime: [[pair["department"], pair["through"].year, *(round(pair[field], 4) for field in ("grew", "printed", "same_age"))] for pair in by_year(some, crime)] for crime in CRIMES}
     pathlib.Path("docs/printed.json").write_text(json.dumps(dict(reports=len(reports), places=places, grew=grew, summary={crime: summary(some, crime) for crime in CRIMES if grew[crime]}), separators=(",", ":")) + "\n", encoding="utf-8")
     return some
