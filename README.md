@@ -5,7 +5,7 @@ after the year is over. Every January the year that just ended is compared with 
 had twelve more months to fill up, and it looks better than it was.
 
 **[Watch a headline change its mind](https://juantorres29.github.io/too-early-to-say/)**, and then
-[check the number of your police](https://juantorres29.github.io/too-early-to-say/#check). Look up one of 550 departments,
+[check the number of your police](https://juantorres29.github.io/too-early-to-say/#check). Look up one of more than 550 departments,
 type two or three numbers from the report of any other, or paste the link of a city that publishes its data on Socrata
 or ArcGIS. The page tells you whether this year can be compared yet, gives you words that will still be true next year,
 and writes the question for the department.
@@ -393,6 +393,16 @@ If the cases come in almost at once, it says that the number is good to print. W
 when chance alone explains the change, it says that too. A city that is not on Socrata or ArcGIS, or whose
 portal does not let other pages read it, can be checked with a CSV that has the two dates in each row. The file
 is read on your computer and goes nowhere.
+
+## A class of one hour
+
+[Is the count finished?](https://juantorres29.github.io/too-early-to-say/class.html) is an exercise for a reporting or data
+journalism class. The students open two reports of the Dallas police, find out what is left of a drop of 13% and of the one of
+21% that the police had a year before, and write a sentence for the story and a question for the police.
+
+[The answers](https://juantorres29.github.io/too-early-to-say/class-answers.html) are for the teacher. They have the mistakes to
+expect, what students will say, a way to grade it and another version without rape. A test checks that they are what the
+reports have. Nobody has used it in a class yet.
 
 ## How the counts were rebuilt
 
