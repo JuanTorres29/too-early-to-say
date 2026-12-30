@@ -539,6 +539,24 @@ def enough(pair):
     return min(pair["last_year"], pair["last_year_then"], pair["before_that"]) >= FEW
 
 
+def growth(pair):
+    """How much the count of last year had grown when it was counted again."""
+    return pair["last_year"] / pair["last_year_then"] - 1
+
+
+def before(run, day):
+    """In one department and one crime, the comparison of a year before that day, or the nearest one."""
+    day = year_before(day)
+    near = [pair for pair in run if pair["through"].year == day.year and abs((pair["through"] - day).days) <= NOT_MONTHLY and min(pair["last_year"], pair["last_year_then"]) >= FEW]
+    return min(near, key=lambda pair: abs((pair["through"] - day).days), default=None)
+
+
+def habit(some, name, day, crime="rape"):
+    """How much the count of the year before last had grown in its own first year, if it is known. When it grew too, this is no one-time change."""
+    pair = before([pair for pair in some if (pair["department"], pair["crime"]) == (name, crime)], day)
+    return {"habit": round(growth(pair), 4)} if pair else {}
+
+
 def pairs(rows):
     """Each report beside the one of a year earlier, if the two count the same thing."""
     return steady(beside(rows))
@@ -599,7 +617,7 @@ def report(rows, reports):
                         ago[pair["crime"]] = pair["before_that"]
             places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
                                jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, through, crime) in before],
-                               through=str(through), report=reports[name, through][0], crimes=crimes, ago=ago,
+                               through=str(through), report=reports[name, through][0], crimes=crimes, ago=ago, **(habit(some, name, through) if "rape" in ago else {}),
                                before=[[day, reports[name, date.fromisoformat(day)][0], {crime: rows[name, date.fromisoformat(day), crime][0] for crime, counts in crimes.items() if day in counts[3:]}]
                                        for day in sorted({day for counts in crimes.values() for day in counts[3:]})]))      # the reports of a year earlier, and what they had counted
     grew = {crime: [[pair["department"], pair["through"].year, *(round(pair[field], 4) for field in ("grew", "printed", "same_age"))] for pair in by_year(some, crime)] for crime in CRIMES}

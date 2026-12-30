@@ -19,7 +19,7 @@ import tempfile
 import urllib.parse
 from datetime import date
 
-from study.printed import FEW, a_day, enough, get, shown, year_before
+from study.printed import FEW, a_day, enough, get, habit, shown, year_before
 
 STATES = {
     "Albuquerque": "NM", "Arlington": "TX", "Atlanta": "GA", "Aurora": "CO", "Austin": "TX", "Baltimore": "MD", "Baltimore County": "MD", "Boston": "MA", "Buffalo": "NY",
@@ -234,7 +234,7 @@ def report(rows, reports):
                 if enough(pair):
                     ago[pair["crime"]] = pair["before_that"]
         leapt = leaps(mine, rows, lambda pair: jumped(pair) or pair["crime"] in STEADY and abs(pair["grew"]) > MOVED)
-        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, ago=ago, moved=leapt,
+        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, ago=ago, moved=leapt, **(habit(good, name, day) if "rape" in ago else {}),
                            **({"whole": link[date(day.year - 1, 12, 31)]} if any(whole for _, whole in leapt.values()) else {})))
     # How much last year's count had grown, in tenths of a point: what the page knows of a report when nobody kept the one of a year ago.
     parts = {crime: quarters(good, crime) for crime in CRIMES}

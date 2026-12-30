@@ -66,6 +66,8 @@ the 59 departments where rapes look higher, the rise is larger beside the first 
 - A drop that is still there can also be chance. The page says it for each department.
 - The table of [the page](https://juantorres29.github.io/too-early-to-say/#drops) is made again each Monday, and it lists the
   drops that are not there, one by one.
+- For rapes the first count is the better guide. For the other crimes it is not always, so a drop that is not there beside it
+  can be real: [this is how often it was right](#how-often-this-is-right).
 
 ### How the drops of a year ago ended
 
@@ -87,6 +89,52 @@ has had one year for late cases to come in. On December 30, 2026, this was left 
 On December 31, 2025, the report of the Dallas police had rapes down 21%. With the cases that it has now for those dates,
 that drop is 8.8%. In Los Angeles it was 18% and now it is 9.4%, and in Detroit it was 20% and now it is 11%. The page says
 it for each department that had at least 50 cases in the three counts.
+
+## How often this is right
+
+A published change and the one from last year's first count are two guesses of the same thing, and old numbers say which one
+is better. There are 5,897 that have had a year to settle, from the reports of the departments, the national survey and the
+Crime Index. Each one has three changes:
+
+- the one that was published, with last year as it was counted that day;
+- the one from the first count of last year;
+- the one that there was a year later, with twelve more months of late cases in both years.
+
+The better of the first two is the one that came closer to the last. This is how often it was the one from the first count,
+when the two were a point or more apart:
+
+| Last year's count had grown | In their own reports | In the national survey | In the Crime Index |
+| --- | ---: | ---: | ---: |
+| Rapes | 18 of 20 | 274 of 389 | 87 of 137 |
+| Murders | 8 of 10 | 52 of 106 | 12 of 20 |
+| Aggravated assaults | 9 of 13 | 107 of 200 | 52 of 186 |
+| Robberies | 1 of 5 | 57 of 128 | 18 of 50 |
+| Burglaries | 8 of 11 | | 81 of 220 |
+| Larcenies | 4 of 4 | | 217 of 392 |
+| Car thefts | 2 of 2 | | 56 of 128 |
+| **It had gone down**, in any of the seven | 2 of 5 | 67 of 291 | 27 of 229 |
+
+For rapes it is the better one in the three of them. The changes that the survey published were 5.2 points too low, on average,
+and the ones from the first count were 0.6 points too low. It is still a guess: half of the time it missed by more than 2.9
+points.
+
+For the other crimes it depends on how soon the number comes out. The report of a department comes out days after the last
+case, so this year's count is missing about as many late cases as the first count of last year was. The survey and the index wait
+a month or more. By then most of the late robberies and burglaries are in, and neither change is better.
+
+- A department that changes how it counts does it once, and late cases come every year. In the survey, if the count of rapes
+  of the year before had grown too in its own first year, by 1% or more, the first count was better 153 times out of 196. If
+  it had not, it was better 27 times out of 53. With limits from 0 to 5% it goes from 76% to 81% in the first group, and from
+  51% to 63% in the second.
+- So the page says for each crime which change to print, and how often that was right in old numbers like that one. It takes
+  the one from the first count only if it was better at least six times in ten, and more often than chance would give in so
+  many tries. If a source has fewer than seven old numbers of a kind, the next one answers.
+- These numbers are not independent. A department is there once for each year in its own reports, up to four times a year in
+  the survey and once a month in the index.
+- Each one is in [`results/record.csv`](results/record.csv), and `python -m study.record` makes the table again.
+- **Correction.** Until December 30, 2026, the page said that the change from the first count was the one to print for every
+  crime, and we had not tried it on old numbers. It holds for rapes when last year's count has grown. For most of the other
+  crimes it is no better than the published change, and when last year's count has gone down it is worse.
 
 ## The newest months of the FBI's site
 
@@ -236,6 +284,9 @@ of 20 in 65. Then write the day of the reading, which keeps the sentence true wh
 
 The usual comparison would have said that fraud in Seattle fell 11%.
 
+That is with the open data of a city, where each case has its two dates. With the counts that a department, a survey or an
+index publishes, it holds for rapes, and for the other crimes [only sometimes](#how-often-this-is-right).
+
 Ask first how they count. Many departments count a case on the day it was reported, and those numbers move
 less. They move too, because cases are reclassified: Vital City found that
 [all 95 monthly totals of major crime in New York](https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/),
@@ -317,8 +368,9 @@ has of it. On December 30, 2026, it had 557 departments, in 46 states and Washin
 In the first half of a year it also keeps the last counts of the year that ended. They go first until the new year has two
 months and at least 50 cases of the crime.
 
-A link can open one city and one crime, as in [Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report). If two
-states have that name, add `&state=OR`. To ask for the Crime Index, add `&from=index`, and for the year that ended, `&year=2026`.
+Each answer has its own link, as in [Oakland](https://juantorres29.github.io/too-early-to-say/#oakland-ca-total), and a button to
+copy it, so an editor can open what the reporter saw. The one of the button also says whose count it is and of what year, as
+in `#dallas-tx-rape-survey-2026`. The first links, with `?city=Oakland&crime=total#report`, still work.
 
 It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
 10 reports that we could compare, from 2022 to 2026, the total is the same as in the report of a year
@@ -355,8 +407,8 @@ Most departments are not in those tables, and many towns have so few cases that 
 box of the page is for them. It takes this year's count, last year's count in the same report and, if somebody kept it,
 last year's count in the report of a year ago.
 
-- With the three, it gives the words that can be printed. They say what the report says, and what the count of a year ago
-  says instead.
+- With the three, it gives the words that can be printed. They have the change from the count of a year ago or the one of the
+  report, whichever [was right more often](#how-often-this-is-right) in old numbers of that crime.
 - With two, it looks at how much that count has grown before. For rape, robbery, aggravated assault and murder it takes what
   the departments of the national survey had sent for the same part of the year, and for the rest, the old reports of the
   table above. At the end of March, a drop of 5% in rapes would be gone in 44% of those comparisons, and one of 20% in 10%. At
@@ -451,6 +503,7 @@ python -m study.survey                      # the national survey: results/surve
 python -m study.survey fetch                # adds a new national survey to data/survey.csv, if there is one
 python -m study.crime_index                 # the Crime Index: results/index.csv and docs/index.json
 python -m study.crime_index fetch           # adds the new releases of the index to data/index.csv, if there are any
+python -m study.record                      # how often each change was right: results/record.csv and docs/record.json
 python -m study.fbi                         # the FBI's site, month by month: docs/fbi.json
 python -m study.fbi fetch                   # adds its new version to data/fbi.csv, with a free key in FBI_KEY
 node --test tests/*.test.mjs                 # what runs in the browser

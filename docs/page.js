@@ -1,8 +1,8 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { ANSWERS, MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, drops, ended, faded, far, first, gone, half2026, holding, indexed, kept, lastYear, later, leap, long, luck, month, monthly, national, nationalEnded, newest, part, past, period, question, size, title, typed, upper } from './report.js';
+import { MONTHS, THEM, alike, alone, answers, asPrinted, asTwo, beside as sideBySide, better, both, byChance, count, drops, ended, faded, far, first, gone, habitual, half2026, holding, indexed, kept, lastYear, later, leap, linkOf, long, luck, month, monthly, national, nationalEnded, newest, part, past, period, question, readLink, size, title, tried, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
-const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi'].map(json)), D = await json('data');
+const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi', 'record'].map(json)), D = await json('data');
 const signed = (x, digits = 1) => { const p = (100 * x).toFixed(digits); return `${+p > 0 ? '+' : ''}${p.replace('-', '−')}%`; };
 const moved = (x) => (Math.abs(100 * x) < 0.05 ? 'did not change' : `${x > 0 ? 'rose' : 'fell'} ${size(x)}%`);
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -114,7 +114,7 @@ $('play').addEventListener('click', () => {
 choose();
 onWidth($('time'), (w) => { width = w; draw(); });
 
-const [N, X, P, HALF, W, PLACES, FBI] = await rest;
+const [N, X, P, HALF, W, PLACES, FBI, R] = await rest;
 
 // --- Two lines of the same report ---
 
@@ -300,9 +300,10 @@ onWidth($('grew'), (W) => {
 });
 
 const cut = ({ what, to, now, last }) => { const x = now / last - 1; return `${upper(what)} are ${Math.abs(x) < 0.0005 ? 'the same as in' : `${x > 0 ? 'up' : 'down'} ${size(x)}% from`} ${to.slice(0, 4) - 1}.`; };
-const proof = (good, bad = '', from = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p>${from && `<p class="from">${from}</p>`}<button type="button" class="copy">Copy it</button></div>`;
-const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button>${r.then == null || r.leapt ? '' : `<p class="after">${ANSWERS}</p>`}</div>`;
+const proof = (good, bad = '', from = '', link = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p>${from && `<p class="from">${from}</p>`}<div class="both"><button type="button" class="copy">Copy it</button>${link && `<button type="button" class="copy" data-copy="${escape(link)}">Copy a link to this</button>`}</div></div>`;
+const ask = (r, found) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button>${r.then == null || r.leapt ? '' : `<p class="after">${answers(r, found)} <a href="#record">How we know</a>.</p>`}</div>`;
 
+const SAME = 'The two counts can be compared only if the department counts the same thing in both reports.';
 const SMALL = `With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`;
 const chance = (now, then, last = then) => `<p class="text">${byChance(luck(now, then), now / then - 1, Math.abs(now / last - now / then) < 0.01 ? null : { x: now / last - 1, far: luck(now, last) })}</p>`;
 
@@ -334,9 +335,10 @@ let shown;                                               // whose counts are on 
 function beside() {
   const crime = $('printed-crime').value, p = shown, { by } = p, rows = Object.entries(p.crimes), [now, last, then, ...from] = p.crimes[crime], year = +p.through.slice(0, 4);
   const what = p.calls?.[crime] ?? THEM[crime], few = (c) => Math.min(...c.slice(0, 3)) < FEW, between = from.length > 1, near = from.length === 1 && from[0].slice(5) !== p.through.slice(5), a = now / last - 1, b = now / then - 1;
-  const about = between || near, r = { who: p.who, what, to: p.through, now, last, then, about, by, old: about ? later(p, crime) : null };
-  const [here, before, change] = { own: ['as printed now', 'as printed a year earlier', 'printed'], survey: ['in this survey', 'in the survey of a year earlier', 'published'], index: ['in this release', 'in the release of a year earlier', 'published'] }[by];
-  const head = [year, `${year - 1}, ${here}`, `${year - 1}, ${before}`, `Change, as ${change}`, 'Change from the count of a year earlier'];
+  const about = between || near, r = { who: p.who, what, to: p.through, now, last, then, about, by, old: about ? later(p, crime) : null, habit: crime === 'rape' ? p.habit : undefined };
+  const found = alike(R, { ...r, crime }), change = better(found) === 'first', link = `${location.origin}${location.pathname}${linkOf(p, crime)}`;
+  const [here, before, as] = { own: ['as printed now', 'as printed a year earlier', 'printed'], survey: ['in this survey', 'in the survey of a year earlier', 'published'], index: ['in this release', 'in the release of a year earlier', 'published'] }[by];
+  const head = [year, `${year - 1}, ${here}`, `${year - 1}, ${before}`, `Change, as ${as}`, 'Change from the count of a year earlier'];
   const cells = rows.map(([c, v]) => `<tr${c === crime ? ' class="on"' : ''}><td>${upper(p.calls?.[c] ?? THEM[c])}</td><td>${count(v[0])}</td><td>${count(v[1])}</td><td>${kept(v) ? count(Math.round(v[2])) : p.moved?.[c] ? count(p.moved[c][0]) : ''}</td>${kept(v) && !few(v) ? `<td class="quiet">${signed(v[0] / v[1] - 1)}</td><td><b>${signed(v[0] / v[2] - 1)}</b></td>` : `<td colspan="2" class="quiet small">${kept(v) ? 'too few cases' : 'not comparable'}</td>`}</tr>`).join('');
   const papers = { own: () => { const read = [[p.through, p.report], ...p.before].map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`);
       return `the report${read.length > 1 ? 's' : ''} of ${read.length > 1 ? `${read.slice(0, -1).join(', ')} and ` : ''}${read.at(-1)}`; },
@@ -345,13 +347,13 @@ function beside() {
   const note = between || near ? `No report was found for the same day of ${year - 1}, so that count ${between ? 'is the point between the ones of two days' : 'was adjusted in proportion to the days'}.` : by === 'index' ? `The index gets these counts from ${{ state: 'the state', FBI: 'the FBI' }[p.source] ?? 'the department'}, and it says that the last months are preliminary.` : '';
   const can = kept(p.crimes[crime]), apart = Math.abs(a - b) >= 0.01, far = jumps(p), jump = far.find((j) => j.crime === crime), why = far.length ? leap(can ? far : far.slice(0, 1)) : rows.some(([, v]) => !kept(v)) ? p.why : '';
   // The same crime in the other sources of the same year: one that can be compared, or one whose count of last year jumped.
-  const go = (q, text) => `<a href="?${new URLSearchParams({ city: p.name, state: p.state, crime, from: q.by, year })}#report">${text}</a>`, others = chosen().filter((q) => q !== p && q.by !== by && +q.through.slice(0, 4) === year);
-  const better = others.find((q) => kept(q.crimes[crime])), worse = others.find((q) => q.moved?.[crime]), the = (q) => FROM[q.by].replace(/^T/, 't');
-  const instead = better ? `<p class="text">${FROM[better.by]} has counts of ${what} that can be compared. ${go(better, 'See them')}.</p>` : '';
+  const go = (q, text) => `<a href="${linkOf(q, crime)}">${text}</a>`, others = chosen().filter((q) => q !== p && q.by !== by && +q.through.slice(0, 4) === year);
+  const good = others.find((q) => kept(q.crimes[crime])), worse = others.find((q) => q.moved?.[crime]), the = (q) => FROM[q.by].replace(/^T/, 't');
+  const instead = good ? `<p class="text">${FROM[good.by]} has counts of ${what} that can be compared. ${go(good, 'See them')}.</p>` : '';
   const careful = worse ? `<p class="text">Careful with the ${what} in ${the(worse)}: the ${year - 1} count was ${count(worse.moved[crime][0])} a year earlier and now it is ${count(worse.crimes[crime][1])}. ${go(worse, 'See what to ask')}.</p>` : '';
-  $('beside').innerHTML = (jump ? `${proof(alone(r), cut(r), `Check it in ${papers}.`)}<div class="why"><p class="text"><b>Print the count, and leave the change out until they explain it.</b> ${leap([jump])}</p>${instead}</div>${ask({ ...r, ...jump })}`
-      : !can ? `<p class="text" style="margin-top:22px"><b>These counts cannot be compared.</b> ${why}</p>${instead}` : few([now, last, then]) ? `${proof(both(r), '', `Check it in ${papers}.`)}<div class="why"><p class="text">${SMALL}</p>${careful}</div>`
-      : `${proof(sideBySide(r), apart ? cut(r) : '', `Check it in ${papers}.`)}<div class="why">${p.ago?.[crime] ? `<p class="text">${ended({ ...r, ago: p.ago[crime], too: apart })}</p>` : ''}${chance(now, then, last)}${careful}</div>${apart ? ask(r) : ''}`)
+  $('beside').innerHTML = (jump ? `${proof(alone(r), cut(r), `Check it in ${papers}.`, link)}<div class="why"><p class="text"><b>Print the count, and leave the change out until they explain it.</b> ${leap([jump])}</p>${instead}</div>${ask({ ...r, ...jump })}`
+      : !can ? `<p class="text" style="margin-top:22px"><b>These counts cannot be compared.</b> ${why}</p>${instead}` : few([now, last, then]) ? `${proof(both(r), '', `Check it in ${papers}.`, link)}<div class="why"><p class="text">${SMALL}</p>${careful}</div>`
+      : `${proof(apart && !change ? asTwo(r) : sideBySide(r), apart && change ? cut(r) : '', `Check it in ${papers}.`, link)}<div class="why">${p.ago?.[crime] ? `<p class="text">${ended({ ...r, ago: p.ago[crime], too: apart })}${apart && last > then && r.habit !== undefined ? ` ${habitual(r)}` : ''}</p>` : ''}${apart && !change ? chance(now, last) : chance(now, then, last)}${careful}</div>${apart ? ask(r, found) : ''}`)
     + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints the ${year - 1} count as it stood then, so its change can be printed as it is.</p>` : '')
     + `<div class="scroll"><table><tr><th>January 1 to ${long(p.through, false)}</th>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${cells}</table></div><p class="text small quiet" style="margin-top:14px">${[can || jump ? '' : `These counts are in ${papers}.`, note, can ? why : ''].filter(Boolean).join(' ')}</p>`;
 }
@@ -359,8 +361,16 @@ function beside() {
 { const states = Object.keys(DEPARTMENTS), all = states.flatMap((s) => Object.values(DEPARTMENTS[s])), good = all.filter((some) => some.some((p) => Object.values(p.crimes).some(kept))), of = (source) => all.filter((some) => some.some((p) => p.by === source)).length;
   $('report-many').textContent = `There are ${all.length} departments here, in ${states.filter((s) => s !== 'DC').length} states and Washington, D.C., and ${good.length === all.length ? 'all' : good.length} of them can be compared with what they had counted a year earlier. The counts come from their own reports (${of('own')}), from the national survey of police chiefs (${of('survey')}) and from the Crime Index, formerly the Real-Time Crime Index (${of('index')}).`; }
 
-// A link can open one department and one crime: ?city=Oakland&crime=total#report. If two states have that name, it needs &state=NY. And &from=index asks for the counts of the Crime Index, and &year=2026 for those of that year while they are here.
+// A link can open one department and one crime: #oakland-ca-total. It can also ask for the counts of one source and of one year while they are here: #dallas-tx-rape-survey-2026.
+// The first links were longer, and they still work: ?city=Oakland&crime=total#report, with &state=CA, &from=survey and &year=2026.
 const linked = new URLSearchParams(location.search), DEFAULT = ['CA', 'Los Angeles'];
+/** The same answer in the words of the long links. */
+function follow(hash) {
+  const link = readLink(decodeURIComponent(hash)), name = link && DEPARTMENTS[link.state] && link.named(Object.keys(DEPARTMENTS[link.state]));
+  if (name) for (const [key, value] of Object.entries({ city: name, state: link.state, crime: link.crime, from: link.from, year: link.year })) if (value) linked.set(key, value); else linked.delete(key);
+  return Boolean(name);
+}
+const direct = follow(location.hash);
 const asked = Object.keys(DEPARTMENTS).filter((s) => !linked.get('state') || s === linked.get('state').toUpperCase()).map((s) => [s, linked.get('city')]).find(([s, name]) => DEPARTMENTS[s][name]), [home, town] = asked ?? DEFAULT;
 if (linked.get('city') && !asked) $('report-many').insertAdjacentHTML('beforebegin', `<p class="text" style="font-weight:600">${escape(linked.get('city'))} is not here now. You can type its numbers in the box below.</p>`);
 let wanted = linked.get('crime') ?? 'rape';
@@ -378,10 +388,19 @@ function pick(from, year) {
 }
 options($('state'), Object.keys(DEPARTMENTS).map((s) => [s, STATES[s]]).sort((a, b) => (a[1] < b[1] ? -1 : 1)), home);
 towns(town, linked.get('from'), linked.get('year'));
-$('state').addEventListener('change', () => towns());
-$('department').addEventListener('change', () => pick());
-for (const id of ['sources', 'years']) $(id).addEventListener('click', ({ target: { dataset } }) => { if (dataset.by || dataset.year) { pick(dataset.by ?? shown.by, dataset.year); $(id).querySelector('[aria-pressed=true]').focus(); } });
-$('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); });
+/** The address says what is on the page, so it can be sent to an editor. */
+const address = () => history.replaceState(null, '', linkOf(shown, $('printed-crime').value));
+$('state').addEventListener('change', () => { towns(); address(); });
+$('department').addEventListener('change', () => { pick(); address(); });
+addEventListener('hashchange', () => {
+  if (!follow(location.hash)) return;
+  wanted = linked.get('crime');
+  $('state').value = linked.get('state');
+  towns(linked.get('city'), linked.get('from'), linked.get('year'));
+  $('report').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+});
+for (const id of ['sources', 'years']) $(id).addEventListener('click', ({ target: { dataset } }) => { if (dataset.by || dataset.year) { pick(dataset.by ?? shown.by, dataset.year); address(); $(id).querySelector('[aria-pressed=true]').focus(); } });
+$('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); address(); });
 
 // --- Which drops hold up ---
 
@@ -392,7 +411,13 @@ $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime'
   $('stack').innerHTML = `<thead><tr><th scope="col">Drops in</th><th class="lane"></th><th scope="col">Not there</th><th scope="col" class="h">Over half is not there</th><th scope="col">Not there, of the drops of 5% or more</th></tr></thead><tbody>${each.sort((a, b) => share(b) - share(a)).map(({ crime, down, half }) => `<tr><th scope="row">${upper(THEM[crime])}</th><td class="lane"><div class="stack" aria-hidden="true">${part('g', gone(down).length)}${part('h', half.length)}${part('w', down.length - gone(down).length - half.length)}</div></td><td>${lost(down)}</td><td class="h">${half.length}</td><td>${lost(far(down))}</td></tr>`).join('')}</tbody>`;
   const every = each.flatMap(({ crime, gone: some }) => some.sort((a, b) => b.now - a.now).map((r) => ({ ...r, crime })));
   $('gone-many').textContent = `The ${every.length} drops that are not there, small and large`;
-  $('gone').innerHTML = `<tr><th>Department</th><th>Crime</th><th>From January 1 to</th><th>This year</th><th>Last year, as counted now</th><th>Last year, as counted a year earlier</th><th>Change, as published</th><th>Change from the first count</th></tr>${every.map(({ p, crime, now, last, then, usual, fair }) => `<tr><td><a href="?${new URLSearchParams({ city: p.name, state: p.state, crime, from: p.by, year: p.through.slice(0, 4) })}#report">${p.name}, ${p.state}</a></td><td>${upper(THEM[crime])}</td><td>${long(p.through)}</td><td>${count(now)}</td><td>${count(last)}</td><td>${count(Math.round(then))}</td><td class="quiet">${signed(usual)}</td><td><b>${signed(fair)}</b></td></tr>`).join('')}`; }
+  $('gone').innerHTML = `<tr><th>Department</th><th>Crime</th><th>From January 1 to</th><th>This year</th><th>Last year, as counted now</th><th>Last year, as counted a year earlier</th><th>Change, as published</th><th>Change from the first count</th></tr>${every.map(({ p, crime, now, last, then, usual, fair }) => `<tr><td><a href="${linkOf(p, crime)}">${p.name}, ${p.state}</a></td><td>${upper(THEM[crime])}</td><td>${long(p.through)}</td><td>${count(now)}</td><td>${count(last)}</td><td>${count(Math.round(then))}</td><td class="quiet">${signed(usual)}</td><td><b>${signed(fair)}</b></td></tr>`).join('')}`; }
+
+// --- How often this is right ---
+
+{ const { texts, rows } = tried(R);
+  texts.forEach((text, k) => { $(`record-${k}`).textContent = text; });
+  $('record-table').innerHTML = `<tr><th>Times that the first count was better</th><th>Their own reports</th><th>The national survey</th><th>The Crime Index</th></tr>${rows.map(([name, ...cells]) => `<tr><td>${name}</td>${cells.map(([won, of]) => `<td><b>${count(won)}</b> of ${count(of)}</td>`).join('')}</tr>`).join('')}`; }
 
 // --- The numbers of a report, typed by hand ---
 
@@ -415,13 +440,14 @@ $('typed').addEventListener('submit', (e) => {
   const crime = $('typed-crime').value, now = number('typed-now'), last = number('typed-last'), then = number('typed-then'), wrong = [now, last, then].some(Number.isNaN);
   $('typed-error').hidden = !wrong;
   if (wrong) { $('typed-error').textContent = 'Write each count with digits only.'; $('typed-answer').innerHTML = ''; return; }
-  const r = { who: $('typed-who').value.trim() || 'the police', what: THEM[crime], to: $('typed-to').value, now, last, then }, before = known(crime, r.to), c = typed(r, before.grew), old = past(c, { ...r, ...before });
+  const r = { who: $('typed-who').value.trim() || 'the police', what: THEM[crime], to: $('typed-to').value, now, last, then }, before = known(crime, r.to), found = then === null ? null : alike(R, { ...r, crime }), c = typed(r, before.grew, better(found)), old = past(c, { ...r, ...before });
   const line = (text) => `<p class="text">${text}</p>`, until = 'Until you have the report of a year earlier, print the count and no percentage.';
   const change = proof(c.small ? both(r) : asPrinted(r));
   const parts = {
     few: () => [proof(both(r)), line(SMALL)],
     agree: () => [change, line(`The ${r.to.slice(0, 4) - 1} count is about the same as when they first printed it, so the two can be compared.`) + chance(now, then)],
-    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then, last) + line('The two counts can be compared only if the department counts the same thing in both reports.') + ask(r)],
+    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then, last) + line(SAME) + ask(r, found)],
+    two: () => [proof(asTwo(r)), chance(now, last) + line(SAME) + ask(r, found)],
     early: () => [proof(alone(r), cut(r)), line(`${old} ${until}`) + ask(r)],
     less: () => [proof(alone(r), cut(r)), line(`${old} ${until}`) + (c.small ? chance(now, last) : '') + ask(r)],
     more: () => [change, line(old) + chance(now, last) + ask(r)],
@@ -537,7 +563,7 @@ document.addEventListener('click', async (e) => {
   if (!e.target.matches?.('.copy')) return;
   const label = e.target.textContent;
   if (label === 'Copied') return;
-  await navigator.clipboard.writeText(e.target.parentNode.querySelector('.sentence').textContent);
+  await navigator.clipboard.writeText(e.target.dataset.copy ?? e.target.closest('.proof, .ask-them').querySelector('.sentence').textContent);
   e.target.textContent = 'Copied';
   setTimeout(() => { e.target.textContent = label; }, 1600);
 });
@@ -568,7 +594,7 @@ $('file').addEventListener('change', async (e) => {
 });
 
 // The page grows while it is drawn, so the place that a link asks for moves. It is followed for a moment, or until the reader moves.
-const goal = location.hash.length > 1 && $(location.hash.slice(1));
+const goal = direct ? $('report') : location.hash.length > 1 && $(location.hash.slice(1));
 if (goal) {
   const follow = new ResizeObserver(() => goal.scrollIntoView({ behavior: 'instant' })), stop = () => follow.disconnect();
   follow.observe(document.body);
