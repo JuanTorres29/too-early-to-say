@@ -316,6 +316,24 @@ def test_a_town_with_no_case_is_compared_and_one_that_counts_something_else_is_n
     assert survey.add_up(good, new, "rape") == [3, 210, 1 + 130 + 55, 0 + 100 + 52]
 
 
+def test_a_count_that_jumped_goes_with_what_it_was_and_with_the_whole_year():
+    old, end, new = date(2025, 9, 30), date(2025, 12, 31), date(2026, 9, 30)
+    rows = {("town", old, "murder"): (83, 92), ("town", end, "murder"): (106, 126), ("town", new, "murder"): (80, 126), ("town", old, "robbery"): (100, 90), ("town", new, "robbery"): (95, 140), ("town", old, "rape"): (100, 90), ("town", new, "rape"): (95, 108)}
+    mine = [pair for pair in survey.pairs(rows) if pair["through"] == new]
+    far = lambda pair: survey.jumped(pair) or pair["crime"] in survey.STEADY and abs(pair["grew"]) > survey.MOVED
+    assert list(survey.leaps(mine, rows, far).items()) == [("robbery", [100, None]), ("murder", [83, 106])]                 # the one that leaves out the rest goes first, and late rapes are not a jump
+    whole = [pair for pair in survey.pairs({("town", date(2025, 12, 31), "murder"): (60, 50), ("town", date(2026, 12, 31), "murder"): (70, 100)})]
+    assert survey.leaps(whole, rows, far) == {"murder": [60, None]}, "in a survey of a whole year there is nothing else to look at"
+
+
+def test_the_murders_of_nine_months_that_are_more_than_those_of_the_year(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    rows, _ = survey.load()
+    nine = {name: count[1] for (name, day, crime), count in rows.items() if (day, crime) == (date(2026, 9, 30), "murder")}
+    more = [name for name, murders in nine.items() if murders >= survey.FEW and (name, date(2025, 12, 31), "murder") in rows and murders > rows[name, date(2025, 12, 31), "murder"][0]]
+    assert len(more) == 1 and "one of them has more murders in the first nine months of 2025 than it had sent for the whole year" in " ".join(README.split())
+
+
 def test_how_a_release_ended():
     day = date(2026, 2, 28)
     today = {("whole", "rape"): {(year, month): 10 * month + year - 2025 for year in (2025, 2026) for month in (1, 2)}, ("hole", "rape"): {(2026, 1): 1, (2026, 2): 1, (2025, 1): 1}}

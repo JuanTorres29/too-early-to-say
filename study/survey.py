@@ -166,6 +166,12 @@ def jumped(pair, times=TIMES):
     return (pair["crime"] == "rape" or pair["crime"] == "murder" and max(pair["last_year"], pair["last_year_then"]) >= FEW) and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
 
 
+def leaps(mine, rows, far):
+    """The counts of last year that jumped from one time to the next, too far for late cases: {crime: [what it was, what the department had for all of that year]}. The ones that leave out the rest go first."""
+    end = lambda pair: rows.get((pair["department"], date(pair["through"].year - 1, 12, 31), pair["crime"]), (None,))[0] if pair["through"].month < 12 else None
+    return {pair["crime"]: [pair["last_year_then"], end(pair)] for pair in sorted(filter(far, mine), key=lambda pair: pair["crime"] not in ("rape", *STEADY))}
+
+
 def compared(some, limit=MOVED, times=TIMES):
     """What counts the same thing in the two surveys, and the departments that are left out of each one. They are out for all the crimes, so that the totals of a survey are of the same departments."""
     out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if pair["crime"] == "rape" and jumped(pair, times)}
@@ -209,16 +215,14 @@ def report(rows, reports):
         before = year_before(day)
         if (max(reports) - day).days > 190 or (name, before, "robbery") not in rows:          # it is not in the survey any more, or it is new
             continue
-        crimes, why = {crime: [*rows[name, day, crime]] for crime in ("rape", "robbery", "aggravated assault", "murder") if (name, day, crime) in rows}, unlike.get((day, name))
-        for pair in some:
-            if (pair["department"], pair["through"]) != (name, day):
-                continue
-            if jumped(pair):
-                why = why or pair
-            elif (day, name) not in unlike:
+        crimes = {crime: [*rows[name, day, crime]] for crime in ("rape", "robbery", "aggravated assault", "murder") if (name, day, crime) in rows}
+        mine = [pair for pair in some if (pair["department"], pair["through"]) == (name, day)]
+        for pair in mine:
+            if (day, name) not in unlike and not jumped(pair):
                 crimes[pair["crime"]] += [pair["last_year_then"], str(before)]
-        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes,
-                           moved=[why["crime"], why["last_year_then"], why["last_year"]] if why else None))
+        leapt = leaps(mine, rows, lambda pair: jumped(pair) or pair["crime"] in STEADY and abs(pair["grew"]) > MOVED)
+        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, moved=leapt,
+                           **({"whole": link[date(day.year - 1, 12, 31)]} if any(whole for _, whole in leapt.values()) else {})))
     # How much last year's count had grown, in tenths of a point: what the page knows of a report when nobody kept the one of a year ago.
     parts = {crime: quarters(good, crime) for crime in CRIMES}
     grew = {crime: [sorted(round(1000 * pair["grew"]) for pair in part) for part in some] for crime, some in parts.items()}

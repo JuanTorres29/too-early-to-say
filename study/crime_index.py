@@ -17,7 +17,7 @@ import sys
 from datetime import date
 
 from study.printed import FEW, get, month_end, shown, year_before
-from study.survey import MOVED, TIMES, add_up
+from study.survey import MOVED, TIMES, add_up, leaps
 
 CRIMES = {"murder": "murder", "rape": "rape", "robbery": "robbery", "assault": "aggravated assault", "burglary": "burglary", "theft": "larceny", "motor": "car theft"}     # its names and the ones of this study
 SHOWN = ("rape", "robbery", "aggravated assault", "murder", "burglary", "larceny", "car theft")
@@ -181,18 +181,21 @@ def report(rows, today, departments, releases):
     table = {(day, crime): (add_up(good, day, crime), ended(good, today, day, crime) if crime in DRAWN else None) for day in days for crime in CRIMES.values()}
     write("results/index.csv", "release,crime,departments,this_year,last_year,last_year_as_it_was,printed_change,same_age_change,last_year_grew,departments_today,this_year_today,last_year_today,change_today".split(","),
           ([f"{day:%Y-%m}", crime, many, this, last, then, f"{this / last - 1:.4f}", f"{this / then - 1:.4f}", f"{last / then - 1:.4f}", *(now + [f"{now[1] / now[2] - 1:.4f}"] if now else [""] * 4)] for (day, crime), ((many, this, last, then), now) in table.items()))
-    places = []
+    places, by_department = [], {}
+    for pair in some:
+        by_department.setdefault(pair["department"], {}).setdefault(pair["through"], []).append(pair)
+    alike = {(pair["department"], pair["through"], pair["crime"]) for pair in good}
     for code, (name, state, source) in sorted(departments.items(), key=lambda item: item[1]):
-        mine = {pair["through"] for pair in some if pair["department"] == code}
-        if not name or not mine & set(days[-2:]):         # some state programs send theirs a month later. If a department left the index before that, its last counts there may have only a part
+        mine = by_department.get(code, {})
+        if not name or not mine.keys() & set(days[-2:]):         # some state programs send theirs a month later. If a department left the index before that, its last counts there may have only a part
             continue
         for day in shown(mine, days[-1]):
             crimes = {crime: [*rows[code, day, crime]] for crime in SHOWN if (code, day, crime) in rows}
-            for pair in good:
-                if (pair["department"], pair["through"]) == (code, day):
+            for pair in mine[day]:
+                if (code, day, pair["crime"]) in alike:
                     crimes[pair["crime"]].append(pair["last_year_then"])
-            why = out.get((day, code))
-            places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": [why["crime"], why["last_year_then"], why["last_year"]]} if why else {})))
+            moved = leaps(mine[day], rows, unlike)
+            places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": moved} if moved else {})))
     drawn = [dict(month=f"{day:%Y-%m}", **{crime: [*table[day, crime][0], *table[day, crime][1]] for crime in DRAWN}) for day in days]
     pathlib.Path("docs/index.json").write_text(json.dumps(dict(releases=drawn, out=len([name for day, name in out if day == days[-1]]), places=places), separators=(",", ":")) + "\n", encoding="utf-8")
     return some, good, table

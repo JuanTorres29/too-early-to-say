@@ -21,9 +21,9 @@ export function byChance(far, x) {
 
 // Who printed the numbers: the department, the national survey with what the department sent, or the Crime Index.
 const PAPERS = {
-  own: { name: 'Their report', then: 'in their report from a year earlier', now: 'The new report' },
-  survey: { name: 'The national survey', then: 'in the national survey from a year earlier', now: 'The new survey' },
-  index: { name: 'The Crime Index', then: 'in the Crime Index from a year earlier', now: 'The new one' },
+  own: { name: 'Their report', then: 'in their report from a year earlier', now: 'The new report', a: 'report' },
+  survey: { name: 'The national survey', then: 'in the national survey from a year earlier', now: 'The new survey', a: 'survey' },
+  index: { name: 'The Crime Index', then: 'in the Crime Index from a year earlier', now: 'The new one', a: 'release' },
 };
 const paper = (r) => PAPERS[r.by ?? 'own'];
 
@@ -49,7 +49,18 @@ export function beside(r) {
     + ` ${by.now} shows ${way(a, `a rise of ${size(a)}%`, `a drop of ${size(a)}%`, 'no change')} because ${r.last > r.then ? `${its} now includes cases that were added later` : `some cases are no longer in ${its}`}.`;
 }
 
-const few = (n) => ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n - 1] ?? n;
+const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], few = (n) => (n < 10 ? words[n - 1] : n);
+
+/**
+ * Counts of last year that jumped from one time to the next: late cases do not explain them, so there is no change to print.
+ * `whole` is what the department had for all of that year. If a part of the year has more, the number cannot be right.
+ */
+export function leap(some) {
+  const [{ to, last, whole = null }] = some, year = to.slice(0, 4) - 1, { a } = paper(some[0]);
+  const each = some.map((r, k) => (k ? `the one of ${r.what} was ${count(r.then)} and it is ${count(r.last)}` : `The ${year} count of ${r.what} was ${count(r.then)} in the ${a} of a year earlier and it is ${count(r.last)} in this ${a}`));
+  return `${each.length > 1 ? `${each.slice(0, -1).join(', ')}, and ${each.at(-1)}` : each[0]}. ${some.length > 1 ? 'They moved' : 'That is'} too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake.`
+    + (some.length === 1 && whole !== null && last > whole ? ` The ${a} of the whole year had ${count(whole)}, fewer in twelve months than this one has in ${words[to.slice(5, 7) - 1]}.` : '');
+}
 
 /** With no report of the same day a year earlier, the one of some days later. If it had fewer cases with more days, the question can have its count, and nobody has to trust an estimate. */
 export function later({ through, before, crimes }, crime) {
@@ -57,12 +68,13 @@ export function later({ through, before, crimes }, crime) {
   return found ? { day: found[0], count: found[2][crime], more: Math.round((Date.parse(found[0]) - Date.parse(same)) / 864e5) } : null;
 }
 
-/** What to ask the department before the story runs. `old` is that later report. */
-export function question({ what, to, last, then = null, about = false, by = 'own', old = null }) {
+/** What to ask the department before the story runs. `old` is that later report, and `leapt` is for a count that jumped. */
+export function question({ what, to, last, then = null, about = false, by = 'own', old = null, leapt = false, whole = null }) {
   const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`, changed = `did you change ${what === THEM.total ? 'which crimes you count' : `what you count as ${what}`}`;
   if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since. And ${changed} in between?`;
   const both = by === 'own' ? `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one ${old ? `of ${long(old.day)}, with ${few(old.more)} more day${old.more > 1 ? 's' : ''}, had` : 'that you published a year earlier had'}`
     : `In the ${by === 'survey' ? `national survey of police chiefs of ${long(to)}` : `Crime Index of ${month(to)}`}, your department has ${count(last)} ${what} for ${dates}. In the one of a year earlier it had`;
+  if (leapt) return `${both} ${count(then)}${whole === null ? '' : `, and in the one for all of ${day.slice(0, 4)} it had ${count(whole)}`}. Is the ${count(last)} a mistake, or ${changed}? If you changed it, how many were there in each of the two years, counted the same way?`;
   return `${both} ${old ? count(old.count) : `${about ? 'about ' : ''}${count(Math.round(then))}`}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does ${to.slice(0, 4)} look beside that count?`;
 }
 
