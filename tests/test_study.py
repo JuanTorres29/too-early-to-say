@@ -131,12 +131,29 @@ def test_no_comparison_crosses_a_change_of_categories():
     assert [(p["department"], p["last_year_then"], round(p["grew"], 3)) for p in printed.pairs(rows)] == [("Detroit", 200, 0.05)]
 
 
+def test_a_jump_is_a_change_in_what_is_counted_and_not_late_cases():
+    pair = lambda day, last, then: dict(department="Washington", crime="property", through=day, last_year=last, last_year_then=then)
+    some = [pair(date(2026, 11, 2), 18683, 18690), pair(date(2026, 12, 4), 20334, 20338), pair(date(2026, 12, 23), 21294, 21300), pair(date(2026, 12, 28), 22315, 21590)]
+    assert printed.steady(some) == some[:3]
+    # Late cases are many in January and fewer each month, and that is not a jump. These are the rapes of Houston in 2025.
+    late = [pair(date(2025, month, 28), last, then) for month, last, then in ((1, 56, 35), (2, 134, 100), (3, 197, 163), (7, 539, 482), (9, 696, 613), (11, 868, 808))]
+    assert printed.steady(late) == late
+    # One wrong table in the middle does not take the rest with it.
+    assert printed.steady([some[0], pair(date(2026, 11, 20), 21500, 19500), some[1], some[2]]) == some[:3]
+
+
+def test_chicago_counts_something_else_since_2026():
+    old, new = (date(2025, 12, 14), 1691, 1708), (date(2026, 12, 13), 1903, 1890)
+    rows = {("Chicago", day, crime): (this, last) for day, this, last in (old, new) for crime in ("rape", "robbery", "total")}
+    assert {pair["crime"] for pair in printed.pairs(rows)} == {"robbery"}
+
+
 def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
     monkeypatch.chdir(ROOT)
     words = README.replace("\n", " ")
     rows, reports = printed.load()
     old = {key for key, (_, read) in reports.items() if read <= "2026-12-26"}          # each Monday adds more
-    some = list(printed.pairs({key: counts for key, counts in rows.items() if key[:2] in old}))
+    some = printed.pairs({key: counts for key, counts in rows.items() if key[:2] in old})
     assert f"We found {len(old):,} old reports of {len({name for name, _ in old})} departments" in words
     for crime, name in (("rape", "Rape"), ("aggravated assault", "Aggravated assault"), ("burglary", "Burglary"), ("robbery", "Robbery"), ("total", "All in the report")):
         s = printed.summary(some, crime)

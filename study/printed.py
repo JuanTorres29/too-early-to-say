@@ -10,6 +10,7 @@ import calendar
 import csv
 import html
 import json
+import math
 import pathlib
 import re
 import statistics
@@ -71,7 +72,8 @@ DEPARTMENTS = {
         "car theft": r"GRAND THEFT AUTO", "violent": r"VIOLENT CRIMES TOTAL", "property": r"PROPERTY CRIMES TOTAL", "total": r"PART I CRIMES TOTAL"}),
     "Boston": dict(calls={"rape": "rapes and attempted rapes"}, state="MA", every="week", rows={}),
     "Dallas": dict(state="TX", every="day", rows={}),
-    "Chicago": dict(calls={"rape": "criminal sexual assaults"}, state="IL", every="week", rows={}),
+    "Chicago": dict(why="In 2026 the Chicago police raised their counts of sexual assaults and of aggravated batteries for all the years before, so what they count has changed and those rows have nothing to stand beside.",
+                    calls={"rape": "criminal sexual assaults"}, state="IL", every="week", rows={}),
     "Oakland": dict(state="CA", every="week", rows={
         "murder": r"Homicide–187\(a\)PC", "rape": r"Rape", "robbery": r"Robbery", "aggravated assault": r"AggravatedAssault", "burglary": r"Burglary",
         "larceny": r"Larceny", "car theft": r"MotorVehicleTheft", "total": r"Total"}),
@@ -475,9 +477,11 @@ def fetch(names=()):
 FEW = 50
 NOT_MONTHLY = 35         # days between two reports: with more, what was printed in between is not known
 NEAR = 3                 # days from the only report that there is: its count is adjusted in proportion
-# A department that changes how it counts cannot be compared with what it had printed before.
+# A department that changes how it counts cannot be compared with what it had printed before. When a report has older years too, they show it:
+# from December 2025 to December 2026 Chicago raised its rapes of 2022, 2023 and 2024 by 8 to 10%, and cases of so long ago hardly come in late.
 CHANGED = {("Baltimore", None): [date(2025, 1, 1)], ("Baltimore", "rape"): [date(2024, 7, 14)]}
 CHANGED.update({("Los Angeles", crime): [date(2026, 1, 1)] for crime in ("murder", "burglary", "larceny", "car theft", "violent", "property", "total")})
+CHANGED.update({("Chicago", crime): [date(2026, 1, 1)] for crime in ("rape", "total")})
 
 
 def year_before(day):
@@ -507,7 +511,29 @@ def in_order(some):
     return [some[i] for i in max(best, key=len)]
 
 
+def steady(some):
+    """Late cases come in little by little. If the count of last year jumps from one report to the next and the old reports do not, what is
+    counted changed, or the table of that day was wrong. For each department, crime and year this is the longest run without a jump."""
+    def follows(a, b):
+        now, then = b["last_year"] - a["last_year"], b["last_year_then"] - a["last_year_then"]
+        return abs(now - then) <= max(0.015 * b["last_year_then"], 6 * math.sqrt(abs(now) + abs(then)))
+    series, kept = defaultdict(list), []
+    for pair in some:
+        series[pair["department"], pair["crime"], pair["through"].year].append(pair)
+    for run in series.values():
+        best = []
+        for k, pair in enumerate(run):
+            best.append(max((best[i] for i in range(k) if follows(run[i], pair)), key=len, default=[]) + [k])
+        kept += [run[k] for k in max(best, key=len)]
+    return sorted(kept, key=lambda pair: (pair["department"], pair["through"], pair["crime"]))
+
+
 def pairs(rows):
+    """Each report beside the one of a year earlier, if the two count the same thing."""
+    return steady(beside(rows))
+
+
+def beside(rows):
     series = defaultdict(list)
     for (name, through, crime), (this, last) in rows.items():
         series[name, crime, through.year].append((through, this, last))
@@ -540,7 +566,7 @@ def summary(some, crime):
 
 
 def report(rows, reports):
-    some = list(pairs(rows))
+    some, before = pairs(rows), {(pair["department"], pair["through"], pair["crime"]) for pair in beside(rows)}
     with open("results/printed.csv", "w", newline="", encoding="utf-8") as file:
         write = csv.writer(file, lineterminator="\n")
         write.writerow("department,crime,through,this_year,last_year,last_year_as_printed_then,from_the_reports_of,printed_change,same_age_change,last_year_grew".split(","))
@@ -557,6 +583,7 @@ def report(rows, reports):
             if pair["department"] == name and pair["through"] == newest:
                 crimes[pair["crime"]] += [pair["last_year_then"], *(str(day) for day in pair["read_from"])]
         places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
+                           jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, newest, crime) in before],
                            through=str(newest), report=reports[name, newest][0], crimes=crimes,
                            before=sorted({day: reports[name, date.fromisoformat(day)][0] for counts in crimes.values() for day in counts[3:]}.items())))
     grew = {crime: [[pair["department"], pair["through"].year, *(round(pair[field], 4) for field in ("grew", "printed", "same_age"))] for pair in by_year(some, crime)] for crime in CRIMES}
