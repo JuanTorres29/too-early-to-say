@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { THEM, alone, asPrinted, beside, both, byChance, first, half2026, headline, later, luck, month, national, newest, part, past, period, question, title, typed } from '../docs/report.js';
+import { THEM, alone, asPrinted, beside, both, byChance, first, half2026, headline, kept, later, leap, luck, month, national, newest, part, past, period, question, title, typed } from '../docs/report.js';
 
 const [P, N, X, FBI] = ['printed', 'survey', 'index', 'fbi'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
@@ -137,6 +137,24 @@ test('a department in the Crime Index', () => {
   assert.equal(month('2026-10-31'), 'October 2026');
 });
 
+test('a count of last year that jumped is not compared: the page says why, and what to ask', () => {
+  const murders = { what: 'murders', to: '2026-09-30', last: 126, then: 83, whole: 106, by: 'survey', leapt: true };
+  assert.equal(leap([murders]), 'The 2025 count of murders was 83 in the survey of a year earlier and it is 126 in this survey. That is too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake. The survey of the whole year had 106, fewer in twelve months than this one has in nine.');
+  assert.equal(question(murders), 'In the national survey of police chiefs of September 30, 2026, your department has 126 murders for January 1 to September 30, 2025. In the one of a year earlier it had 83, and in the one for all of 2025 it had 106. Is the 126 a mistake, or did you change what you count as murders? If you changed it, how many were there in each of the two years, counted the same way?');
+  assert.match(leap([{ ...murders, whole: 130 }]), /or it is a mistake\.$/, 'the year has more than its first nine months, as it should');
+  assert.match(leap([{ ...murders, whole: null }]), /or it is a mistake\.$/);
+  assert.match(question({ ...murders, whole: null }), /it had 83\. Is the 126 a mistake/);
+  assert.equal(leap([{ ...murders, by: 'index', to: '2026-10-31' }, { what: 'rapes', to: '2026-10-31', last: 65, then: 29, by: 'index' }]), 'The 2025 count of murders was 83 in the release of a year earlier and it is 126 in this release, and the one of rapes was 29 and it is 65. They moved too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake.');
+  let many = 0;
+  for (const [by, places] of [['survey', N.places], ['index', X.places]]) for (const p of places) for (const [crime, [then, whole]] of Object.entries(p.moved ?? {})) {
+    const last = p.crimes[crime][1], r = { what: THEM[crime], to: p.through, last, then, whole, by, leapt: true };
+    assert.ok(!kept(p.crimes[crime]) && Math.max(last, then) >= 50 && Math.abs(last / then - 1) > 0.09, `${p.name}, ${crime}: ${then}, ${last}`);
+    assert.doesNotMatch(leap([r]) + question(r), /NaN|undefined|null|Infinity/, `${p.name}, ${crime}`);
+    many++;
+  }
+  assert.ok(many > 20, `${many}`);
+});
+
 test('what old counts say of the numbers of any report', () => {
   const survey = (crime, to) => { const quarter = Math.ceil(to.slice(5, 7) / 3) - 1; return { grew: N.grew[crime][quarter].map((g) => g / 1000), departments: N.departments[crime][quarter], dates: part(to) }; };
   const say = (now, last, crime, to) => { const old = survey(crime, to); return past(typed({ now, last }, old.grew), { what: THEM[crime], ...old }); };
@@ -186,5 +204,6 @@ test('each survey has the same departments for every crime, but for one that cou
     assert.ok(crimes.rape[0] >= 40 && crimes.robbery[0] - crimes['aggravated assault'][0] <= 1 && whole.rape[0] >= crimes.rape[0], through);
     assert.ok(crimes.rape[2] > crimes.rape[3], through);
   }
-  for (const p of N.places) assert.ok(!p.moved || (['rape', 'murder'].includes(p.moved[0]) ? !p.crimes[p.moved[0]][2] : Object.values(p.crimes).every((v) => !v[2])), `${p.name} is not compared where it counts something else`);
+  // Robberies or aggravated assaults that jumped leave out the whole department.
+  for (const p of N.places) assert.ok(!Object.keys(p.moved).some((crime) => ['robbery', 'aggravated assault'].includes(crime)) || Object.values(p.crimes).every((v) => !v[2]), `${p.name} is not compared where it counts something else`);
 });
