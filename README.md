@@ -42,6 +42,50 @@ fall was 26%. The Chronicle thought that the real one could be 20% or less.
 The report is still made in the same way. The one of August 23, 2026, had crime down 20% for the year, and beside
 [the one of a year earlier](#when-the-police-only-publish-a-report) it was down 13%.
 
+## The national numbers do it too
+
+Every three months the Major Cities Chiefs Association publishes
+[what almost 70 of the largest departments](https://majorcitieschiefs.com/resources/) in the country have counted so far
+in the year, beside the same dates of last year. The news repeats its totals. In November 2026 they were
+[robberies down 13.3%, aggravated assaults 4% and rapes 3.8%](https://foxnews.com/us/murders-plunge-us-cities-americans-reclaim-streets-thugs).
+
+The same departments had sent the count of last year when that year was going on, and it is in the survey of a year
+before. We read the 27 surveys from March 2020 to September 2026 and put each one beside that:
+
+| The survey of | Departments | Rape, as published | Rape, beside what they had sent | Robbery, as published | Robbery, beside what they had sent |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| January to September 2026 | 56 | -3.8% | +1.3% | -13.1% | -12.9% |
+| January to June 2026 | 54 | -5.5% | +1.9% | -17.1% | -16.5% |
+| January to March 2026 | 48 | -3.4% | +6.1% | -18.6% | -18.3% |
+| 2025 | 57 | -8.3% | -4.2% | -22.2% | -21.9% |
+| 2024 | 55 | -5.6% | -3.2% | -10.2% | -9.7% |
+| 2023 | 48 | -6.5% | -2.9% | +2.2% | +2.4% |
+| 2022 | 52 | -2.8% | -0.5% | +6.1% | +6.1% |
+| 2021 | 52 | +2.9% | +5.9% | -3.3% | -2.9% |
+
+The drop of 2026 is not there. In 12 of the 35 departments that published fewer rapes than last year, there were as many or
+more than they had sent for the same dates a year before.
+
+It happens every time. In the 23 surveys since 2021 that have another one to stand beside, the count of last year's rapes had
+grown, by 4.5% on average, and the one of robberies by 0.3%. It grows as late reports do, more the newer the cases are:
+by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 3.2% in those of the whole year.
+
+- A survey is kept only if its departments add up to the totals of its first page. They may be 2% apart, because one survey
+  left a department out of its totals and others have a digit wrong.
+- Only the departments that counted the same thing both times are in the table. Robberies and aggravated assaults hardly
+  come in late. If last year's count of either is more than 10% away from what a department had sent, it counts something
+  else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5.
+- Those limits do not decide the result. For January to September 2026, with limits of 5% and 1.25, 5% and 1.5, 10% and
+  1.35, and 15% and 2, rapes are up 2.0%, 1.0%, 1.3% and 2.6%, and 2.8% with every department that is in both surveys.
+- This does not say that rapes rose. If the departments are drawn again at random, the change goes from -2.5% to +5.5%.
+- The survey to September came out on November 12 in 2026 and on November 3 in 2025, so the count of 2026 had nine more days.
+  Those to June came out on August 1 both years, and those to March on May 6 and May 5.
+- The surveys warn that their data are preliminary. Few of the stories that repeat them do.
+
+The counts of each department are in [`data/survey.csv`](data/survey.csv), the link of each survey in
+[`data/survey_reports.csv`](data/survey_reports.csv) and each comparison in [`results/survey.csv`](results/survey.csv).
+Every Monday the page of the association is read, and a new survey is added on its own.
+
 ## It is not one city, and it is not every crime
 
 We rebuilt the same comparison in seven cities: the year that just ended against the one before, read on
@@ -140,8 +184,9 @@ The count of rapes is the one that moves. The count of robberies hardly does, so
 
 On December 19, 2026, the Los Angeles police printed that rapes were down 4.7%, with 1,264 since January 1. Their
 own reports of a year earlier had about 1,199 for the same dates, so they were up 5.4%.
-[The page](https://juantorres29.github.io/too-early-to-say/#printed) does the same for each department, with the newest
-report that has another one to stand beside. A link can open one city and one crime, as in
+[The page](https://juantorres29.github.io/too-early-to-say/#report) does the same for each department, with the newest
+report that has another one to stand beside. Those with no report of a year ago go with what they send to
+[the national survey](#the-national-numbers-do-it-too), so there are 69 in all. A link can open one city and one crime, as in
 [Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report).
 
 It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
@@ -258,6 +303,8 @@ python -m study.page                        # what the page draws: docs/data.jso
 python -m pytest -q tests                   # the study
 python -m study.printed                     # the printed reports: results/printed.csv and docs/printed.json
 python -m study.printed fetch               # adds the newest report of each department to data/printed.csv
+python -m study.survey                      # the national survey: results/survey.csv and docs/survey.json
+python -m study.survey fetch                # adds a new national survey to data/survey.csv, if there is one
 node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
@@ -266,7 +313,7 @@ python -m http.server --directory docs      # the page
 ```
 
 It needs Python 3.11 or later and Node 18 or later, with nothing else for the study. `python -m study.download` reads the
-portals again. `python -m study.reports`, which reads the weekly PDFs of Chicago, and `python -m study.printed fetch` need `pdfplumber`.
+portals again. `python -m study.reports`, which reads the weekly PDFs of Chicago, and the two `fetch` need `pdfplumber`.
 
 The code is under the [MIT license](LICENSE). The counts come from public data, and each city sets its terms.
 The fonts are Libre Franklin and Newsreader, under the SIL Open Font License.

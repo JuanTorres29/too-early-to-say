@@ -71,6 +71,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 #watch { margin-top: 18px; } #watch th, #watch td { padding: 0 0 0 20px; vertical-align: middle; white-space: nowrap; } #watch thead th { padding-bottom: 4px; } #watch th:first-child { padding-left: 0; } #watch td.lane, #watch th.lane { width: 62%; } #watch td.none { text-align: left; height: 44px; white-space: normal; }
 #watch tbody th { border-top: 1px solid var(--rule); font-size: 16px; color: var(--ink); } #watch tbody th button { border: 0; padding: 0; min-height: 44px; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: 4px; } #watch tbody th button:hover { background: none; color: var(--wet); } #watch tbody th span { margin-left: 8px; font-weight: 400; }
 #watch .told td { border: 0; padding: 14px 0 34px; text-align: left; white-space: normal; } #watch .verdict { font-size: 26px; letter-spacing: -.02em; } #watch .proof { background: var(--sheet); margin-top: 14px; } #watch .why { margin-top: 18px; } .foot { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; margin-top: 12px; } .foot .again { border: 0; padding: 0; min-height: 32px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .foot .again:hover { background: none; color: var(--wet); }
+#survey-table { min-width: 860px; } #survey-table td:first-child { white-space: nowrap; }
 #beside .scroll { margin-top: 22px; max-width: 900px; } #beside td b { font-weight: 700; } #beside tr.on td { background: var(--tint); } #beside .proof { background: var(--sheet); }
 
 /* --- the check --- */
@@ -128,6 +129,17 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <p class="text small quiet" style="margin-top:14px">“Last year as it stood then” is the count that the police had twelve months earlier, when last year had been filling up for as long as this one has. It is the comparison to print.</p>
 </div></section>
 
+<section id="survey"><div class="wrap">
+  <h2>The national numbers do it too</h2>
+  <p class="text">Every three months the Major Cities Chiefs Association <a href="https://majorcitieschiefs.com/resources/">publishes</a> what almost 70 of the largest departments in the country have counted so far in the year, beside the same dates of last year, and <a href="https://foxnews.com/us/murders-plunge-us-cities-americans-reclaim-streets-thugs">the news</a> repeats its totals. The count of last year has had twelve more months to fill up there too. The number to compare with is in the survey of a year before.</p>
+  <p class="text" id="survey-says"></p>
+  <p class="text" id="survey-grew"></p>
+  <p class="key small" style="margin-top:26px"><span class="p">as published</span><span class="n">beside what the same departments had sent a year before</span></p>
+  <div class="pair" id="surveys" style="margin-top:22px"></div>
+  <p class="text small quiet" style="margin-top:18px">Each bar with its dot is a survey, and each year has up to four: to March, June, September and December. Only the departments that counted the same thing both times are here, <span id="survey-many"></span>. Robberies and aggravated assaults hardly come in late, so if last year’s count of either is more than 10% away from what a department had sent, it counts something else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5. With other limits, or with all the departments, the drop of 2026 is not there either.<span id="survey-when"></span></p>
+  <details><summary>The surveys in a table</summary><div class="scroll"><table id="survey-table"></table></div></details>
+</div></section>
+
 <section><div class="wrap">
   <h2>The first half of 2026, read again every week</h2>
   <p class="text">The first reports on the year come out in July. On July 10, the usual comparison said that rapes in 14 places had fallen 5.7% from the first half of 2025. All that has happened to those months since then is that more cases came in, and the fall is gone: now it says +0.3%. With last year as it stood then, they were up 7.3% in July, and they are up 7.0% today. June, the newest month, moved the most: it was down 11.2%, and now it is down 0.3%.</p>
@@ -154,10 +166,11 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <h3 style="margin-top:34px">How much the count of a year had grown when the same police printed it again, a year later</h3>
   <div id="grew" style="margin-top:14px"></div>
   <p class="text small quiet" style="margin-top:14px">Each dot is a department in one year, with the last report of that year. The filled ones pointed the wrong way: the report printed a fall, and beside its own report of a year before it was a rise.</p>
-  <h3 id="report" style="margin-top:48px;scroll-margin-top:28px">One department, beside what it had printed a year before</h3>
+  <h3 id="report" style="margin-top:48px;scroll-margin-top:28px">One department, beside what it had counted a year before</h3>
+  <p class="text" style="margin-top:10px" id="report-many"></p>
   <div class="pick" style="margin-top:16px"><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
   <div id="beside" aria-live="polite"></div>
-  <p class="text small quiet" style="margin-top:22px">Every Monday the newest report of 12 of them is read, and its counts are saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/printed.csv">a table</a>. If nobody keeps what is printed this year, nobody can compare with it in the next one.</p>
+  <p class="text small quiet" style="margin-top:22px">Every Monday the newest report of 12 of them is read, and its counts are saved in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/printed.csv">a table</a>. So are those of each new <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/survey.csv">national survey</a>. If nobody keeps what is printed this year, nobody can compare with it in the next one.</p>
 </div></section>
 
 <div class="check" id="check"><div class="wrap">

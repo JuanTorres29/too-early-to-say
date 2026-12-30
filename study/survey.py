@@ -1,0 +1,243 @@
+"""The survey of the Major Cities Chiefs Association: what about 70 of the largest departments have counted, every three months.
+
+    python -m study.survey fetch             the surveys of its page that are not here yet: adds them to data/survey.csv
+    python -m study.survey read FOLDER       old ones, with the link of each file in sources.tsv: adds them too
+    python -m study.survey                   each survey beside the one of a year earlier: results/survey.csv and docs/survey.json
+
+A survey is kept only if its departments add up to the totals of its first page.
+"""
+import csv
+import html
+import json
+import math
+import pathlib
+import random
+import re
+import statistics
+import sys
+import tempfile
+import urllib.parse
+from datetime import date
+
+from study.printed import FEW, a_day, get, year_before
+
+STATES = {
+    "Albuquerque": "NM", "Arlington": "TX", "Atlanta": "GA", "Aurora": "CO", "Austin": "TX", "Baltimore": "MD", "Baltimore County": "MD", "Boston": "MA", "Buffalo": "NY",
+    "Charlotte-Mecklenburg": "NC", "Chicago": "IL", "Cincinnati": "OH", "Cleveland": "OH", "Columbus": "OH", "Dallas": "TX", "DeKalb County": "GA", "Denver": "CO", "Detroit": "MI",
+    "El Paso": "TX", "Fairfax County": "VA", "Fort Worth": "TX", "Fresno": "CA", "Honolulu": "HI", "Houston": "TX", "Indianapolis": "IN", "Jacksonville": "FL", "Kansas City": "MO",
+    "Las Vegas": "NV", "Long Beach": "CA", "Los Angeles": "CA", "Los Angeles County": "CA", "Louisville": "KY", "Memphis": "TN", "Mesa": "AZ", "Miami": "FL", "Miami-Dade": "FL",
+    "Milwaukee": "WI", "Minneapolis": "MN", "Montgomery County": "MD", "Nashville": "TN", "Nassau County": "NY", "New Orleans": "LA", "New York": "NY", "Newark": "NJ", "Oakland": "CA",
+    "Oklahoma City": "OK", "Omaha": "NE", "Orlando": "FL", "Philadelphia": "PA", "Phoenix": "AZ", "Pittsburgh": "PA", "Portland": "OR", "Prince George's County": "MD", "Raleigh": "NC",
+    "Sacramento": "CA", "Salt Lake City": "UT", "San Antonio": "TX", "San Diego": "CA", "San Francisco": "CA", "San Jose": "CA", "Seattle": "WA", "St. Louis": "MO", "St. Louis County": "MO",
+    "Suffolk County": "NY", "Tampa": "FL", "Tucson": "AZ", "Tulsa": "OK", "Virginia Beach": "VA", "Washington": "DC", "Wichita": "KS",
+}
+SHERIFFS = {"Los Angeles County", "Jacksonville"}
+CRIMES = ("murder", "rape", "robbery", "aggravated assault")         # in the order of its columns
+STEADY = ("robbery", "aggravated assault")
+NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+CELL = rf"(?:{NUMBER}|N/A)"
+
+# Robberies and aggravated assaults hardly come in late. When last year's count of one of them moves more than this from one survey to the next,
+# the department counts something else, or one of the two times it sent only a part, and nothing of it is compared.
+MOVED = 0.10
+# And late cases do not multiply a count of rapes by this, or divide it.
+TIMES = 1.5
+
+
+def department(text):
+    """The name without its state, its footnotes and the word police."""
+    text = text.replace("‐", "-").replace("’", "'").replace("- ", "-")
+    text = re.sub(r"\([^)]*\)|\bP ?o ?l ?i ?c ?e\b|\b(?:Metropolitan|Metro|Sheriff's|Dept|DC)\b|\b[A-Z]{2}\b|\s\d\b", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return {"New York City": "New York", "Baltimore City": "Baltimore"}.get(text, text)
+
+
+def rows_of(page, through):
+    """The rows of the United States in the text of a page: {(department, last day, crime): (this year, last year)}."""
+    rows, here, some = {}, False, [re.sub(r"\s+", " ", line).strip() for line in page.split("\n")]
+    for i, line in enumerate(some):
+        if re.match(r"United States|Canada", line):
+            here = line.startswith("United")
+        found = re.match(rf"(.*?)((?:(?:^| ){CELL}){{8}})$", line)
+        if not here or not found or re.fullmatch(r"(?:20\d\d ?){8}", line):
+            continue
+        name = found[1] if re.search("[a-z]", found[1]) else " ".join(some[i - 1:i] + some[i + 1:i + 2])       # a long name goes above and below its numbers
+        counts = [None if n == "N/A" else int(n.replace(",", "")) for n in found[2].split()]
+        rows.update({(department(name), through, crime): (counts[2 * k], counts[2 * k + 1]) for k, crime in enumerate(CRIMES) if None not in counts[2 * k:2 * k + 2]})
+    return rows
+
+
+def totals(first, year):
+    """The totals of the United States on the first page: a table beside a drawing, so each line may have words of both."""
+    top = first.split("Canada")[0]
+    found = {crime: re.search(rf"{word} (?!(?:{year}|{year - 1})\b)({NUMBER}) ({NUMBER})\b", top) for crime, word in {"murder": "Homicide", "rape": "Rape", "robbery": "Robbery"}.items()}
+    found["aggravated assault"] = re.search(rf"^({NUMBER}) ({NUMBER})\b[^\n]*\n(?:Assault|Aggravated)", top, re.M) or re.search(rf"Aggravated[^\n]*\n({NUMBER}) ({NUMBER})\b", top)
+    return {crime: tuple(int(n.replace(",", "")) for n in match.groups()) for crime, match in found.items() if match}
+
+
+def wrong(rows, printed):
+    """What does not add up. A survey left a department out of its totals and others have a digit wrong, so they may be 2% apart."""
+    some = [f"who is {name}?" for name in sorted({name for name, _, _ in rows} - STATES.keys())]
+    for crime in CRIMES:
+        added = [sum(counts[k] for (_, _, c), counts in rows.items() if c == crime) for k in (0, 1)]
+        if crime not in printed or any(abs(a - b) > 0.02 * b for a, b in zip(added, printed[crime])):
+            some.append(f"{crime}: the departments add up to {added} and the first page says {printed.get(crime)}")
+    return some
+
+
+def read(path):
+    """The last day that a survey covers, the day it was published, its rows and what does not add up."""
+    import pdfplumber
+    with pdfplumber.open(path) as pdf:
+        first, *rest = [page.extract_text() or "" for page in pdf.pages]
+    month, day, year = re.search(r"January 1 to (\w+) (\d+), (\d{4})", first).groups()
+    through = a_day(f"{month} {day}, {year}")
+    rows = {}
+    for page in rest:
+        rows.update(rows_of(page, through))
+    return through, a_day(re.findall(r"[A-Z][a-z]+ \d{1,2}, \d{4}", first)[-1]), rows, wrong(rows, totals(first, through.year))
+
+
+# --- What is kept: data/survey.csv (the counts) and data/survey_reports.csv (where each survey is, and the day that it was read) ---
+
+ROWS, REPORTS = pathlib.Path("data/survey.csv"), pathlib.Path("data/survey_reports.csv")
+PAGE = "https://majorcitieschiefs.com/resources/"
+
+
+def load():
+    if not ROWS.exists():
+        return {}, {}
+    with open(ROWS, encoding="utf-8") as file:
+        rows = {(row["department"], date.fromisoformat(row["through"]), row["crime"]): (int(row["this_year"]), int(row["last_year"])) for row in csv.DictReader(file)}
+    with open(REPORTS, encoding="utf-8") as file:
+        reports = {date.fromisoformat(row["through"]): (row["report"], row["published"], row["read"]) for row in csv.DictReader(file)}
+    return rows, reports
+
+
+def add(path, link, rows, reports):
+    """Adds a survey. A corrected one takes the place of the first, whose link stays behind the new one so that it is not read again."""
+    through, published, new, bad = read(path)
+    print(f"through {through}, published {published}: {len({key[0] for key in new})} departments", bad or "")
+    if bad:
+        return False
+    for key in [key for key in rows if key[1] == through]:
+        del rows[key]
+    rows.update(new)
+    reports[through] = " ".join(dict.fromkeys([link, *reports.get(through, ("",))[0].split()])), str(published), str(date.today())
+    return True
+
+
+def save(rows, reports):
+    for path, head, some in ((ROWS, "department,through,crime,this_year,last_year", [[*key, *rows[key]] for key in sorted(rows)]), (REPORTS, "through,report,published,read", [[key, *reports[key]] for key in sorted(reports)])):
+        with open(path, "w", newline="", encoding="utf-8") as file:
+            write = csv.writer(file, lineterminator="\n")
+            write.writerow(head.split(","))
+            write.writerows(some)
+
+
+def fetch(rows, reports):
+    """The surveys that its page links and that are not here. The page keeps the ones of this year, and only the last one of each year before."""
+    known, good = {link for some, *_ in reports.values() for link in some.split()}, True
+    for link in dict.fromkeys(re.findall(r'href="([^"]+Violent-Crime-Report-20\d\d-and-20\d\d[^"]*\.pdf)"', html.unescape(get(PAGE).decode("utf-8", "replace")))):
+        if link in known or int(re.search(r"Report-(\d{4})", link)[1]) < max(reports).year:
+            continue
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "survey.pdf"
+            path.write_bytes(get(urllib.parse.urljoin(PAGE, link)))
+            good &= add(path, link, rows, reports)
+    return good
+
+
+# --- Each survey beside the one of a year earlier ---
+
+def pairs(rows):
+    for (name, through, crime), (this, last) in sorted(rows.items()):
+        then = rows.get((name, year_before(through), crime), (0,))[0]
+        if last and then:
+            yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=then, printed=this / last - 1, same_age=this / then - 1, grew=last / then - 1)
+
+
+def moved(some, limit=MOVED):
+    """The departments of each survey whose robberies or aggravated assaults of last year are not the ones that they had sent."""
+    return {(pair["through"], pair["department"]): pair for pair in some if pair["crime"] in STEADY and abs(pair["grew"]) > limit}
+
+
+def jumped(pair, times=TIMES):
+    return pair["crime"] == "rape" and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
+
+
+def compared(some, limit=MOVED, times=TIMES):
+    """What counts the same thing in the two surveys, and the departments that are left out of each one. They are out for all the crimes, so that the totals of a survey are of the same departments."""
+    out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if jumped(pair, times)}
+    return [pair for pair in some if (pair["through"], pair["department"]) not in out], out
+
+
+def add_up(some, through, crime):
+    """How many departments, and their cases of this year, of last year as it stands now and of last year as it stood then."""
+    part = [pair for pair in some if pair["through"] == through and pair["crime"] == crime]
+    return [len(part), *(sum(pair[field] for pair in part) for field in ("this_year", "last_year", "last_year_then"))]
+
+
+def margin(some, through, crime, times=10_000):
+    """How far the change moves if the departments are drawn again at random: 95 of every 100 draws fall between these two."""
+    part, draw = [(pair["this_year"], pair["last_year_then"]) for pair in some if pair["through"] == through and pair["crime"] == crime], random.Random(1)
+    changes = sorted(sum(this for this, _ in again) / sum(then for _, then in again) - 1 for again in (draw.choices(part, k=len(part)) for _ in range(times)))
+    return changes[times // 40], changes[-times // 40]
+
+
+def report(rows, reports):
+    some = list(pairs(rows))
+    good, out = compared(some)
+    unlike, link = moved(some), {day: links.split()[0] for day, (links, *_) in reports.items()}
+    with open("results/survey.csv", "w", newline="", encoding="utf-8") as file:
+        write = csv.writer(file, lineterminator="\n")
+        write.writerow("department,crime,through,this_year,last_year,last_year_as_sent_then,printed_change,same_age_change,last_year_grew,compared".split(","))
+        for pair in some:
+            write.writerow([pair["department"], pair["crime"], pair["through"], pair["this_year"], pair["last_year"], pair["last_year_then"], *(f"{pair[field]:.4f}" for field in ("printed", "same_age", "grew")),
+                            "no" if (pair["through"], pair["department"]) in out else "yes"])
+    surveys, places = [], []
+    for day in sorted({pair["through"] for pair in some}):
+        whole = {crime: [counts for (_, through, c), counts in rows.items() if (through, c) == (day, crime)] for crime in CRIMES}
+        surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: add_up(good, day, crime) for crime in CRIMES},
+                            whole={crime: [len(counts), *map(sum, zip(*counts))] for crime, counts in whole.items()}))
+    for name in sorted({name for name, _, _ in rows}):
+        day = max(through for place, through, _ in rows if place == name)
+        before = year_before(day)
+        if (max(reports) - day).days > 190 or (name, before, "robbery") not in rows:          # it is not in the survey any more, or it is new
+            continue
+        crimes, why = {crime: [*rows[name, day, crime]] for crime in ("rape", "robbery", "aggravated assault", "murder") if (name, day, crime) in rows}, unlike.get((day, name))
+        for pair in some:
+            if (pair["department"], pair["through"]) != (name, day):
+                continue
+            if jumped(pair):
+                why = why or pair
+            elif (day, name) not in unlike:
+                crimes[pair["crime"]] += [pair["last_year_then"], str(before)]
+        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes,
+                           moved=[why["crime"], why["last_year_then"], why["last_year"]] if why else None))
+    pathlib.Path("docs/survey.json").write_text(json.dumps(dict(surveys=surveys, places=places), separators=(",", ":")) + "\n", encoding="utf-8")
+    return some, good, surveys
+
+
+if __name__ == "__main__":
+    rows, reports = load()
+    fine = True
+    if sys.argv[1:2] == ["fetch"]:
+        fine = fetch(rows, reports)
+        save(rows, reports)
+    elif sys.argv[1:2] == ["read"]:
+        folder = pathlib.Path(sys.argv[2])
+        for line in (folder / "sources.tsv").read_text(encoding="utf-8").splitlines():
+            file, link = line.split("\t")
+            fine &= add(folder / file, link, rows, reports)
+        save(rows, reports)
+    some, good, surveys = report(rows, reports)
+    print(len(reports), "surveys,", len(some), "comparisons,", len(good), "that count the same thing")
+    for crime in CRIMES:
+        grew = [pair["grew"] for pair in good if pair["crime"] == crime and min(pair["last_year"], pair["last_year_then"]) >= FEW]
+        print(f"{crime}: {len(grew)} with {FEW} cases or more; last year's count had grown in {sum(g > 0 for g in grew)} and gone down in {sum(g < 0 for g in grew)}, {statistics.median(grew):+.1%} in the middle one")
+        for survey in surveys:
+            many, this, last, then = survey["crimes"][crime]
+            print(f"  {survey['through']} {many} departments: {this:,} this year, {last:,} last year, {then:,} then | published {this / last - 1:+.1%}, beside what they had sent {this / then - 1:+.1%} | grew {last / then - 1:+.1%}")
+    print("rape, the last survey, if the departments are drawn again:", "from {:+.1%} to {:+.1%}".format(*margin(good, date.fromisoformat(surveys[-1]["through"]), "rape")))
+    sys.exit(not fine)

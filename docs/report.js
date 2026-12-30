@@ -18,6 +18,10 @@ export function byChance(far, x) {
   return `With counts of this size, chance alone moves the change by ${points} either way${x && Math.abs(x) < far ? `, so this ${x > 0 ? 'rise' : 'drop'} could be chance` : ''}.`;
 }
 
+// Who printed the numbers: the department, or the national survey with what the department sent.
+const OWN = { now: 'Their report', since: 'they first printed it', then: 'A year ago their report' }, SURVEY = { now: 'The national survey', since: 'they first sent it', then: 'A year ago the survey' };
+const paper = (r) => (r.survey ? SURVEY : OWN);
+
 const way = (x, up, down, same, flat = 0.0005) => (Math.abs(x) < flat ? same : x > 0 ? up : down);
 const one = (what) => what.replace(/ies$/, 'y').replace(/s$/, '');
 const counted = ({ who, what, to, now }) => `${upper(who)} had counted ${count(now)} ${now === 1 ? one(what) : what} in ${to.slice(0, 4)} by ${long(to, false)}`;
@@ -26,24 +30,25 @@ const counted = ({ who, what, to, now }) => `${upper(who)} had counted ${count(n
 export const alone = (r) => `${counted(r)}.`;
 
 /** Both counts, without a percentage: for a handful of cases. */
-export const both = (r) => `${counted(r)}. Their report has ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}${r.then != null && Math.round(r.then) !== r.last ? `, and a year ago it had ${r.about ? 'about ' : ''}${count(Math.round(r.then))}` : ''}.`;
+export const both = (r) => `${counted(r)}. ${paper(r).now} has ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}${r.then != null && Math.round(r.then) !== r.last ? `, and a year ago it had ${r.about ? 'about ' : ''}${count(Math.round(r.then))}` : ''}.`;
 
 /** The change as the report has it. */
 export const asPrinted = (r) => { const a = change(r.now, r.last); return `${counted(r)}, ${way(a, `${size(a)}% more than`, `${size(a)}% fewer than`, 'the same as')} the ${count(r.last)} of the same dates of ${r.to.slice(0, 4) - 1}.`; };
 
-/** With the report of a year ago at hand. `about` is for a count that falls between the reports of two days. */
+/** With the report of a year ago at hand. `about` is for a count that falls between the reports of two days, and `survey` for one of the national survey. */
 export function beside(r) {
-  const a = change(r.now, r.last), b = change(r.now, r.then), before = r.to.slice(0, 4) - 1, near = r.about ? 'about ' : '';
+  const a = change(r.now, r.last), b = change(r.now, r.then), before = r.to.slice(0, 4) - 1, near = r.about ? 'about ' : '', by = paper(r);
   if (Math.abs(a - b) < 0.01) return asPrinted(r);
   const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`;
-  return `${alone(r)} Their report ${way(a, `calls that a rise of ${size(a)}%`, `calls that a drop of ${size(a)}%`, 'shows no change')}, but the ${before} count in it has ${r.last > r.then ? 'grown' : 'gone down'} since they first printed it. A year ago their report had ${near}${count(Math.round(r.then))} for the same dates, and from that number ${r.what} are ${way(b, `up ${much}`, `down ${much}`, `${near}the same`, r.about ? 0.005 : 0.0005)}.`;
+  return `${alone(r)} ${by.now} ${way(a, `calls that a rise of ${size(a)}%`, `calls that a drop of ${size(a)}%`, 'shows no change')}, but the ${before} count in it has ${r.last > r.then ? 'grown' : 'gone down'} since ${by.since}. ${by.then} had ${near}${count(Math.round(r.then))} for the same dates, and from that number ${r.what} are ${way(b, `up ${much}`, `down ${much}`, `${near}the same`, r.about ? 0.005 : 0.0005)}.`;
 }
 
 /** What to ask the department before the story runs. */
-export function question({ what, to, last, then = null, about = false }) {
+export function question({ what, to, last, then = null, about = false, survey = false }) {
   const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`, changed = `did you change ${what === THEM.total ? 'which crimes you count' : `what you count as ${what}`}`;
   if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since. And ${changed} in between?`;
-  return `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year ago had ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does this year look beside the count of a year ago?`;
+  const both = survey ? `In the national survey of police chiefs of ${long(to)}, your department has ${count(last)} ${what} for ${dates}. In the one of a year ago it had` : `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year ago had`;
+  return `${both} ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does this year look beside the count of a year ago?`;
 }
 
 /**
@@ -75,3 +80,15 @@ export const title = ({ verdict, usual, fair, small }) => ({
   agree: small ? CLOSE : 'Good to print',
   print: small ? CLOSE : 'Good to print',
 }[verdict]);
+
+/** The dates of a national survey, which always begin in January. */
+export const period = (d) => `${{ '03': 'January to March ', '06': 'January to June ', '09': 'January to September ' }[d.slice(5, 7)] ?? ''}${d.slice(0, 4)}`;
+
+/** What the last national survey says of rapes: as published, and in the departments that counted the same thing in the one of a year before. */
+export function national({ through, whole, crimes }) {
+  const [, all, before] = whole.rape, [many, now, last, then] = crimes.rape, a = change(now, last), b = change(now, then), flat = Math.abs(b) < luck(now, then);
+  const [, held, was, had] = crimes.robbery, c = change(held, was), d = change(held, had), turn = (x) => way(x, `up ${size(x)}%`, `down ${size(x)}%`, 'the same');
+  return `The survey of ${period(through)} has rapes ${turn(change(all, before))}. In the ${many} departments that counted the same thing both times they are ${turn(a)} as published, and ${turn(b)} beside the counts that the same departments had sent a year before.`
+    + (a < 0 && b >= 0 ? ` The drop is not there${flat ? ', and a rise that small could be chance' : ''}.` : a < 0 && b - a >= 0.01 ? ` Part of the drop is only that last year has had more time to fill up${flat ? ', and the rest could be chance' : ''}.` : '')
+    + (Math.abs(c - d) >= 0.01 ? '' : turn(c) === turn(d) ? ` Robberies are ${turn(c)} both ways.` : ` With robberies the two ways give almost the same: ${turn(c)} and ${turn(d)}.`);
+}

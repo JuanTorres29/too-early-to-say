@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { alone, asPrinted, beside, both, byChance, headline, luck, question, title, typed } from '../docs/report.js';
+import { alone, asPrinted, beside, both, byChance, headline, luck, national, period, question, title, typed } from '../docs/report.js';
 
-const P = JSON.parse(readFileSync(new URL('../docs/printed.json', import.meta.url), 'utf8'));
+const [P, N] = ['printed', 'survey'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
 const houston = { who: 'the Houston police', what: 'rapes', to: '2026-06-30', now: 397, last: 428, then: 384 };
 const angeles = { who: 'the Los Angeles police', what: 'rapes', to: '2026-12-19', now: 1264, last: 1326, then: 1199.1, about: true };
@@ -84,14 +84,44 @@ test('what to ask the police', () => {
 
 test('every department of the page has words that make sense', () => {
   let said = 0;
-  for (const p of P.places) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
+  for (const p of [...P.places, ...N.places]) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
     if (!then) continue;
-    const text = beside({ who: p.who, what: p.calls?.[crime] ?? crime, to: p.through, now, last, then, about: from.length > 0 });
+    const text = beside({ who: p.who, what: p.calls?.[crime] ?? crime, to: p.through, now, last, then, about: P.places.includes(p) && from.length > 0, survey: N.places.includes(p) });
     assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
     assert.ok(text.startsWith('The '), text);
     said++;
   }
-  assert.ok(said > 80, `${said}`);
+  assert.ok(said > 300, `${said}`);
   assert.equal(alone({ who: 'the police', what: 'murders', to: '2026-01-05', now: 1 }), 'The police had counted 1 murder in 2026 by January 5.');
   assert.match(alone({ who: 'the police', what: 'robberies', to: '2026-01-05', now: 1 }), /1 robbery in/);
+});
+
+test('a department in the national survey', () => {
+  const dallas = { who: 'the Dallas police', what: 'rapes', to: '2026-09-30', now: 178, last: 202, then: 165, survey: true };
+  assert.equal(beside(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey calls that a drop of 12%, but the 2025 count in it has grown since they first sent it. A year ago the survey had 165 for the same dates, and from that number rapes are up 7.9%.');
+  assert.equal(both(dallas), 'The Dallas police had counted 178 rapes in 2026 by September 30. The national survey has 202 for the same dates of 2025, and a year ago it had 165.');
+  assert.match(question(dallas), /^In the national survey of police chiefs of September 30, 2026, your department has 202 rapes for January 1 to September 30, 2025\. In the one of a year ago it had 165\. Are the others cases that were reported later, or did you/);
+  assert.match(question({ ...dallas, last: 150 }), /it had 165\. Were those cases removed, or did you/);
+});
+
+test('what the national survey says, whatever it is', () => {
+  const survey = (rape, robbery = [57, 870, 1000, 998]) => ({ through: '2026-09-30', whole: { rape: [66, 20456, 21258] }, crimes: { rape, robbery } });
+  assert.equal(national(survey([56, 15582, 16194, 15377])), 'The survey of January to September 2026 has rapes down 3.8%. In the 56 departments that counted the same thing both times they are down 3.8% as published, and up 1.3% beside the counts that the same departments had sent a year before. The drop is not there, and a rise that small could be chance. Robberies are down 13% both ways.');
+  assert.match(national(survey([48, 4423, 4578, 4170])), /up 6\.1% beside .* The drop is not there\. Robberies/);
+  assert.match(national(survey([57, 21670, 23633, 22624])), /down 4\.2% beside .* Part of the drop is only that last year has had more time to fill up\. Robberies/);
+  assert.match(national(survey([57, 1000, 1060, 1010])), /Part of the drop is only that last year has had more time to fill up, and the rest could be chance\./);
+  assert.match(national(survey([57, 1000, 1002, 1001])), /had sent a year before\. Robberies/, 'nothing to add');
+  assert.match(national(survey([57, 1100, 1000, 990])), /they are up 10% as published, and up 11% beside .* a year before\. Robberies/);
+  assert.match(national(survey([56, 15582, 16194, 15377], [57, 815, 1000, 995])), /With robberies the two ways give almost the same: down 19% and down 18%\.$/);
+  assert.doesNotMatch(national(survey([56, 15582, 16194, 15377], [57, 815, 1000, 900])), /obber/, 'only when they agree');
+  assert.deepEqual(['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'].map(period), ['January to March 2027', 'January to June 2027', 'January to September 2027', '2027']);
+  for (const s of N.surveys) assert.doesNotMatch(national(s), /NaN|undefined|null|Infinity/);
+});
+
+test('each survey has the same departments for every crime, but for one that could not send one of them, and last year had grown in all', () => {
+  for (const { through, crimes, whole } of N.surveys) {
+    assert.ok(crimes.rape[0] >= 40 && crimes.robbery[0] - crimes['aggravated assault'][0] <= 1 && whole.rape[0] >= crimes.rape[0], through);
+    assert.ok(crimes.rape[2] > crimes.rape[3], through);
+  }
+  for (const p of N.places) assert.ok(!p.moved || (p.moved[0] === 'rape' ? !p.crimes.rape[2] : Object.values(p.crimes).every((v) => !v[2])), `${p.name} is not compared where it counts something else`);
 });
