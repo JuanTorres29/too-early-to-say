@@ -85,7 +85,7 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 .ask-them { margin-top: 26px; max-width: 860px; padding-left: 28px; } .ask-them h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; } .ask-them p { max-width: 68ch; } .ask-them button { margin-top: 14px; }
 #answer { margin-top: 40px; scroll-margin-top: 24px; } .verdict { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.028em; line-height: 1.05; }
 .proof { margin-top: 24px; padding: 26px 28px 28px; background: var(--paper); border-radius: 4px; max-width: 860px; } .proof p { font: 500 25px/1.42 var(--print); text-wrap: pretty; } .proof p + p { margin-top: 18px; }
-.cut { color: var(--quiet); } .cut s { text-decoration: line-through var(--pencil) 2.5px; } .proof button { margin-top: 20px; }
+.proof .from { margin-top: 14px; font: 400 15px/1.5 var(--sans); color: var(--quiet); } .cut { color: var(--quiet); } .cut s { text-decoration: line-through var(--pencil) 2.5px; } .proof button { margin-top: 20px; }
 .why { margin-top: 26px; display: grid; gap: 2px; } #answer .scroll { max-width: 860px; } .error { color: var(--pencil); font-weight: 600; margin-top: 16px; }
 
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 56px; margin-top: 36px; list-style: none; } .rules p { margin-top: 8px; }
@@ -230,7 +230,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 <section><div class="wrap">
   <h2>Before you print a rise or a fall</h2>
   <ul class="rules">
-    <li><h3>Ask how they count</h3><p>Open data usually sorts cases by the day they happened, and so does the Chicago report. Many departments count by the day of the report instead. Those numbers move less, but they move: in New York, <a href="https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/">all 95 monthly totals from 2018 to 2025</a> were later revised up, by 2.7% on average, as cases were reclassified.</p></li>
+    <li><h3>Ask how they count</h3><p>Open data usually sorts cases by the day they happened, and so does the Chicago report. Many departments count by the day of the report instead. Those numbers move less, but they move: in New York, <a href="https://www.vitalcitynyc.org/real-crime-numbers-nyc-nypd/">all 95 monthly totals from January 2018 to November 2025</a> were later revised up, by 2.7% on average, as cases were reclassified.</p></li>
     <li><h3>Compare with last year as it stood then</h3><p>Put this year as it stands today beside last year as it stood a year ago. The press release of a year ago has that number. If nobody saved it, the date of each report lets you rebuild it. In July 2024, Oakland’s weekly report had crime down 33%. Beside the report of a year before it was down 26%, and <a href="https://governing.com/management-and-administration/oakland-overstates-reductions-in-crime-due-to-faulty-data">the San Francisco Chronicle</a> thought that the real fall could be 20% or less.</p></li>
     <li><h3>Write the day of the reading</h3><p>“As of January 15” costs four words, and it keeps the sentence true when the count grows.</p></li>
     <li><h3>Do not wait it out</h3><p>A year later, the usual comparison for rape was still 2.2 points too low on average, and only 13 of 53 were within one point. The year before keeps its head start.</p></li>
@@ -247,6 +247,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
     <p>Not every city can be read this way. Some erase their data and load them again every day, so the day a row came in says nothing. Others only publish the day of the report, or leave out sexual crimes.</p>
     <p>Rape is each city's own category. Los Angeles stops in 2023, before the police changed their system, and its fraud is identity theft. New York is compared up to 2024, because its file ends in 2025. New York's law widened the definition of rape in September 2024, so part of that year's rise is the law.</p>
     <p>The comparison with last year as it stood then is not perfect. It misses when people start to report sooner or later than before: in New York it gave 14.4% for 2022, and the data now say 7.9%.</p>
+    <p>The sentences and the questions are fixed forms, filled with counts that were published. The same numbers always give the same words, and the two reports are one click away.</p>
     <p>Insurers have worked this way for decades: they do not close a year without adding the accidents that already happened and that nobody has reported yet.</p>
     <p>The code, the counts and the tests are <a href="https://github.com/JuanTorres29/too-early-to-say">on GitHub</a>, free to use.</p>
   </div>
