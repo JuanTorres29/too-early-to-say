@@ -5,10 +5,10 @@ after the year is over. Every January the year that just ended is compared with 
 had twelve more months to fill up, and it looks better than it was.
 
 **[Watch a headline change its mind](https://juantorres29.github.io/too-early-to-say/)**, and then
-[check your own number](https://juantorres29.github.io/too-early-to-say/#check). Type two or three numbers from the
-report of any police department, or paste the link of a city that publishes its data on Socrata or ArcGIS. The page
-tells you whether this year can be compared yet, gives you words that will still be true next year, and writes the
-question for the department.
+[check the number of your police](https://juantorres29.github.io/too-early-to-say/#check). Look up one of 550 departments,
+type two or three numbers from the report of any other, or paste the link of a city that publishes its data on Socrata
+or ArcGIS. The page tells you whether this year can be compared yet, gives you words that will still be true next year,
+and writes the question for the department.
 
 [![Rapes in New York fell 7.2% in 2017, read in January 2018. Read now, they rose 2.4%.](docs/card.png)](https://juantorres29.github.io/too-early-to-say/)
 
@@ -86,6 +86,41 @@ by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 
 The counts of each department are in [`data/survey.csv`](data/survey.csv), the link of each survey in
 [`data/survey_reports.csv`](data/survey_reports.csv) and each comparison in [`results/survey.csv`](results/survey.csv).
 Every Monday the page of the association is read, and a new survey is added on its own.
+
+## The newer the months, the better they look
+
+The [Crime Index](https://crimeindex.org/) of AH Datalytics puts together every month what more than 500 departments
+have counted. It says that its last months are preliminary, and it keeps every old release. We read the 29 of them, from
+June 2024 to October 2026, so each one can stand beside the one of a year before, and we can see how it ended:
+
+| The release of | Departments | Rape, as published | Rape, beside the release of a year before | The same months, in the release of October 2026 |
+| --- | ---: | ---: | ---: | ---: |
+| January to October 2026 | 440 | -0.3% | +2.9% | |
+| January to July 2026 | 442 | -3.8% | +1.4% | 0.0% |
+| January to April 2026 | 272 | -7.4% | -0.2% | -0.8% |
+| January 2026 | 207 | -15.9% | -2.2% | -0.3% |
+| 2025 | 255 | -5.1% | -2.2% | -2.9% |
+| January to June 2025 | 214 | -3.2% | +5.2% | +1.4% |
+
+The newer the months, the more the count of last year has grown since: 16% with only January in, 7.8% to April, 5.4% to
+July and 3.2% to October. In the 16 releases before the last one, the published change was always lower than what the last
+one says of the same months, and 5.2 points away from it, on average. Beside the release of a year before, it was 1.4 points
+away. For robberies they were 0.5 and 0.7: both ways are good.
+
+- Only the departments that counted the same thing both times are in the table, with the limits of the survey. Here they
+  need 50 cases, because there are small towns, and a handful of cases says nothing.
+- The index stops reading a year again around March of the next one. What it says of 2025 and of 2024 is what it had in
+  the next March, so those two years stand at the same age, and what it says of 2026 can still move. In some departments,
+  as in San Diego, last year was not read again, and the change that the index publishes is already the fair one.
+- In a new release, the count of this year can be missing cases too, or have only a part. The page shows only the
+  departments that are in one of the last two releases, because one that left before did it for a reason.
+- In old files some departments come twice. If the two rows are not the same, neither is used.
+
+Source: Crime Index, AH Datalytics, and the departments, the state programs and the FBI, which gave it the counts. Its whole
+files are [on its page](https://crimeindex.org/download). Here there are only totals of each department, from January to the
+month of each release, in [`data/index.csv`](data/index.csv), and the rapes and robberies of each month in the last one, in
+[`data/index_today.csv`](data/index_today.csv). The link of each release is in
+[`data/index_releases.csv`](data/index_releases.csv), and each comparison in [`results/index.csv`](results/index.csv).
 
 ## It is not one city, and it is not every crime
 
@@ -169,26 +204,28 @@ each number ended.
 
 Many departments give no open data, only a report that replaces the one of last week. The count of last year that
 it prints has had twelve more months to grow, and the report does not say so. The number to compare with is in the
-report of a year ago, if somebody kept it. We found 2,272 old reports of 17 departments, on their own sites and
+report of a year ago, if somebody kept it. We found 2,280 old reports of 17 departments, on their own sites and
 in the Internet Archive, and put each one beside the one of a year later. This is the last comparison of each
-department in each year:
+department in each year, as of December 30, 2026:
 
 | | Comparisons | The count of last year had grown | By how much, on average | Change, as printed | Change from what it printed then | Pointed the wrong way |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Rape | 46 | 42 | +5.8% | -7.7% | -2.6% | 5 |
-| Aggravated assault | 49 | 44 | +1.5% | -2.1% | -0.6% | 3 |
+| Rape | 47 | 43 | +5.9% | -7.7% | -2.6% | 6 |
+| Aggravated assault | 50 | 45 | +1.5% | -2.2% | -0.7% | 3 |
 | Burglary | 43 | 38 | +1.4% | -8.2% | -7.0% | 2 |
-| Robbery | 49 | 38 | +0.6% | -8.7% | -8.2% | 0 |
-| All in the report | 35 | 29 | +1.4% | -5.4% | -4.2% | 2 |
+| Robbery | 50 | 38 | +0.6% | -8.8% | -8.4% | 0 |
+| All in the report | 36 | 30 | +1.4% | -5.5% | -4.3% | 2 |
 
 The count of rapes is the one that moves. The count of robberies hardly does, so its printed change can be trusted.
 
 On December 19, 2026, the Los Angeles police printed that rapes were down 4.7%, with 1,264 since January 1. Their
 own reports of a year earlier had about 1,199 for the same dates, so they were up 5.4%.
 [The page](https://juantorres29.github.io/too-early-to-say/#report) does the same for each department, with the newest
-report that has another one to stand beside. Those with no report of a year ago go with what they send to
-[the national survey](#the-national-numbers-do-it-too), so there are 69 in all. A link can open one city and one crime, as in
-[Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report).
+report that has another one to stand beside, and also with what it sends to
+[the national survey](#the-national-numbers-do-it-too) and with what [the Crime Index](#the-newer-the-months-the-better-they-look)
+has of it. On December 30, 2026, it had 557 departments, in 46 states and Washington, D.C., and 529 of them could be compared.
+A link can open one city and one crime, as in [Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report). If two
+states have that name, add `&state=OR`, and to ask for the Crime Index, `&from=index`.
 
 It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
 10 reports that we could compare, from 2022 to 2026, the total is the same as in the report of a year
@@ -221,14 +258,16 @@ Every Monday the newest report of 12 of them is read and its counts are added to
 
 ## The numbers of any report
 
-Most departments are not in those tables, and many towns have so few cases that no percentage means anything. The first
+Most departments are not in those tables, and many towns have so few cases that no percentage means anything. The second
 box of the page is for them. It takes this year's count, last year's count in the same report and, if somebody kept it,
 last year's count in the report of a year ago.
 
 - With the three, it gives the words that can be printed. They say what the report says, and what the count of a year ago
   says instead.
-- With two, it looks at the old reports of the table above. A drop of 5% in rapes would be gone in about half of those
-  comparisons, and one of 20% in none. It says so, and it writes the request for the report that is missing.
+- With two, it looks at how much that count has grown before. For rape, robbery, aggravated assault and murder it takes what
+  the departments of the national survey had sent for the same part of the year, and for the rest, the old reports of the
+  table above. At the end of March, a drop of 5% in rapes would be gone in 44% of those comparisons, and one of 20% in 10%. At
+  the end of the year it is 36% and 4%. It says so, and it writes the request for the report that is missing.
 - With fewer than 50 cases, it gives both counts and no percentage.
 
 When chance alone can move counts of that size by more than the change, it says so and leaves the percentage out. And it
@@ -306,6 +345,8 @@ python -m study.printed                     # the printed reports: results/print
 python -m study.printed fetch               # adds the newest report of each department to data/printed.csv
 python -m study.survey                      # the national survey: results/survey.csv and docs/survey.json
 python -m study.survey fetch                # adds a new national survey to data/survey.csv, if there is one
+python -m study.crime_index                 # the Crime Index: results/index.csv and docs/index.json
+python -m study.crime_index fetch           # adds the new releases of the index to data/index.csv, if there are any
 node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json
@@ -314,7 +355,7 @@ python -m http.server --directory docs      # the page
 ```
 
 It needs Python 3.11 or later and Node 18 or later, with nothing else for the study. `python -m study.download` reads the
-portals again. `python -m study.reports`, which reads the weekly PDFs of Chicago, and the two `fetch` need `pdfplumber`.
+portals again. `python -m study.reports`, which reads the weekly PDFs of Chicago, and the first two `fetch` need `pdfplumber`.
 
 The code is under the [MIT license](LICENSE). The counts come from public data, and each city sets its terms.
 The fonts are Libre Franklin and Newsreader, under the SIL Open Font License.

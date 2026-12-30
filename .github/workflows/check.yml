@@ -29,7 +29,8 @@ jobs:
           python -m study.page
           python -m study.printed
           python -m study.survey
-          git diff --exit-code results docs/data.json docs/printed.json docs/survey.json
+          python -m study.crime_index
+          git diff --exit-code results docs/data.json docs/printed.json docs/survey.json docs/index.json
 
       - name: The study against a made-up city, and the words against the results
         run: pip install pytest==9.2.0 && python -m pytest -q tests

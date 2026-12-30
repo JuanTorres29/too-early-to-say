@@ -1,0 +1,710 @@
+id,name,state,source
+AL0010200,Birmingham,AL,FBI
+AL0011200,Hoover,AL,department
+AL0020100,Mobile,AL,FBI
+AR0040100,Bentonville,AR,FBI
+AR0160100,Jonesboro,AR,FBI
+AR0230100,Conway,AR,FBI
+AR0600200,Little Rock,AR,department
+AR0600300,North Little Rock,AR,FBI
+AR0660100,Fort Smith,AR,FBI
+AR0720100,Fayetteville,AR,FBI
+AZ0030100,Flagstaff,AZ,state
+AZ0070100,Avondale,AZ,state
+AZ0070300,Buckeye,AZ,state
+AZ0070500,Chandler,AZ,state
+AZ0071100,Gilbert,AZ,state
+AZ0071300,Glendale,AZ,state
+AZ0071500,Goodyear,AZ,state
+AZ0071700,Mesa,AZ,state
+AZ0072100,Peoria,AZ,state
+AZ0072300,Phoenix,AZ,department
+AZ0072500,Scottsdale,AZ,state
+AZ0072700,Surprise,AZ,state
+AZ0072900,Tempe,AZ,state
+AZ0080400,Lake Havasu City,AZ,state
+AZ0100000,Pima County,AZ,state
+AZ0100300,Tucson,AZ,department
+AZ0100900,Marana,AZ,state
+AZ0110000,Pinal County,AZ,state
+AZ0110100,Casa Grande,AZ,state
+AZ0111700,Maricopa,AZ,state
+AZ0130000,Yavapai County,AZ,state
+AZ0131100,Prescott Valley,AZ,state
+AZ0140500,Yuma,AZ,state
+CA0010000,Alameda County,CA,FBI
+CA0010100,Alameda,CA,FBI
+CA0010300,Berkeley,CA,FBI
+CA0010500,Fremont,CA,department
+CA0010600,Hayward,CA,FBI
+CA0010700,Livermore,CA,FBI
+CA0011100,Pleasanton,CA,FBI
+CA0040200,Chico,CA,FBI
+CA0070100,Antioch,CA,department
+CA0070200,Brentwood,CA,FBI
+CA0070400,Concord,CA,department
+CA0071000,Richmond,CA,department
+CA0071200,Walnut Creek,CA,FBI
+CA0090000,El Dorado County,CA,FBI
+CA0100100,Clovis,CA,FBI
+CA0100500,Fresno,CA,FBI
+CA0150200,Bakersfield,CA,department
+CA0190000,Los Angeles County,CA,department
+CA0190100,Alhambra,CA,department
+CA0190200,Arcadia,CA,FBI
+CA0190600,Baldwin Park,CA,FBI
+CA0191200,Burbank,CA,FBI
+CA0192200,El Monte,CA,FBI
+CA0192400,Gardena,CA,FBI
+CA0192500,Glendale,CA,department
+CA0194100,Long Beach,CA,department
+CA0194200,Los Angeles,CA,FBI
+CA0194800,Monterey Park,CA,FBI
+CA0195300,Pasadena,CA,FBI
+CA0195500,Pomona,CA,FBI
+CA0195600,Redondo Beach,CA,FBI
+CA0196500,Santa Monica,CA,department
+CA0197200,Torrance,CA,FBI
+CA0197500,West Covina,CA,FBI
+CA0200200,Madera,CA,FBI
+CA0210600,Novato,CA,FBI
+CA0210900,San Rafael,CA,FBI
+CA0240600,Merced,CA,FBI
+CA0270000,Monterey County,CA,FBI
+CA0280200,Napa,CA,FBI
+CA0300100,Anaheim,CA,FBI
+CA0300300,Buena Park,CA,FBI
+CA0300700,Fountain Valley,CA,FBI
+CA0300800,Fullerton,CA,FBI
+CA0301400,Newport Beach,CA,FBI
+CA0302200,Tustin,CA,FBI
+CA0302400,Westminster,CA,department
+CA0302500,Yorba Linda,CA,FBI
+CA0302600,Irvine,CA,FBI
+CA030350X,Mission Viejo,CA,FBI
+CA030390X,Laguna Niguel,CA,FBI
+CA030490X,Aliso Viejo,CA,FBI
+CA0310000,Placer County,CA,FBI
+CA0310300,Lincoln,CA,FBI
+CA0310400,Rocklin,CA,FBI
+CA0310500,Roseville,CA,FBI
+CA0330200,Beaumont,CA,FBI
+CA0331300,Riverside,CA,FBI
+CA0331500,Corona,CA,FBI
+CA0334200,Murrieta,CA,department
+CA0340000,Sacramento County,CA,FBI
+CA0340100,Folsom,CA,FBI
+CA0340400,Sacramento,CA,department
+CA0340H00,Elk Grove,CA,FBI
+CA0349600,Citrus Heights,CA,FBI
+CA0360200,Chino,CA,FBI
+CA0360400,Fontana,CA,department
+CA0360800,Redlands,CA,department
+CA0361000,San Bernardino,CA,department
+CA0370000,San Diego County,CA,department
+CA0370100,Carlsbad,CA,department
+CA0370200,Chula Vista,CA,department
+CA0370500,El Cajon,CA,department
+CA0370600,Escondido,CA,department
+CA0370800,La Mesa,CA,department
+CA0370900,National City,CA,department
+CA0371000,Oceanside,CA,department
+CA0371100,San Diego,CA,department
+CA0380100,San Francisco,CA,department
+CA0390300,Manteca,CA,department
+CA0390500,Stockton,CA,department
+CA0390600,Tracy,CA,department
+CA0410000,San Mateo County,CA,FBI
+CA0410600,Daly City,CA,FBI
+CA0411300,Redwood City,CA,FBI
+CA0411600,San Mateo,CA,FBI
+CA0411700,South San Francisco,CA,FBI
+CA0420400,Santa Maria,CA,FBI
+CA0430400,Gilroy,CA,FBI
+CA0430800,Milpitas,CA,department
+CA0431100,Mountain View,CA,FBI
+CA0431200,Palo Alto,CA,FBI
+CA0431300,San Jose,CA,FBI
+CA0431400,Santa Clara,CA,FBI
+CA0431600,Sunnyvale,CA,FBI
+CA0440000,Santa Cruz County,CA,FBI
+CA0440200,Santa Cruz,CA,FBI
+CA0480300,Fairfield,CA,FBI
+CA0480600,Vacaville,CA,FBI
+CA0480700,Vallejo,CA,department
+CA0490000,Sonoma County,CA,department
+CA0490500,Santa Rosa,CA,FBI
+CA0490800,Petaluma,CA,FBI
+CA0540000,Tulare County,CA,FBI
+CA0540500,Porterville,CA,FBI
+CA0540600,Tulare,CA,FBI
+CA0540700,Visalia,CA,FBI
+CA0560100,Camarillo,CA,FBI
+CA0560400,Oxnard,CA,FBI
+CA0560700,Thousand Oaks,CA,FBI
+CA0560800,Ventura,CA,FBI
+CA0560900,Simi Valley,CA,FBI
+CA0570100,Davis,CA,FBI
+CO0010000,Adams County,CO,state
+CO0010100,Aurora,CO,state
+CO0010300,Commerce City,CO,state
+CO0010400,Thornton,CO,state
+CO0010500,Westminster,CO,state
+CO0030000,Arapahoe County,CO,state
+CO0031100,Centennial,CO,state
+CO0070100,Boulder,CO,state
+CO0070400,Longmont,CO,state
+CO0180000,Douglas County,CO,state
+CO0180100,Castle Rock,CO,state
+CO0180500,Parker,CO,state
+CO0210000,El Paso County,CO,state
+CO0210100,Colorado Springs,CO,state
+CO0300000,Jefferson County,CO,state
+CO0300100,Arvada,CO,state
+CO0300400,Lakewood,CO,state
+CO0350300,Fort Collins,CO,state
+CO0350400,Loveland,CO,state
+CO0390100,Grand Junction,CO,state
+CO0510100,Pueblo,CO,state
+CO0620200,Greeley,CO,state
+CO0640100,Broomfield,CO,state
+CODPD0000,Denver,CO,state
+CT0001500,Bridgeport,CT,state
+CT0001700,Bristol,CT,state
+CT0003400,Danbury,CT,state
+CT0004300,East Hartford,CT,state
+CT0005100,Fairfield,CT,state
+CT0005700,Greenwich,CT,state
+CT0006200,Hamden,CT,state
+CT0006400,Hartford,CT,state
+CT0007700,Manchester,CT,state
+CT0008000,Meriden,CT,state
+CT0008400,Milford,CT,state
+CT0008900,New Britain,CT,state
+CT0009300,New Haven,CT,state
+CT0010300,Norwalk,CT,state
+CT0013500,Stamford,CT,state
+CT0013800,Stratford,CT,state
+CT0015100,Waterbury,CT,state
+CT0015500,West Hartford,CT,state
+CT0015600,West Haven,CT,state
+DCMPD0000,Washington,DC,department
+FL0130600,Miami,FL,department
+FL0130700,Miami Beach,FL,department
+FL0160000,Jacksonville,FL,FBI
+FL0560200,Port St. Lucie,FL,department
+FL0580000,Sarasota County,FL,department
+GA0330300,Marietta,GA,FBI
+GA0447100,Dunwoody,GA,department
+GA0447200,Brookhaven,GA,FBI
+GA0470100,Albany,GA,department
+GA0580000,Forsyth County,GA,FBI
+GA0600400,Alpharetta,GA,FBI
+GA0600500,Roswell,GA,FBI
+GA0605800,Johns Creek,GA,FBI
+GA0690000,Hall County,GA,FBI
+GA0750500,Henry County,GA,FBI
+GA0760200,Warner Robins,GA,FBI
+GA1100000,Paulding County,GA,FBI
+GAAPD0000,Atlanta,GA,department
+HI0020000,Honolulu,HI,department
+IA0070300,Waterloo,IA,FBI
+IA0310100,Dubuque,IA,FBI
+IA0520200,Iowa City,IA,FBI
+IA0570100,Cedar Rapids,IA,FBI
+IA0770100,Ankeny,IA,FBI
+IA0770300,Des Moines,IA,FBI
+IA0770500,West Des Moines,IA,FBI
+IA0780100,Council Bluffs,IA,FBI
+IA0820200,Davenport,IA,FBI
+IA0850100,Ames,IA,FBI
+IA0970100,Sioux City,IA,FBI
+ID0010000,Ada County,ID,state
+ID0010100,Boise,ID,state
+ID0010300,Meridian,ID,state
+ID0030200,Pocatello,ID,state
+ID0100200,Idaho Falls,ID,state
+ID0140100,Caldwell,ID,state
+ID0140200,Nampa,ID,state
+ID0280100,Coeur d'Alene,ID,state
+ID0420200,Twin Falls,ID,state
+IL0100100,Champaign,IL,state
+IL0160200,Arlington Heights,IL,state
+IL0162100,Cicero,IL,state
+IL0162500,Des Plaines,IL,state
+IL0162A00,Schaumburg,IL,state
+IL0163200,Evanston,IL,state
+IL0164A00,Skokie,IL,state
+IL0165M00,Tinley Park,IL,state
+IL0167200,Mount Prospect,IL,state
+IL0168000,Oak Lawn,IL,state
+IL0168400,Palatine,IL,state
+IL0570200,Normal,IL,state
+IL0580200,Decatur,IL,state
+IL0840200,Springfield,IL,state
+IL0990000,Will County,IL,state
+IL0990200,Bolingbrook,IL,state
+IL1010400,Rockford,IL,state
+ILCPD0000,Chicago,IL,department
+IN0020100,Fort Wayne,IN,department
+IN0180100,Muncie,IN,FBI
+IN0200100,Elkhart,IN,FBI
+IN0290100,Carmel,IN,FBI
+IN0290200,Noblesville,IN,FBI
+IN0290400,Westfield,IN,FBI
+IN0290700,Fishers,IN,FBI
+IN0340100,Kokomo,IN,FBI
+IN0410300,Greenwood,IN,FBI
+IN0480200,Anderson,IN,FBI
+IN0710000,St. Joseph County,IN,FBI
+IN0710200,South Bend,IN,department
+IN0820100,Evansville,IN,FBI
+INIPD0000,Indianapolis,IN,department
+KS0460900,Shawnee,KS,FBI
+KS0461000,Lenexa,KS,FBI
+KY0080000,Boone County,KY,FBI
+KY0300100,Owensboro,KY,FBI
+KY0340200,Lexington,KY,FBI
+KY0568000,Louisville,KY,department
+KY1140100,Bowling Green,KY,FBI
+LA0080100,Bossier City,LA,FBI
+LA0090100,Shreveport,LA,FBI
+LA0100200,Lake Charles,LA,FBI
+LA0170000,East Baton Rouge Parish,LA,department
+LA0170200,Baton Rouge,LA,department
+LA0260000,Jefferson Parish,LA,department
+LA0280300,Lafayette,LA,FBI
+LA0320000,Livingston Parish,LA,FBI
+LANPD0000,New Orleans,LA,department
+MA0022200,Pittsfield,MA,department
+MA0030800,Fall River,MA,state
+MA0031100,New Bedford,MA,state
+MA0031900,Taunton,MA,state
+MA0051100,Haverhill,MA,state
+MA0051300,Lawrence,MA,state
+MA0051400,Lynn,MA,state
+MA0051900,Methuen,MA,state
+MA0052500,Peabody,MA,state
+MA0070500,Chicopee,MA,state
+MA0071800,Springfield,MA,state
+MA0091100,Cambridge,MA,state
+MA0091700,Everett,MA,state
+MA0091800,Framingham,MA,state
+MA0092700,Malden,MA,state
+MA0093000,Medford,MA,state
+MA0093300,Newton,MA,state
+MA0093900,Somerville,MA,state
+MA0094700,Waltham,MA,state
+MA0110400,Brookline,MA,state
+MA0112000,Quincy,MA,state
+MA0112700,Weymouth,MA,state
+MA0120300,Brockton,MA,state
+MA0122000,Plymouth,MA,state
+MA0130100,Boston,MA,state
+MA0130400,Revere,MA,state
+MD0030100,Baltimore County,MD,department
+MD0140100,Howard County,MD,department
+MD0160400,Montgomery County,MD,department
+MD0172100,Prince George's County,MD,department
+MD0174100,Bowie,MD,FBI
+MD0190000,St. Mary's County,MD,FBI
+MD0220000,Washington County,MD,department
+MDBPD0000,Baltimore,MD,department
+MI1323700,Battle Creek,MI,FBI
+MI2539800,,MI,
+MI3351900,Lansing,MI,state
+MI3913900,Kalamazoo County,MI,state
+MI3949900,Kalamazoo,MI,state
+MI4114100,Kent County,MI,state
+MI4143600,Grand Rapids,MI,FBI
+MI4183400,Wyoming,MI,FBI
+MI4185000,Kentwood,MI,state
+MI4714700,Livingston County,MI,FBI
+MI5015000,Macomb County,MI,state
+MI5072200,St. Clair Shores,MI,FBI
+MI5074000,Shelby Township,MI,FBI
+MI5076500,Sterling Heights,MI,FBI
+MI5080600,Warren,MI,FBI
+MI5084900,Clinton Township,MI,state
+MI631910X,Rochester Hills,MI,FBI
+MI6338900,Farmington Hills,MI,FBI
+MI6362700,Novi,MI,FBI
+MI6367300,Pontiac,MI,FBI
+MI6370200,,MI,
+MI6371400,Royal Oak,MI,FBI
+MI6375100,Southfield,MI,FBI
+MI6378400,Troy,MI,FBI
+MI6380800,Waterford Township,MI,FBI
+MI6381500,West Bloomfield Township,MI,FBI
+MI8118100,Washtenaw County,MI,state
+MI8121800,Ann Arbor,MI,FBI
+MI8234300,Dearborn,MI,FBI
+MI8234400,Dearborn Heights,MI,FBI
+MI8234900,Detroit,MI,department
+MI8253800,Livonia,MI,FBI
+MI8277500,Taylor,MI,FBI
+MI8281700,Westland,MI,FBI
+MI8290800,Canton Township,MI,FBI
+MN0020200,Blaine,MN,state
+MN0020500,Coon Rapids,MN,state
+MN0190100,Burnsville,MN,state
+MN0190800,Eagan,MN,state
+MN0191000,Apple Valley,MN,state
+MN0191100,Lakeville,MN,state
+MN0270100,Bloomington,MN,state
+MN0270300,Brooklyn Park,MN,state
+MN0270600,Edina,MN,state
+MN0271100,Minneapolis,MN,state
+MN0271200,Minnetonka,MN,state
+MN0271700,Plymouth,MN,state
+MN0272600,Eden Prairie,MN,state
+MN0272700,Maple Grove,MN,state
+MN0550100,Rochester,MN,state
+MN0620900,St. Paul,MN,state
+MN0690600,Duluth,MN,state
+MN0730400,St. Cloud,MN,state
+MN0821100,Woodbury,MN,state
+MN0860000,Wright County,MN,state
+MO0100200,Columbia,MO,state
+MO0110100,St. Joseph,MO,state
+MO0390300,Springfield,MO,state
+MO0480100,Blue Springs,MO,state
+MO0480600,Independence,MO,state
+MO0480800,Lee's Summit,MO,state
+MO0490700,Joplin,MO,state
+MO0500000,Jefferson County,MO,state
+MO0920100,O'Fallon,MO,state
+MO0920300,St. Charles,MO,state
+MO0920400,St. Peters,MO,state
+MO0922400,St. Charles County,MO,state
+MO0950000,St. Louis County,MO,state
+MO0953000,Florissant,MO,state
+MOKPD0000,Kansas City,MO,state
+MOSPD0000,St. Louis,MO,state
+MS0170100,Southaven,MS,state
+MT0070100,Great Falls,MT,FBI
+MT0160100,Bozeman,MT,FBI
+MT0320100,Missoula,MT,FBI
+MT0560100,Billings,MT,FBI
+NB0280000,Douglas County,NE,state
+NB0280200,Omaha,NE,department
+NB0400100,Grand Island,NE,state
+NB0550100,Lincoln,NE,state
+NB0770000,Sarpy County,NE,state
+NB0770100,Bellevue,NE,state
+NC0010100,Burlington,NC,state
+NC0110000,Buncombe County,NC,state
+NC0110100,Asheville,NC,state
+NC0130100,Concord,NC,state
+NC0130200,Kannapolis,NC,state
+NC0260100,Fayetteville,NC,state
+NC0320100,Durham,NC,state
+NC0330100,Rocky Mount,NC,state
+NC0340000,Forsyth County,NC,state
+NC0340200,Winston-Salem,NC,state
+NC0360600,Gastonia,NC,state
+NC0410000,Guilford County,NC,state
+NC0410200,Greensboro,NC,state
+NC0410300,High Point,NC,state
+NC0490000,Iredell County,NC,state
+NC0490100,Mooresville,NC,state
+NC0510000,Johnston County,NC,state
+NC0600100,Charlotte-Mecklenburg,NC,state
+NC0600600,Huntersville,NC,state
+NC0650000,New Hanover County,NC,state
+NC0650200,Wilmington,NC,state
+NC0670000,Onslow County,NC,state
+NC0680100,Chapel Hill,NC,state
+NC0740300,Greenville,NC,state
+NC0900000,Union County,NC,state
+NC0920000,Wake County,NC,state
+NC0920100,Raleigh,NC,state
+NC0920200,Apex,NC,state
+NC0920300,Cary,NC,state
+NC0920700,Wake Forest,NC,state
+ND0080100,Bismarck,ND,state
+ND0090200,Fargo,ND,state
+ND0180100,Grand Forks,ND,state
+NH0063400,Manchester,NH,department
+NH0064600,Nashua,NH,state
+NJ0011200,Hamilton Township,NJ,FBI
+NJ0041200,Cherry Hill Township,NJ,FBI
+NJ0070200,Bloomfield,NJ,FBI
+NJ0090500,Hoboken,NJ,FBI
+NJ0090600,Jersey City,NJ,FBI
+NJ0090800,North Bergen Township,NJ,department
+NJ0091200,West New York,NJ,FBI
+NJ0110300,,NJ,
+NJ0160200,Clifton,NJ,FBI
+NJ0160800,Paterson,NJ,FBI
+NJ0161400,Wayne Township,NJ,FBI
+NJ0200400,Elizabeth,NJ,FBI
+NJNPD0000,Newark,NJ,FBI
+NM0010100,Albuquerque,NM,department
+NM0260100,Santa Fe,NM,department
+NV0020100,Las Vegas,NV,department
+NV0020200,North Las Vegas,NV,state
+NV0020300,Henderson,NV,state
+NV0160000,Washoe County,NV,state
+NV0160100,Reno,NV,state
+NV0160200,Sparks,NV,state
+NY0010100,Albany,NY,FBI
+NY0015300,Colonie Town,NY,FBI
+NY0140100,Buffalo,NY,department
+NY0270100,Rochester,NY,department
+NY0290600,Hempstead Village,NY,FBI
+NY0303000,New York,NY,department
+NY0320200,Utica,NY,FBI
+NY0450000,Saratoga County,NY,FBI
+NY0460100,Schenectady,NY,FBI
+NY0590300,Mount Vernon,NY,FBI
+NY0590400,New Rochelle,NY,FBI
+OH0090200,Hamilton,OH,state
+OH0090300,Middletown,OH,state
+OH0091500,West Chester Township,OH,state
+OH0120200,Springfield,OH,state
+OH0181800,Euclid,OH,state
+OH0182600,Lakewood,OH,state
+OH0184200,Parma,OH,state
+OH0210000,Delaware County,OH,state
+OH0250300,Dublin,OH,state
+OH0310000,Hamilton County,OH,state
+OH0314200,Colerain Township,OH,state
+OH0314400,Green Township,OH,state
+OH0450100,Newark,OH,state
+OH0470400,Elyria,OH,state
+OH0470500,Lorain,OH,state
+OH0480700,Toledo,OH,state
+OH0500900,Youngstown,OH,state
+OH0570200,Dayton,OH,state
+OH0760000,Stark County,OH,state
+OH0760400,Canton,OH,state
+OH0770100,Akron,OH,state
+OH0830000,Warren County,OH,state
+OHCIP0000,Cincinnati,OH,state
+OHCLP0000,Cleveland,OH,state
+OHCOP0000,Columbus,OH,state
+OK0140100,Moore,OK,FBI
+OK0140200,Norman,OK,department
+OK0240100,Enid,OK,FBI
+OK0550300,Edmond,OK,FBI
+OK0550400,Midwest City,OK,FBI
+OK0550600,Oklahoma City,OK,FBI
+OK0720100,Broken Arrow,OK,FBI
+OK0720500,Tulsa,OK,FBI
+OR0020100,Corvallis,OR,state
+OR0030000,Clackamas County,OR,state
+OR0090100,Bend,OR,state
+OR0150400,Medford,OR,state
+OR0200200,Eugene,OR,state
+OR0200600,Springfield,OR,state
+OR0220100,Albany,OR,state
+OR0240200,Salem,OR,state
+OR0260100,Gresham,OR,state
+OR0260200,Portland,OR,department
+OR0340000,Washington County,OR,state
+OR0340100,Beaverton,OR,state
+OR0340300,Hillsboro,OR,state
+OR0340400,Tigard,OR,state
+PA0061400,Reading,PA,state
+PA0090100,Bensalem Township,PA,state
+PA0140300,State College,PA,state
+PA0220200,Harrisburg,PA,state
+PA0220400,Lower Paxton Township,PA,state
+PA0231400,Haverford Township,PA,state
+PA0233700,Upper Darby Township,PA,state
+PA0250200,Erie,PA,state
+PA0250300,Millcreek Township,PA,state
+PA0350400,Scranton,PA,state
+PA0360500,Lancaster,PA,state
+PA0390100,Allentown,PA,state
+PA0460100,Abington Township,PA,state
+PA0461400,Lower Merion Township,PA,state
+PA0480300,Bethlehem,PA,state
+PAPEP0000,Philadelphia,PA,state
+PAPPD0000,Pittsburgh,PA,department
+RI0020300,Warwick,RI,state
+RI0040200,Cranston,RI,state
+RI0040800,Pawtucket,RI,state
+RI0040900,Providence,RI,state
+SC0020000,Aiken County,SC,FBI
+SC0040000,Anderson County,SC,FBI
+SC0070000,Beaufort County,SC,FBI
+SC0080000,Berkeley County,SC,FBI
+SC0100100,Charleston,SC,FBI
+SC0100300,Mount Pleasant,SC,FBI
+SC0100800,North Charleston,SC,FBI
+SC0230000,Greenville County,SC,FBI
+SC0230200,Greenville,SC,FBI
+SC0260400,Horry County,SC,FBI
+SC0290000,Lancaster County,SC,FBI
+SC0320000,Lexington County,SC,FBI
+SC0460300,Rock Hill,SC,FBI
+SD0490200,Sioux Falls,SD,state
+SD0510100,Rapid City,SD,state
+TN0190100,Nashville,TN,FBI
+TN0330000,Hamilton County,TN,state
+TN0330100,Chattanooga,TN,FBI
+TN0470000,Knox County,TN,state
+TN0470100,Knoxville,TN,FBI
+TN0570100,Jackson,TN,FBI
+TN0600300,Spring Hill,TN,FBI
+TN0630100,Clarksville,TN,FBI
+TN0750000,Rutherford County,TN,state
+TN0750100,Murfreesboro,TN,FBI
+TN0750200,Smyrna,TN,FBI
+TN0790000,Shelby County,TN,state
+TN0790100,Collierville,TN,FBI
+TN0790600,Bartlett,TN,FBI
+TN0820200,Kingsport,TN,FBI
+TN0830400,Hendersonville,TN,FBI
+TN0900100,Johnson City,TN,FBI
+TN0940100,Franklin,TN,FBI
+TNMPD0000,Memphis,TN,FBI
+TX0140400,Killeen,TX,state
+TX0140700,Temple,TX,state
+TX0150000,Bexar County,TX,state
+TX0200000,Brazoria County,TX,state
+TX0201000,Pearland,TX,state
+TX0210200,College Station,TX,state
+TX0310000,Cameron County,TX,state
+TX0310100,Brownsville,TX,state
+TX0310300,Harlingen,TX,state
+TX0430000,Collin County,TX,state
+TX0430100,Allen,TX,state
+TX0430400,Frisco,TX,state
+TX0430500,McKinney,TX,state
+TX0430600,Plano,TX,state
+TX0430800,Wylie,TX,state
+TX0460000,Comal County,TX,state
+TX0460100,New Braunfels,TX,state
+TX0570400,Carrollton,TX,state
+TX0570800,DeSoto,TX,state
+TX0571100,Garland,TX,state
+TX0571200,Grand Prairie,TX,state
+TX0571500,Irving,TX,state
+TX0571800,Mesquite,TX,state
+TX0572000,Richardson,TX,state
+TX0573300,Rowlett,TX,state
+TX0610000,Denton County,TX,state
+TX0610200,Denton,TX,state
+TX0610600,Lewisville,TX,state
+TX0611200,Flower Mound,TX,state
+TX0611300,Little Elm,TX,state
+TX0680200,Odessa,TX,state
+TX0710000,El Paso County,TX,state
+TX0710200,El Paso,TX,state
+TX0790000,Fort Bend County,TX,state
+TX0790100,Missouri City,TX,state
+TX0790500,Sugar Land,TX,state
+TX0840400,Galveston,TX,state
+TX0840800,League City,TX,state
+TX0840900,Texas City,TX,state
+TX0920500,Longview,TX,state
+TX1010000,Harris County,TX,state
+TX1010100,Baytown,TX,state
+TX1011500,Pasadena,TX,state
+TX1050000,Hays County,TX,state
+TX1050100,San Marcos,TX,state
+TX1050700,Kyle,TX,state
+TX1080000,Hidalgo County,TX,state
+TX1080400,Edinburg,TX,state
+TX1080800,McAllen,TX,state
+TX1081000,Mission,TX,state
+TX1081100,Pharr,TX,state
+TX1230100,Beaumont,TX,state
+TX1230700,Port Arthur,TX,state
+TX1260200,Burleson,TX,state
+TX1290000,Kaufman County,TX,state
+TX1520200,Lubbock,TX,state
+TX1551200,Waco,TX,state
+TX1650100,Midland,TX,state
+TX1700000,Montgomery County,TX,state
+TX1700100,Conroe,TX,state
+TX1780200,Corpus Christi,TX,state
+TX1840000,Parker County,TX,state
+TX1880100,Amarillo,TX,state
+TX1990100,Rockwall,TX,state
+TX2120000,Smith County,TX,state
+TX2120400,Tyler,TX,state
+TX2200100,Arlington,TX,state
+TX2200900,Euless,TX,state
+TX2201200,Fort Worth,TX,state
+TX2201300,Grapevine,TX,state
+TX2202000,Mansfield,TX,state
+TX2202100,North Richland Hills,TX,state
+TX2210100,Abilene,TX,state
+TX2260100,San Angelo,TX,state
+TX2270000,Travis County,TX,state
+TX2270100,Austin,TX,state
+TX2270900,Pflugerville,TX,state
+TX2350100,Victoria,TX,state
+TX2400100,Laredo,TX,state
+TX2430500,Wichita Falls,TX,state
+TX2460000,Williamson County,TX,state
+TX2460200,Georgetown,TX,state
+TX2460500,Round Rock,TX,state
+TX2460900,Cedar Park,TX,state
+TX2461700,Leander,TX,state
+TXDPD0000,Dallas,TX,state
+TXHPD0000,Houston,TX,state
+TXSPD0000,San Antonio,TX,state
+UT0030100,Logan,UT,FBI
+UT0060300,Layton,UT,FBI
+UT0180300,Salt Lake City,UT,department
+UT0180500,Sandy,UT,FBI
+UT0180600,West Jordan,UT,FBI
+UT0181200,Draper,UT,FBI
+UT0181800,South Jordan,UT,FBI
+UT0182500,West Valley,UT,FBI
+UT0250300,Orem,UT,FBI
+UT0250600,Provo,UT,FBI
+UT0252200,Saratoga Springs,UT,FBI
+UT0270100,St. George,UT,state
+UT0290100,Ogden,UT,FBI
+VA0020300,Albemarle County,VA,state
+VA0070100,Arlington County,VA,state
+VA0210100,Chesterfield County,VA,state
+VA0290100,Fairfax County,VA,state
+VA0420000,Hanover County,VA,state
+VA0430100,Henrico County,VA,state
+VA0530000,Loudoun County,VA,state
+VA0750300,Prince William County,VA,state
+VA0880000,Spotsylvania County,VA,state
+VA0890000,Stafford County,VA,state
+VA0990000,Alexandria,VA,FBI
+VA1030000,Chesapeake,VA,FBI
+VA1110000,Hampton,VA,FBI
+VA1120000,Harrisonburg,VA,FBI
+VA1140000,Lynchburg,VA,FBI
+VA1160000,Newport News,VA,FBI
+VA1170000,Norfolk,VA,FBI
+VA1200000,Portsmouth,VA,FBI
+VA1220000,Richmond,VA,department
+VA1230000,Roanoke,VA,FBI
+VA1270000,Suffolk,VA,FBI
+VA1280000,Virginia Beach,VA,FBI
+VT0040100,Burlington,VT,FBI
+WA0030200,Richland,WA,FBI
+WA0171200,Redmond,WA,FBI
+WA0270300,Tacoma,WA,department
+WA0310300,Everett,WA,department
+WA0320400,Spokane,WA,department
+WA0321500,Spokane Valley,WA,FBI
+WA0340000,Thurston County,WA,FBI
+WA0370100,Bellingham,WA,department
+WA0390500,Yakima,WA,FBI
+WASPD0000,Seattle,WA,department
+WI0050200,Green Bay,WI,state
+WI0130100,Madison,WI,state
+WI0180100,Eau Claire,WI,state
+WI0300100,Kenosha,WI,state
+WI0320100,La Crosse,WI,state
+WI0411600,West Allis,WI,state
+WI0450100,Appleton,WI,state
+WI0520200,Racine,WI,state
+WI0540200,Janesville,WI,state
+WI0680500,Waukesha,WI,state
+WI0710300,Oshkosh,WI,state
+WIMPD0000,Milwaukee,WI,state
+WY0110100,Cheyenne,WY,state

@@ -178,6 +178,11 @@ def add_up(some, through, crime):
     return [len(part), *(sum(pair[field] for pair in part) for field in ("this_year", "last_year", "last_year_then"))]
 
 
+def quarters(good, crime):
+    """The comparisons with enough cases, in the surveys to March, June, September and December."""
+    return [[pair for pair in good if pair["crime"] == crime and pair["through"].month == month and min(pair["last_year"], pair["last_year_then"]) >= FEW] for month in (3, 6, 9, 12)]
+
+
 def margin(some, through, crime, times=10_000):
     """How far the change moves if the departments are drawn again at random: 95 of every 100 draws fall between these two."""
     part, draw = [(pair["this_year"], pair["last_year_then"]) for pair in some if pair["through"] == through and pair["crime"] == crime], random.Random(1)
@@ -215,7 +220,11 @@ def report(rows, reports):
                 crimes[pair["crime"]] += [pair["last_year_then"], str(before)]
         places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes,
                            moved=[why["crime"], why["last_year_then"], why["last_year"]] if why else None))
-    pathlib.Path("docs/survey.json").write_text(json.dumps(dict(surveys=surveys, places=places), separators=(",", ":")) + "\n", encoding="utf-8")
+    # How much last year's count had grown, in tenths of a point: what the page knows of a report when nobody kept the one of a year ago.
+    parts = {crime: quarters(good, crime) for crime in CRIMES}
+    grew = {crime: [sorted(round(1000 * pair["grew"]) for pair in part) for part in some] for crime, some in parts.items()}
+    many = {crime: [len({pair["department"] for pair in part}) for part in some] for crime, some in parts.items()}
+    pathlib.Path("docs/survey.json").write_text(json.dumps(dict(surveys=surveys, places=places, grew=grew, departments=many), separators=(",", ":")) + "\n", encoding="utf-8")
     return some, good, surveys
 
 
