@@ -502,6 +502,12 @@ def printed_then(counts, day):
         return counts[near] * day.timetuple().tm_yday / near.timetuple().tm_yday, [near]
 
 
+def shown(days, today):
+    """The newest day and, in the first half of a year, also the last one of the year before: a new year has few cases, and people still write about the one that ended."""
+    ended = {day for day in days if day.year == today.year - 1 and today.month <= 6}
+    return sorted({max(days), max(ended, default=max(days))}, reverse=True)
+
+
 def in_order(some):
     """The count of a year so far only grows. This is the longest run of reports in which it does: the rest are typing errors of the report, or another table."""
     some, best = sorted(some), []
@@ -573,19 +579,20 @@ def report(rows, reports):
         for pair in some:
             write.writerow([pair["department"], pair["crime"], pair["through"], pair["this_year"], pair["last_year"], pair["last_year_then"], " and ".join(map(str, pair["read_from"])),
                             *(f"{pair[field]:.4f}" for field in ("printed", "same_age", "grew"))])
-    places, compared = [], {pair["department"]: pair["through"] for pair in some}      # the newest report that has another one to stand beside
+    places, compared, newest = [], defaultdict(set), max(through for _, through in reports)
+    for pair in some:
+        compared[pair["department"]].add(pair["through"])
     for name, how in DEPARTMENTS.items():
-        newest = compared.get(name) or max((through for place, through in reports if place == name), default=None)
-        if not newest:
-            continue
-        crimes = {crime: [*rows[name, newest, crime]] for crime in CRIMES if (name, newest, crime) in rows}
-        for pair in some:
-            if pair["department"] == name and pair["through"] == newest:
-                crimes[pair["crime"]] += [pair["last_year_then"], *(str(day) for day in pair["read_from"])]
-        places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
-                           jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, newest, crime) in before],
-                           through=str(newest), report=reports[name, newest][0], crimes=crimes,
-                           before=sorted({day: reports[name, date.fromisoformat(day)][0] for counts in crimes.values() for day in counts[3:]}.items())))
+        days = shown(compared[name], newest) if name in compared else sorted(through for place, through in reports if place == name)[-1:]      # those that have another one to stand beside or, if there is none, the last one
+        for through in days:
+            crimes = {crime: [*rows[name, through, crime]] for crime in CRIMES if (name, through, crime) in rows}
+            for pair in some:
+                if pair["department"] == name and pair["through"] == through:
+                    crimes[pair["crime"]] += [pair["last_year_then"], *(str(day) for day in pair["read_from"])]
+            places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
+                               jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, through, crime) in before],
+                               through=str(through), report=reports[name, through][0], crimes=crimes,
+                               before=sorted({day: reports[name, date.fromisoformat(day)][0] for counts in crimes.values() for day in counts[3:]}.items())))
     grew = {crime: [[pair["department"], pair["through"].year, *(round(pair[field], 4) for field in ("grew", "printed", "same_age"))] for pair in by_year(some, crime)] for crime in CRIMES}
     pathlib.Path("docs/printed.json").write_text(json.dumps(dict(reports=len(reports), places=places, grew=grew, summary={crime: summary(some, crime) for crime in CRIMES if grew[crime]}), separators=(",", ":")) + "\n", encoding="utf-8")
     return some

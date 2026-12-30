@@ -19,7 +19,7 @@ import tempfile
 import urllib.parse
 from datetime import date
 
-from study.printed import FEW, a_day, get, year_before
+from study.printed import FEW, a_day, get, shown, year_before
 
 STATES = {
     "Albuquerque": "NM", "Arlington": "TX", "Atlanta": "GA", "Aurora": "CO", "Austin": "TX", "Baltimore": "MD", "Baltimore County": "MD", "Boston": "MA", "Buffalo": "NY",
@@ -205,8 +205,7 @@ def report(rows, reports):
         whole = {crime: [counts for (_, through, c), counts in rows.items() if (through, c) == (day, crime)] for crime in CRIMES}
         surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: add_up(good, day, crime) for crime in CRIMES},
                             whole={crime: [len(counts), *map(sum, zip(*counts))] for crime, counts in whole.items()}))
-    for name in sorted({name for name, _, _ in rows}):
-        day = max(through for place, through, _ in rows if place == name)
+    for name, day in ((name, day) for name in sorted({name for name, _, _ in rows}) for day in shown({through for place, through, _ in rows if place == name}, max(reports))):
         before = year_before(day)
         if (max(reports) - day).days > 190 or (name, before, "robbery") not in rows:          # it is not in the survey any more, or it is new
             continue

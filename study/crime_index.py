@@ -5,7 +5,7 @@
     python -m study.crime_index                  each release beside the one of a year before: results/index.csv and docs/index.json
 
 Source: Crime Index, AH Datalytics, https://crimeindex.org, and the agency or state program behind each count. Its files have every month since 2017.
-Here there are only totals of each department, from January to the month of the release, and the rapes and robberies of each month in the last one.
+Here there are only totals of each department, from January to the month of the release, and the rapes and robberies of each month since 2024 in the last one.
 """
 import calendar
 import csv
@@ -16,12 +16,13 @@ import re
 import sys
 from datetime import date
 
-from study.printed import FEW, get, month_end, year_before
+from study.printed import FEW, get, month_end, shown, year_before
 from study.survey import MOVED, TIMES, add_up
 
 CRIMES = {"murder": "murder", "rape": "rape", "robbery": "robbery", "assault": "aggravated assault", "burglary": "burglary", "theft": "larceny", "motor": "car theft"}     # its names and the ones of this study
 SHOWN = ("rape", "robbery", "aggravated assault", "murder", "burglary", "larceny", "car theft")
 DRAWN = ("rape", "robbery")
+SINCE = 2024                                             # the first comparison is of 2025, so the last release is asked for every month from here on
 PAGE, METHOD = "https://crimeindex.org/download", "https://crimeindex.org/methodology"
 FILE = re.compile(r"https://[^\"\\]+/archive/crime_(\d{4})(\d\d)(?:_\d+)?\.csv")
 AGENCY = re.compile(r"[A-Z]{2}[0-9A-Z]{7}")              # the code that the FBI gives to a department. The other rows are states and the whole country
@@ -98,8 +99,8 @@ def save(rows, today, departments, releases):
 
 
 def add(lines, year, month, link, rows, today, releases):
-    """Adds a release. The newest one also says how each month of the years before stands now."""
-    table = months(lines, year - 2)
+    """Adds a release. The newest one also says how each month since the first comparison stands now."""
+    table = months(lines, min(SINCE, year - 1))
     new, release = totals(table, year, month), f"{year}-{month:02d}"
     print(f"{release}: {len({key[0] for key in new})} departments")
     rows.update(new)
@@ -182,16 +183,16 @@ def report(rows, today, departments, releases):
           ([f"{day:%Y-%m}", crime, many, this, last, then, f"{this / last - 1:.4f}", f"{this / then - 1:.4f}", f"{last / then - 1:.4f}", *(now + [f"{now[1] / now[2] - 1:.4f}"] if now else [""] * 4)] for (day, crime), ((many, this, last, then), now) in table.items()))
     places = []
     for code, (name, state, source) in sorted(departments.items(), key=lambda item: item[1]):
-        mine = [pair for pair in some if pair["department"] == code and pair["through"] in days[-2:]]                 # some state programs send theirs a month later. If a department left the index before that, its last counts there may have only a part
-        if not name or not mine:
+        mine = {pair["through"] for pair in some if pair["department"] == code}
+        if not name or not mine & set(days[-2:]):         # some state programs send theirs a month later. If a department left the index before that, its last counts there may have only a part
             continue
-        day = max(pair["through"] for pair in mine)
-        crimes = {crime: [*rows[code, day, crime]] for crime in SHOWN if (code, day, crime) in rows}
-        for pair in good:
-            if (pair["department"], pair["through"]) == (code, day):
-                crimes[pair["crime"]].append(pair["last_year_then"])
-        why = out.get((day, code))
-        places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": [why["crime"], why["last_year_then"], why["last_year"]]} if why else {})))
+        for day in shown(mine, days[-1]):
+            crimes = {crime: [*rows[code, day, crime]] for crime in SHOWN if (code, day, crime) in rows}
+            for pair in good:
+                if (pair["department"], pair["through"]) == (code, day):
+                    crimes[pair["crime"]].append(pair["last_year_then"])
+            why = out.get((day, code))
+            places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": [why["crime"], why["last_year_then"], why["last_year"]]} if why else {})))
     drawn = [dict(month=f"{day:%Y-%m}", **{crime: [*table[day, crime][0], *table[day, crime][1]] for crime in DRAWN}) for day in days]
     pathlib.Path("docs/index.json").write_text(json.dumps(dict(releases=drawn, out=len([name for day, name in out if day == days[-1]]), places=places), separators=(",", ":")) + "\n", encoding="utf-8")
     return some, good, table

@@ -3,6 +3,7 @@ name: The reading of each Monday
 on:
   schedule:
     - cron: "23 13 * * 1"
+    - cron: "23 13 1 1 *"              # the first day of a year, before the daily reports begin again from zero
   workflow_dispatch:
 
 concurrency:

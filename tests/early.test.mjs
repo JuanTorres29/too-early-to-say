@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { ENTERED, address, caught, check, day, fromTable, guess, layer, loads, open, periods, plusDays, plusYears, shape, span, table } from '../docs/early.js';
+import { ENTERED, address, caught, check, day, fromTable, guess, layer, loads, open, periods, plusDays, plusYears, shape, span, table, yearAt } from '../docs/early.js';
 
 const rows = (path) => { const { header, body } = table(readFileSync(new URL(path, import.meta.url), 'utf8')); return body.map((r) => Object.fromEntries(header.map((h, i) => [h, r[i]]))); };
 
@@ -89,6 +89,10 @@ test('a reading from before the portal kept the dates is left out', () => {
   const c = check(slow(7, 1000), '2026-01-01', '2023-06-01');
   assert.deepEqual(c.past.map((p) => p.back), [1, 2]);
   assert.ok(Number.isNaN(c.past[1].fair));
+});
+
+test('in January and February people still write about the year that ended', () => {
+  assert.deepEqual(['2026-12-28', '2026-12-31', '2027-01-01', '2027-02-28', '2027-03-01'].map(yearAt), [['2026-01-01', '2026-12-28'], ['2026-01-01', '2026-12-31'], ['2026-01-01', '2026-12-31'], ['2026-01-01', '2026-12-31'], ['2027-01-01', '2027-03-01']]);
 });
 
 test('the link of a data set, in the ways people copy it', () => {
