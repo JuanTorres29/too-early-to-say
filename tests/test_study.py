@@ -258,6 +258,7 @@ def test_the_table_of_the_national_survey_in_the_readme(monkeypatch):
     assert [out[date(year, month, day)] for month, day in ((9, 30), (6, 30), (3, 31)) for year in (2026, 2025)] == ["2026-11-12", "2025-11-03", "2026-08-01", "2025-08-01", "2026-05-06", "2025-05-05"]
     fell = [pair for pair in good if (pair["crime"], pair["through"]) == ("rape", date(2026, 9, 30)) and pair["printed"] < 0]
     assert f"In {sum(pair['same_age'] >= 0 for pair in fell)} of the {len(fell)} departments" in words
+    assert f"had grown in {survey.grown(good, date(2026, 9, 30), 'rape')} of the {survey.add_up(good, date(2026, 9, 30), 'rape')[0]} departments" in words
 
 
 def test_the_drop_of_2026_is_not_there_with_any_limit(monkeypatch):
