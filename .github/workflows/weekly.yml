@@ -36,6 +36,11 @@ jobs:
           pip install pdfplumber==0.11.11
           python -m study.printed fetch
 
+      - name: Read the national survey, if there is a new one
+        id: survey
+        continue-on-error: true      # the rest is saved anyway, and the last step says that this one broke
+        run: python -m study.survey fetch
+
       - name: The numbers agree with each other
         run: node --test tests/early.test.mjs
 
@@ -43,11 +48,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json
+          git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json data/survey.csv data/survey_reports.csv results/survey.csv docs/survey.json
           git diff --cached --quiet && exit 0
           git commit -m "The reading of $(date -u +%F)"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: The national survey could not be read
+        if: steps.survey.outcome == 'failure'
+        run: exit 1
 
   alert:
     needs: read

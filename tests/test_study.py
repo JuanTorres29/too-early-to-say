@@ -5,7 +5,7 @@ import pathlib
 import re
 from datetime import date
 
-from study import printed
+from study import printed, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -167,3 +167,100 @@ def test_the_table_of_the_printed_reports_in_the_readme(monkeypatch):
     assert f"in the {len(sheriff)} reports that we could compare" in words and all(0 <= p["last_year_then"] - p["last_year"] <= 1 for p in sheriff)
     for text in (words, PAGE):
         assert f"the newest report of {len(printed.NEWEST.keys() - printed.BY_NAME)} of them is read" in text
+
+
+# --- The national survey ---
+
+FIRST = """VIOLENT CRIME SURVEY – NATIONAL TOTALS
+January 1 to September 30, 2026 and 2025
+Totals in United States
+66 of 67 Responding Agencies
+Homicide 2026 45
+United States 2026 2025 Homicide 2025 42
+Homicide 45 42 Rape 2026 1,300
+Rape 1,300 1,350
+Robbery 2025 900
+Robbery 850 900
+Aggravated
+3,100 3,000
+Assault Agg Assault 2026 3,100
+Canada 2026 2025
+Homicide 104 124
+Rape 9,999 9,999"""
+SECOND = """United States Assault
+2026 2025 2026 2025 2026 2025 2026 2025
+Memphis Police 25 20 163 227 400 450 1,500 1,480
+Prince George's County
+10 12 1,137 1,123 450 450 1,600 1,520
+Police
+Milwaukee Police 4 10 10 N/A N/A N/A N/A N/A N/A
+Canada
+Toronto Police 1 2 3 4 5 6 7 8"""
+
+
+def test_a_survey_is_read_and_its_departments_add_up():
+    through = date(2026, 9, 30)
+    rows, totals = survey.rows_of(SECOND, through), survey.totals(FIRST, 2026)
+    assert {name for name, _, _ in rows} == {"Memphis", "Prince George's County", "Milwaukee"}                     # a name in two lines, and nothing of Canada
+    assert rows["Memphis", through, "rape"] == (163, 227) and rows["Prince George's County", through, "aggravated assault"] == (1600, 1520)
+    assert rows["Milwaukee", through, "murder"] == (10, 10) and ("Milwaukee", through, "rape") not in rows          # what it could not send
+    assert totals == {"murder": (45, 42), "rape": (1300, 1350), "robbery": (850, 900), "aggravated assault": (3100, 3000)}
+    assert survey.wrong(rows, totals) == []
+    del rows["Memphis", through, "robbery"]
+    rows["Springfield", through, "murder"] = 0, 0
+    assert [text.split(":")[0] for text in survey.wrong(rows, totals)] == ["who is Springfield?", "robbery"]
+    assert survey.department("Charlotte- Mecklenburg Police NC 3") == "Charlotte-Mecklenburg" and survey.department("Las Vegas Metropolitan Police Dept") == "Las Vegas"
+
+
+def test_a_department_that_counts_something_else_is_out_for_every_crime():
+    old, new = date(2025, 9, 30), date(2026, 9, 30)
+    rows = {(name, day, crime): counts for name, rape, robbery in (("Reno", 110, 104), ("Salem", 110, 120), ("Boise", 160, 100)) for crime, last in (("rape", rape), ("robbery", robbery)) for day, counts in ((old, (100, 90)), (new, (105, last)))}
+    good, out = survey.compared(list(survey.pairs(rows)))
+    assert {name for _, name in out} == {"Salem", "Boise"} and {pair["department"] for pair in good} == {"Reno"}
+    assert survey.add_up(good, new, "rape") == [1, 105, 110, 100]
+    assert {name for _, name in survey.compared(list(survey.pairs(rows)), 0.03, 1.5)[1]} == {"Reno", "Salem", "Boise"}
+
+
+def national(through, limit=survey.MOVED, times=survey.TIMES, crime="rape"):
+    rows, _ = survey.load()
+    good, _ = survey.compared(list(survey.pairs(rows)), limit, times)
+    many, this, last, then = survey.add_up(good, through, crime)
+    return many, 100 * (this / last - 1), 100 * (this / then - 1), good
+
+
+def test_the_table_of_the_national_survey_in_the_readme(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    words = README.replace("\n", " ")
+    for name, through in (("January to September 2026", date(2026, 9, 30)), ("January to June 2026", date(2026, 6, 30)), ("January to March 2026", date(2026, 3, 31)), *((str(year), date(year, 12, 31)) for year in range(2025, 2020, -1))):
+        (many, *rape, _), (_, *robbery, _) = national(through), national(through, crime="robbery")
+        assert f"| {name} | {many} | " + " | ".join(f"{x:+.1f}%" for x in (*rape, *robbery)) + " |" in README, name
+    whole = [counts for (_, day, crime), counts in survey.load()[0].items() if (day, crime) == (date(2026, 9, 30), "rape")]
+    assert f"rapes {-100 * (sum(a for a, _ in whole) / sum(b for _, b in whole) - 1):.1f}%" in words
+    *_, good = national(date(2026, 9, 30))
+    low, high = survey.margin(good, date(2026, 9, 30), "rape")
+    assert f"goes from {100 * low:.1f}% to {100 * high:+.1f}%" in words
+    out = {day: published for day, (_, published, _) in survey.load()[1].items()}
+    assert [out[date(year, month, day)] for month, day in ((9, 30), (6, 30), (3, 31)) for year in (2026, 2025)] == ["2026-11-12", "2025-11-03", "2026-08-01", "2025-08-01", "2026-05-06", "2025-05-05"]
+    fell = [pair for pair in good if (pair["crime"], pair["through"]) == ("rape", date(2026, 9, 30)) and pair["printed"] < 0]
+    assert f"In {sum(pair['same_age'] >= 0 for pair in fell)} of the {len(fell)} departments" in words
+
+
+def test_the_drop_of_2026_is_not_there_with_any_limit(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    limits = ((0.05, 1.25), (0.05, 1.5), (0.10, 1.35), (0.15, 2), (99, 99))
+    for through in (date(2026, 3, 31), date(2026, 6, 30), date(2026, 9, 30)):
+        for limit in limits:
+            _, published, same_age, _ = national(through, *limit)
+            assert published < 0 < same_age, (through, limit)
+    assert "rapes are up {:.1f}%, {:.1f}%, {:.1f}% and {:.1f}%, and {:.1f}%".format(*(national(date(2026, 9, 30), *limit)[2] for limit in limits)) in README.replace("\n", " ")
+
+
+def test_late_cases_weigh_more_early_in_the_year(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    *_, good = national(date(2026, 9, 30))
+    grew = {month: [last / then - 1 for year in range(2021, 2027) if (year, month) != (2026, 12) for _, _, last, then in [survey.add_up(good, date(year, month, 31 if month in (3, 12) else 30), "rape")]] for month in (3, 6, 9, 12)}
+    means = [100 * sum(some) / len(some) for some in grew.values()]
+    assert means == sorted(means, reverse=True)
+    assert "by {:.1f}% on average in the surveys to March, {:.1f}% to June, {:.1f}% to September and {:.1f}% in those of the whole year".format(*means) in README.replace("\n", " ")
+    every = [g for some in grew.values() for g in some]
+    assert min(every) > 0 and f"In the {len(every)} surveys since 2021" in README.replace("\n", " ") and f"by {100 * sum(every) / len(every):.1f}% on average" in README.replace("\n", " ")
