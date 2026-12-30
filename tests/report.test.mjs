@@ -123,5 +123,5 @@ test('each survey has the same departments for every crime, but for one that cou
     assert.ok(crimes.rape[0] >= 40 && crimes.robbery[0] - crimes['aggravated assault'][0] <= 1 && whole.rape[0] >= crimes.rape[0], through);
     assert.ok(crimes.rape[2] > crimes.rape[3], through);
   }
-  for (const p of N.places) assert.ok(!p.moved || (p.moved[0] === 'rape' ? !p.crimes.rape[2] : Object.values(p.crimes).every((v) => !v[2])), `${p.name} is not compared where it counts something else`);
+  for (const p of N.places) assert.ok(!p.moved || (['rape', 'murder'].includes(p.moved[0]) ? !p.crimes[p.moved[0]][2] : Object.values(p.crimes).every((v) => !v[2])), `${p.name} is not compared where it counts something else`);
 });

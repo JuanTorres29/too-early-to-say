@@ -40,7 +40,7 @@ CELL = rf"(?:{NUMBER}|N/A)"
 # Robberies and aggravated assaults hardly come in late. When last year's count of one of them moves more than this from one survey to the next,
 # the department counts something else, or one of the two times it sent only a part, and nothing of it is compared.
 MOVED = 0.10
-# And late cases do not multiply a count of rapes by this, or divide it.
+# And late cases do not multiply a count of rapes by this, or divide it. Nor one of murders, but then only the murders are left out.
 TIMES = 1.5
 
 
@@ -163,13 +163,13 @@ def moved(some, limit=MOVED):
 
 
 def jumped(pair, times=TIMES):
-    return pair["crime"] == "rape" and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
+    return (pair["crime"] == "rape" or pair["crime"] == "murder" and max(pair["last_year"], pair["last_year_then"]) >= FEW) and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
 
 
 def compared(some, limit=MOVED, times=TIMES):
     """What counts the same thing in the two surveys, and the departments that are left out of each one. They are out for all the crimes, so that the totals of a survey are of the same departments."""
-    out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if jumped(pair, times)}
-    return [pair for pair in some if (pair["through"], pair["department"]) not in out], out
+    out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if pair["crime"] == "rape" and jumped(pair, times)}
+    return [pair for pair in some if (pair["through"], pair["department"]) not in out and not jumped(pair, times)], out
 
 
 def add_up(some, through, crime):
@@ -194,7 +194,7 @@ def report(rows, reports):
         write.writerow("department,crime,through,this_year,last_year,last_year_as_sent_then,printed_change,same_age_change,last_year_grew,compared".split(","))
         for pair in some:
             write.writerow([pair["department"], pair["crime"], pair["through"], pair["this_year"], pair["last_year"], pair["last_year_then"], *(f"{pair[field]:.4f}" for field in ("printed", "same_age", "grew")),
-                            "no" if (pair["through"], pair["department"]) in out else "yes"])
+                            "no" if (pair["through"], pair["department"]) in out or jumped(pair) else "yes"])
     surveys, places = [], []
     for day in sorted({pair["through"] for pair in some}):
         whole = {crime: [counts for (_, through, c), counts in rows.items() if (through, c) == (day, crime)] for crime in CRIMES}

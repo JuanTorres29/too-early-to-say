@@ -75,6 +75,7 @@ by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 
 - Only the departments that counted the same thing both times are in the table. Robberies and aggravated assaults hardly
   come in late. If last year's count of either is more than 10% away from what a department had sent, it counts something
   else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5.
+  When that happens with 50 murders or more, only the murders are left out.
 - Those limits do not decide the result. For January to September 2026, with limits of 5% and 1.25, 5% and 1.5, 10% and
   1.35, and 15% and 2, rapes are up 2.0%, 1.0%, 1.3% and 2.6%, and 2.8% with every department that is in both surveys.
 - This does not say that rapes rose. If the departments are drawn again at random, the change goes from -2.5% to +5.5%.

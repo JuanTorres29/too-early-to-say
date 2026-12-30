@@ -219,6 +219,10 @@ def test_a_department_that_counts_something_else_is_out_for_every_crime():
     assert {name for _, name in out} == {"Salem", "Boise"} and {pair["department"] for pair in good} == {"Reno"}
     assert survey.add_up(good, new, "rape") == [1, 105, 110, 100]
     assert {name for _, name in survey.compared(list(survey.pairs(rows)), 0.03, 1.5)[1]} == {"Reno", "Salem", "Boise"}
+    # In the survey to September 2026, San Antonio has 126 murders for 2025. A year before it had sent 83, and at the end of that year, 106.
+    rows.update({("Reno", old, "murder"): (83, 92), ("Reno", new, "murder"): (80, 126), ("Reno", new, "rape"): (105, 110)})
+    good, out = survey.compared(list(survey.pairs(rows)))
+    assert ("Reno", "rape") in {(pair["department"], pair["crime"]) for pair in good} and "murder" not in {pair["crime"] for pair in good} and (new, "Reno") not in out
 
 
 def national(through, limit=survey.MOVED, times=survey.TIMES, crime="rape"):
