@@ -181,6 +181,13 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <section id="survey"><div class="wrap">
   <h2>The national numbers do it too</h2>
+  <p class="text" id="fbi-says"></p>
+  <p class="text">In August the FBI said, with preliminary data, that in the first half of 2026 rapes had fallen 18.6% and robberies 19.6% (<a href="https://kiowacountypress.net/content/violent-crime-us-fell-record-pace-2025">Stateline, August 18, 2026</a>). <span id="fbi-half"></span> Nobody outside the FBI can say how much of that gap is cases that came in late, because its site keeps only its last version. The one of December 15, 2026 is <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/data/fbi.csv">saved here</a>, so the next ones can stand beside it.</p>
+  <p class="key small" style="margin-top:26px"><span class="p" id="fbi-day"></span><span class="d">in the Crime Index</span></p>
+  <div class="pair" id="fbi" style="margin-top:22px"></div>
+  <p class="text small quiet" style="margin-top:18px">Each bar is a month beside the same month of the year before, in cases for every 100,000 people of the places whose departments sent it. The month that had not ended is not here. The line has the departments of the last release of the Crime Index that have every month, <span id="fbi-many"></span>. They are not the whole country, but they are the same ones from the first month to the last. Sources: Crime Data Explorer, FBI, and Crime Index, AH Datalytics, with the counts of each department and state program.</p>
+  <details><summary>The months in a table</summary><div class="scroll"><table id="fbi-table"></table></div></details>
+  <h3 class="or">In the largest departments</h3>
   <p class="text">Every three months the Major Cities Chiefs Association <a href="https://majorcitieschiefs.com/resources/">publishes</a> what almost 70 of the largest departments in the country have counted so far in the year, beside the same dates of last year, and <a href="https://foxnews.com/us/murders-plunge-us-cities-americans-reclaim-streets-thugs">the news</a> repeats its totals. The count of last year has had twelve more months to fill up there too. The number to compare with is in the survey of a year before.</p>
   <p class="text" id="survey-says"></p>
   <p class="text" id="survey-grew"></p>
@@ -188,7 +195,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <div class="pair" id="surveys" style="margin-top:22px"></div>
   <p class="text small quiet" style="margin-top:18px">Each bar with its dot is a survey, and each year has up to four: to March, June, September and December. Only the departments that counted the same thing both times are here, <span id="survey-many"></span>. Robberies and aggravated assaults hardly come in late, so if last year’s count of either is more than 10% away from what a department had sent, it counts something else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5. With other limits, or with all the departments, the drop of 2026 is not there either.<span id="survey-when"></span></p>
   <details><summary>The surveys in a table</summary><div class="scroll"><table id="survey-table"></table></div></details>
-  <h3 class="or">The newer the months, the better they look</h3>
+  <h3 class="or">In the Crime Index, which keeps its old numbers</h3>
   <p class="text">The <a href="https://crimeindex.org/">Crime Index</a> puts together every month what more than 500 departments have counted. It says that its last months are preliminary, and it keeps every old release, so each one can stand beside the one of a year before, and anybody can see how it ended.</p>
   <p class="text" id="index-worst"></p>
   <p class="text" id="index-off"></p>

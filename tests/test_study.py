@@ -1,11 +1,14 @@
 """The method against a made-up city, and the numbers that are written in words against the results."""
+import calendar
 import csv
 import json
 import pathlib
 import re
 from datetime import date
 
-from study import crime_index, printed, survey
+import pytest
+
+from study import crime_index, fbi, printed, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -360,6 +363,56 @@ def test_the_table_of_the_index_in_the_readme(monkeypatch):
         assert f"{off('rape', 'printed_change'):.1f} points away from it, on average" in words and f"was {off('rape', 'same_age_change'):.1f} points away" in words
         assert f"For robberies they were {off('robbery', 'printed_change'):.1f} and {off('robbery', 'same_age_change'):.1f}" in words
         assert all(float(results[r, "rape"]["printed_change"]) < float(results[r, "rape"]["change_today"]) for r in then[:-1]), "always lower"
+
+
+def an_answer(day, cases, people):
+    rates = {when: None if n is None else round(1e5 * n / max(people[when], 1), 2) for when, n in cases.items()}
+    return {"offenses": {"rates": {"United States Offenses": rates}, "actuals": {"United States Offenses": cases}}, "populations": {"participated_population": {"United States": people}}, "cde_properties": {"last_refresh_date": {"UCR": day}}}
+
+
+def test_an_answer_of_the_fbi_is_read_by_month():
+    answer = an_answer("12/15/2026", {"01-2025": 30, "01-2026": 20, "02-2026": None, "03-2026": 0}, {"01-2025": 300, "01-2026": 100, "02-2026": 90, "03-2026": 0})
+    assert fbi.months(answer) == (date(2026, 12, 15), {(2025, 1): (10000, 30, 300), (2026, 1): (20000, 20, 100)})
+    # The cases fell by a third, but they come from places with a third of the people, and there they doubled.
+    assert round(fbi.change(fbi.months(answer)[1], [(2026, 1)]), 9) == 1
+    # Without the cases, the rate is the one of the site, with its two decimals.
+    assert fbi.rate((2.86, None, 316357161)) == 2.86 and round(fbi.rate((2.86, 9061, 316357161)), 4) == 2.8642
+
+
+def test_a_version_of_the_fbi_is_added_once_and_whole():
+    one, two = (an_answer(day, {"01-2025": 30, "01-2026": 20}, {"01-2025": 300, "01-2026": 100}) for day in ("12/15/2026", "01/20/2027"))
+    versions = {}
+    fbi.fetch(versions, lambda crime: one)
+    assert list(versions) == [date(2026, 12, 15)] and versions[date(2026, 12, 15)].keys() == set(fbi.CRIMES.values())
+    fbi.fetch(versions, lambda crime: one)
+    assert len(versions) == 1
+    versions[date(2026, 12, 15)].pop("murder")                                                                    # what was missing comes later
+    fbi.fetch(versions, lambda crime: one)
+    assert fbi.whole(versions[date(2026, 12, 15)])
+    with pytest.raises(SystemExit):                                                                                # half of the crimes are of the new version, and the other half are still of another day
+        fbi.fetch(versions, lambda crime: two if crime in ("rape", "robbery") else an_answer("01/19/2027", {}, {}))
+    assert len(versions) == 1
+
+
+def test_the_newest_months_of_the_fbi_in_the_readme(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    words, versions = README.replace("\n", " "), fbi.load()
+    first = versions[date(2026, 12, 15)]
+    whens = [(year, month) for year in (2025, 2026) for month in range(1, 13)][:23]
+    pc = lambda x: f"{100 * x:+.0f}%".replace("-0%", "0%").replace("+0%", "0%")
+    beside = {crime: fbi.index_months(crime, whens) for crime in fbi.DRAWN}
+    if beside["rape"][0] == "2026-10":                                                                             # the table has the last release of that day
+        for year, month in ((2026, 11), (2026, 10), (2026, 9), (2026, 8), (2026, 6), (2026, 3), (2026, 1), (2025, 10), (2025, 7)):
+            cells = [text for crime in fbi.DRAWN for text in (pc(fbi.change(first[crime], [(year, month)])), pc(beside[crime][2][year, month][0] / beside[crime][2][year, month][1] - 1) if (year, month) in beside[crime][2] else "")]
+            assert f"| {calendar.month_name[month]} {year} | {' | '.join(cells)} |".replace("  ", " ") in README, (year, month)
+        apart = {crime: {when: 100 * abs(fbi.change(first[crime], [when]) - (this / last - 1)) for when, (this, last) in beside[crime][2].items()} for crime in fbi.DRAWN}
+        old = {crime: sum(some[2025, month] for month in range(1, 13)) / 12 for crime, some in apart.items()}
+        assert f"They are {old['rape']:.0f} points apart on average in rapes and {old['robbery']:.0f} in robberies" in words
+        assert {f"{some[2026, 10]:.0f}" for some in apart.values()} == {re.search(r"In October 2026 they are (\d+) points apart in both", words)[1]}
+        assert f"those of the {beside['rape'][1]} departments of its last release that have every month since 2024, or {beside['robbery'][1]} for robberies" in words
+    half = [100 * fbi.change(first[crime], [(2026, month) for month in range(1, 7)]) for crime in fbi.DRAWN]
+    assert "added up to a drop of {:.1f}% in rapes and {:.0f}% in robberies".format(*map(abs, half)) in words and max(half) < 0
+    assert "rapes had fallen 18.6% and robberies 19.6%" in words and "rapes had fallen 18.6% and robberies 19.6%" in PAGE
 
 
 def test_every_department_of_the_page_was_in_one_of_the_last_two_releases(monkeypatch):

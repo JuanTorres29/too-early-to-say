@@ -1,8 +1,8 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, first, kept, later, long, luck, month, national, part, past, period, question, size, title, typed, upper } from './report.js';
+import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, first, half2026, indexed, kept, later, long, luck, month, monthly, national, newest, part, past, period, question, size, title, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
-const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places'].map(json)), D = await json('data');
+const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi'].map(json)), D = await json('data');
 const signed = (x, digits = 1) => { const p = (100 * x).toFixed(digits); return `${+p > 0 ? '+' : ''}${p.replace('-', '−')}%`; };
 const moved = (x) => (Math.abs(100 * x) < 0.05 ? 'did not change' : `${x > 0 ? 'rose' : 'fell'} ${size(x)}%`);
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -114,7 +114,7 @@ $('play').addEventListener('click', () => {
 choose();
 onWidth($('time'), (w) => { width = w; draw(); });
 
-const [N, X, P, HALF, W, PLACES] = await rest;
+const [N, X, P, HALF, W, PLACES, FBI] = await rest;
 
 // --- Two lines of the same report ---
 
@@ -151,22 +151,36 @@ $('crimes').innerHTML = '<tr><th>The change from the year before</th><th>Times i
 
 // --- The national survey and the Crime Index ---
 
-/** A bar for each change as it was published, a dot for the same one beside the count of a year before and, if it is known, a line for what is said now of the same months. */
+/** A bar for each change as it was published, a dot for the same one beside the count of a year before and, if they are known, a line for what is said now of the same months, or for what another source says. */
 function bars(node, { list, slots, labels, low, high, ticks, label }) {
   onWidth(node, (W) => {
-    const H = 270 + 18 * (new Set(labels.map((l) => l[2])).size - 1), L = 44, R = 50, T = 10, B = H - 244, step = (W - L - R) / slots, end = list.at(-1), below = end.fair > end.published ? 1 : -1;
+    const H = 270 + 18 * (new Set(labels.map((l) => l[2])).size - 1), L = 44, R = 56, T = 10, B = H - 244, step = (W - L - R) / slots, end = list.at(-1), lined = list.filter((s) => s.now !== undefined), told = end.fair ?? lined.at(-1).now, below = told > end.published ? 1 : -1;
     const y = (v) => T + ((high - v) / (high - low)) * (H - T - B), x = (slot) => L + step * (slot + 0.5);
-    node.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${label} In the last one, ${signed(end.published)} and ${signed(end.fair)}.">`
+    node.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${label} In the last one, ${signed(end.published)} and ${signed(told)}.">`
       + ticks.map((v) => el('line', { x1: L, x2: W - R + 6, y1: y(v), y2: y(v), stroke: v ? 'var(--rule)' : 'var(--quiet)', 'stroke-width': v ? 1 : 1.5 }) + el('text', { x: L - 8, y: y(v) + 4.5, 'text-anchor': 'end' }, v ? signed(v, 0) : '0')).join('')
       + list.map((s) => el('rect', { x: x(s.slot) - step * 0.4, width: step * 0.8, y: Math.min(y(0), y(s.published)), height: Math.max(1, Math.abs(y(s.published) - y(0))), fill: 'var(--wet)' })).join('')
-      + list.filter((s) => s.now !== undefined).map((s) => el('line', { x1: x(s.slot) - step * 0.44, x2: x(s.slot) + step * 0.44, y1: y(s.now), y2: y(s.now), stroke: 'var(--paper)', 'stroke-width': 5 }) + el('line', { x1: x(s.slot) - step * 0.44, x2: x(s.slot) + step * 0.44, y1: y(s.now), y2: y(s.now), stroke: 'var(--ink)', 'stroke-width': 2.2 })).join('')
-      + list.map((s) => el('circle', { cx: x(s.slot), cy: y(s.fair), r: 4.2, fill: 'var(--ink)', stroke: 'var(--paper)', 'stroke-width': 1.4 })).join('')
-      + [[end.fair, 'say over', -1], [end.published, 'over', 1]].map(([v, kind, side]) => el('text', { x: W - R + 10, y: y((end.fair + end.published) / 2) + 5 + side * below * Math.max(9, Math.abs(y(end.fair) - y(end.published)) / 2), class: kind }, signed(v))).join('')
+      + lined.map((s) => el('line', { x1: x(s.slot) - step * 0.44, x2: x(s.slot) + step * 0.44, y1: y(s.now), y2: y(s.now), stroke: 'var(--paper)', 'stroke-width': 5 }) + el('line', { x1: x(s.slot) - step * 0.44, x2: x(s.slot) + step * 0.44, y1: y(s.now), y2: y(s.now), stroke: 'var(--ink)', 'stroke-width': 2.2 })).join('')
+      + list.filter((s) => s.fair !== undefined).map((s) => el('circle', { cx: x(s.slot), cy: y(s.fair), r: 4.2, fill: 'var(--ink)', stroke: 'var(--paper)', 'stroke-width': 1.4 })).join('')
+      + [[told, 'say over', -1], [end.published, 'over', 1]].map(([v, kind, side]) => el('text', { x: W - R + 10, y: y((told + end.published) / 2) + 5 + side * below * Math.max(9, Math.abs(y(told) - y(end.published)) / 2), class: kind }, signed(v))).join('')
       + list.map((s) => el('rect', { x: x(s.slot) - step / 2, y: T, width: step, height: H - T - B, fill: 'transparent', 'data-tip': s.tip })).join('')
       + labels.map(([slot, text, row]) => el('text', { x: x(slot), y: H - B + 22 + 18 * row, 'text-anchor': 'middle' }, text)).join('') + '</svg>';
   });
 }
 const span20 = (list) => [Math.floor(20 * Math.min(...list)) / 20, Math.ceil(20 * Math.max(...list)) / 20], mean = (list) => list.reduce((s, g) => s + g, 0) / list.length;
+
+$('fbi-says').textContent = newest(FBI);
+$('fbi-half').textContent = half2026(FBI);
+$('fbi-day').textContent = `on the FBI’s site on ${long(FBI.version)}`;
+$('fbi').innerHTML = [['rape', 'Rape'], ['robbery', 'Robbery']].map(([crime, title]) => `<div><h3>${title}</h3><div id="fbi-${crime}"></div></div>`).join('');
+{ const all = Object.values(FBI.crimes).flatMap((c) => c.months), [low, high] = span20(all.flatMap((m) => [monthly(m), indexed(m) ?? 0])), start = +all[0][0].slice(0, 4), slot = (m) => 13 * (m[0].slice(0, 4) - start) + +m[0].slice(5) - +all[0][0].slice(5);
+  $('fbi-many').textContent = `${FBI.crimes.rape.departments} for rapes and ${FBI.crimes.robbery.departments} for robberies`;
+  for (const [crime, title] of [['rape', 'Rape'], ['robbery', 'Robbery']]) { const list = FBI.crimes[crime].months, years = [...new Set(list.map((m) => m[0].slice(0, 4)))];
+    bars($(`fbi-${crime}`), { slots: slot(list.at(-1)) + 1, low, high, ticks: [-0.3, -0.2, -0.1, 0, 0.1].filter((v) => v >= low && v <= high),
+      labels: [...list.filter((m) => m[0].slice(5) % 3 === 1).map((m) => [slot(m), MONTHS[m[0].slice(5) - 1].slice(0, 3), 0]), ...years.map((year) => { const some = list.filter((m) => m[0].startsWith(year)).map(slot); return [mean([some[0], some.at(-1)]), year, 1]; })],
+      label: `${title}: the change of each month from the same month of the year before, on the FBI’s site and in the Crime Index.`,
+      list: list.map((m) => ({ slot: slot(m), published: monthly(m), now: indexed(m), tip: `${month(m[0])} on the FBI’s site: ${m[1].toFixed(2)} for every 100,000 people, against ${m[3].toFixed(2)} a year before (${signed(monthly(m))}). Its departments cover ${Math.round(m[2] / 1e6)} million people, and a year before they covered ${Math.round(m[4] / 1e6)} million.${m.length > 5 ? ` In the Crime Index: ${count(m[5])}, against ${count(m[6])} (${signed(indexed(m))}).` : ''}` })) }); }
+  $('fbi-table').innerHTML = `<tr><th>Month</th>${['Rape', 'Robbery'].map((title) => `<th>${title}, on the FBI’s site</th><th>in the Crime Index</th>`).join('')}<th>People that the FBI’s rate covers</th></tr>`
+    + FBI.crimes.rape.months.map((m, k) => `<tr><td>${month(m[0])}</td>${[m, FBI.crimes.robbery.months[k]].map((q) => `<td>${signed(monthly(q))}</td><td>${q.length > 5 ? signed(indexed(q)) : ''}</td>`).join('')}<td>${Math.round(m[2] / 1e6)} million</td></tr>`).reverse().join(''); }
 
 const TOLD = [['rape', 'Rape'], ['robbery', 'Robbery'], ['aggravated assault', 'Aggravated assault'], ['murder', 'Murder']];
 const surveyed = (crime) => N.surveys.map(({ through, crimes }) => { const [many, now, last, then] = crimes[crime]; return { through, many, now, last, then, published: now / last - 1, fair: now / then - 1 }; });

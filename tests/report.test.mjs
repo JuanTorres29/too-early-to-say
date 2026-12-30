@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { THEM, alone, asPrinted, beside, both, byChance, first, headline, later, luck, month, national, part, past, period, question, title, typed } from '../docs/report.js';
+import { THEM, alone, asPrinted, beside, both, byChance, first, half2026, headline, later, luck, month, national, newest, part, past, period, question, title, typed } from '../docs/report.js';
 
-const [P, N, X] = ['printed', 'survey', 'index'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
+const [P, N, X, FBI] = ['printed', 'survey', 'index', 'fbi'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
 const houston = { who: 'the Houston police', what: 'rapes', to: '2026-06-30', now: 397, last: 428, then: 384 };
 const angeles = { who: 'the Los Angeles police', what: 'rapes', to: '2026-12-19', now: 1264, last: 1326, then: 1199.1, about: true };
@@ -165,6 +165,20 @@ test('what the national survey says, whatever it is', () => {
   assert.doesNotMatch(national(survey([56, 15582, 16194, 15377], [57, 815, 1000, 900])), /obber/, 'only when they agree');
   assert.deepEqual(['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'].map(period), ['January to March 2027', 'January to June 2027', 'January to September 2027', '2027']);
   for (const s of N.surveys) assert.doesNotMatch(national(s), /NaN|undefined|null|Infinity/);
+});
+
+test('the newest months of the site of the FBI', () => {
+  // Each month has the rate and the people that it covers, those of the year before, and the two counts of the index if it has the month.
+  const some = [...Array.from({ length: 12 }, (_, k) => [`2025-${String(k + 1).padStart(2, '0')}`, 98, 9, 100, 9, 100, 100]), ...[98, 96, 95, 94, 93, 90, 90, 89, 88, 80, 65].map((n, k) => [`2026-${String(k + 1).padStart(2, '0')}`, n, 9, 100, 9, ...(k < 10 ? [99, 100] : [])])];
+  const site = (rape) => ({ version: '2026-12-15', crimes: { rape: { months: rape } } });
+  assert.equal(newest(site(some)), 'On December 15, 2026, the FBI’s site had rapes down 35% in November 2026, 20% in October, 10% in June and 2% in January, beside the same month of the year before. They did not fall faster every month. The newer the month, the more cases are missing: some departments have sent only a part of it, and some rapes are reported months later. The Crime Index, which leaves out a department until its newest months are complete, has rapes down 1.0% in October 2026. For the months of a year ago or more, the two are 2 points apart, on average. For October 2026 they are 19. Do not take a national trend from the newest months of that site, not even for robberies.');
+  // The year is said again when it is another one.
+  assert.match(newest(site([...some, ['2026-12', 70, 9, 100, 9], ['2027-01', 60, 9, 100, 9]])), /rapes down 40% in January 2027, 30% in December 2026, 11% in August and 5% in March, beside/);
+  assert.match(newest(site(some.map((m, k) => (k === 17 ? [m[0], 104, ...m.slice(2)] : m)))), /rapes down 35% in November 2026, down 20% in October, up 4% in June and down 2% in January,/);
+  assert.equal(half2026({ version: '2026-12-15', half: { rape: [['2026-12-15', -0.0751]], robbery: [['2026-12-15', -0.162]] } }), 'On December 15, 2026, the same six months on its site were down 7.5% in rapes and down 16% in robberies.');
+  // And with what the page has today: a month with no counts would leave a hole.
+  assert.ok(FBI.crimes.rape.months.length >= 12 && FBI.crimes.rape.months.length <= 24 && Object.values(FBI.crimes).flatMap((c) => c.months).every((m) => [5, 7].includes(m.length) && m.slice(1).every((n) => n > 0)));
+  assert.doesNotMatch(newest(FBI) + half2026(FBI), /NaN|undefined|Infinity/);
 });
 
 test('each survey has the same departments for every crime, but for one that could not send one of them, and last year had grown in all', () => {

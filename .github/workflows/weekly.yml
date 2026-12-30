@@ -47,6 +47,13 @@ jobs:
         continue-on-error: true
         run: python -m study.crime_index fetch
 
+      - name: Read the FBI's site, if it has a new version
+        id: fbi
+        continue-on-error: true
+        env:
+          FBI_KEY: ${{ secrets.FBI_KEY }}
+        run: python -m study.fbi fetch
+
       - name: The numbers agree with each other
         run: node --test tests/early.test.mjs
 
@@ -54,14 +61,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json data/survey.csv data/survey_reports.csv results/survey.csv docs/survey.json data/index*.csv results/index.csv docs/index.json
+          git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json data/survey.csv data/survey_reports.csv results/survey.csv docs/survey.json data/index*.csv results/index.csv docs/index.json data/fbi.csv docs/fbi.json
           git diff --cached --quiet && exit 0
           git commit -m "The reading of $(date -u +%F)"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
-      - name: The national survey or the Crime Index could not be read
-        if: steps.survey.outcome == 'failure' || steps.index.outcome == 'failure'
+      - name: The national survey, the Crime Index or the FBI's site could not be read
+        if: steps.survey.outcome == 'failure' || steps.index.outcome == 'failure' || steps.fbi.outcome == 'failure'
         run: exit 1
 
   alert:

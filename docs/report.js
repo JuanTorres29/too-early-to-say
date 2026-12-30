@@ -120,6 +120,25 @@ export const title = ({ verdict, usual, fair, small }) => ({
   print: small ? CLOSE : 'Good to print',
 }[verdict]);
 
+/** The change of a month on the FBI's site from the same month of the year before. Its rates are of the places whose departments sent something that month. */
+export const monthly = ([, now, , before]) => now / before - 1;
+
+/** The change of the same month in the Crime Index, if it has it. */
+export const indexed = (m) => (m.length > 5 ? m[5] / m[6] - 1 : undefined);
+
+/** What the FBI's site says of rapes in its newest month, the one before, and five and ten months earlier, and how far it is from the Crime Index in old months and in the last one that both have. */
+export function newest({ version, crimes }) {
+  const all = crimes.rape.months, some = [1, 2, 6, 11].map((back) => all.at(-back)), changes = some.map(monthly), one = changes.every((x) => x < 0);
+  const shared = all.filter((m) => m.length > 5), index = shared.at(-1), there = indexed(index), apart = (m) => 100 * Math.abs(monthly(m) - indexed(m)), old = shared.filter((m) => all.indexOf(m) < all.length - 12).map(apart);
+  const says = some.map((m, k) => `${one && k ? '' : changes[k] < 0 ? 'down ' : 'up '}${Math.abs(100 * changes[k]).toFixed(0)}% in ${k && m[0].slice(0, 4) === some[k - 1][0].slice(0, 4) ? MONTHS[m[0].slice(5) - 1] : month(m[0])}`);
+  return `On ${long(version)}, the FBI’s site had rapes ${says.slice(0, -1).join(', ')} and ${says.at(-1)}, beside the same month of the year before.`
+    + (changes[0] < changes.at(-1) - 0.05 ? ' They did not fall faster every month. The newer the month, the more cases are missing: some departments have sent only a part of it, and some rapes are reported months later.' : '')
+    + ` The Crime Index, which leaves out a department until its newest months are complete, has rapes ${way(there, `up ${size(there)}%`, `down ${size(there)}%`, 'the same')} in ${month(index[0])}. For the months of a year ago or more, the two are ${(old.reduce((s, x) => s + x, 0) / old.length).toFixed(0)} points apart, on average. For ${month(index[0])} they are ${apart(index).toFixed(0)}. Do not take a national trend from the newest months of that site, not even for robberies.`;
+}
+
+/** What the FBI's site says now of the first half of 2026. */
+export const half2026 = ({ version, half }) => `On ${long(version)}, the same six months on its site were ${half.rape.at(-1)[1] < 0 ? 'down' : 'up'} ${size(half.rape.at(-1)[1])}% in rapes and ${half.robbery.at(-1)[1] < 0 ? 'down' : 'up'} ${size(half.robbery.at(-1)[1])}% in robberies.`;
+
 /** The dates of a national survey, which always begin in January. */
 export const period = (d) => `${{ '03': 'January to March ', '06': 'January to June ', '09': 'January to September ' }[d.slice(5, 7)] ?? ''}${d.slice(0, 4)}`;
 
