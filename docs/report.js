@@ -13,10 +13,11 @@ export const THEM = { rape: 'rapes', robbery: 'robberies', 'aggravated assault':
 /** How far chance alone can move the change between two counts, either way. */
 export const luck = (now, then) => 1.96 * Math.sqrt(1 / now + 1 / then);
 
-/** The same in words, and whether this change is inside of it. If it rounds to nothing, there is no rise or drop to talk about. */
-export function byChance(far, x) {
-  const n = Math.round(100 * far), points = n < 1 ? 'less than a point' : n === 1 ? 'up to a point' : `up to ${n} points`;
-  return `With counts of this size, chance alone moves the change by ${points} either way${Math.abs(x) >= 0.005 && Math.abs(x) < far ? `, so this ${x > 0 ? 'rise' : 'drop'} could be chance` : ''}.`;
+/** The same in words, and whether this change is inside of it. If it rounds to nothing, there is no rise or drop to talk about. `printed` is the change of the new report, when it is another one. */
+export function byChance(far, x, printed = null) {
+  const n = Math.round(100 * far), points = n < 1 ? 'less than a point' : n === 1 ? 'up to a point' : `up to ${n} points`, it = (y) => (y > 0 ? 'rise' : 'drop');
+  const could = (y, reach) => Math.abs(y) >= 0.005 && Math.abs(y) < reach, this_ = could(x, far), that = printed !== null && could(printed.x, printed.far) ? `the ${it(printed.x)} of ${size(printed.x)}%` : '';
+  return `With counts of this size, chance alone moves the change by ${points} either way${this_ ? `, so this ${it(x)} could be chance${that && `, and so could ${that}`}` : that && `, so even ${that} could be chance`}.`;
 }
 
 // Who printed the numbers: the department, the national survey with what the department sent, or the Crime Index.
@@ -47,6 +48,21 @@ export function beside(r) {
   const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`, old = r.about ? '' : `the ${count(Math.round(r.then))} `;
   return `${counted(r)}, ${way(b, `${much} more than`, `${much} fewer than`, r.about ? 'about as many as' : 'as many as', r.about ? 0.005 : 0.0005)} ${old}${by.then}.`
     + ` ${by.now} shows ${way(a, `a rise of ${size(a)}%`, `a drop of ${size(a)}%`, 'no change')} because ${its} has ${r.last > r.then ? 'grown' : 'gone down'} since then.`;
+}
+
+const tell = (x, how = size) => way(x, `up ${how(x)}%`, `down ${how(x)}%`, 'the same as the year before');
+/** What a change is now, after having said what it was. */
+const turned = (said, now, how = size) => (said * now <= 0 || Math.abs(now) < 0.0005 ? `they were ${tell(now, how)}` : how(said) === how(now) ? 'they still are' : `that ${now > 0 ? 'rise' : 'drop'} is ${how(now)}%`);
+
+/**
+ * How the change of a year ago ended: what was published then, and the same change with the count that last year has now. `ago` is the
+ * year before last as the same source had it a year ago. It had already had twelve more months to fill up, so it is the one to compare with.
+ * `too` is whether the change of this year depends on which count of last year it is compared with.
+ */
+export function ended({ what, to, last, then, ago, by = 'own', too = true }) {
+  const said = change(then, ago), now = change(last, ago), { name } = PAPERS[by];
+  const lead = !too || Math.abs(now - said) < 0.01 ? 'A year ago ' : now > said ? 'It happened a year ago too: ' : 'The change of a year ago moved too: ';
+  return `${lead}${name[0].toLowerCase()}${name.slice(1)} had ${what} ${tell(said)} for the same dates of ${to.slice(0, 4) - 1}, and with the count that it has now, ${turned(said, now)}.`;
 }
 
 const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], few = (n) => (n < 10 ? words[n - 1] : n);
@@ -92,6 +108,19 @@ export function drops(each, crime) {
     .map((p) => { const [now, last, then] = p.crimes[crime]; return { p, now, last, then, usual: change(now, last), fair: change(now, then) }; });
   const down = seen.filter((r) => r.usual < 0), up = seen.filter((r) => r.usual > 0);
   return { seen, down, gone: gone(down), half: down.filter((r) => r.fair < 0 && r.fair > r.usual / 2), up, more: up.filter((r) => r.fair > r.usual) };
+}
+
+/** Of the drops of 5% or more that were published a year ago in one crime, which ones are at least a third smaller now, and which ones are gone. */
+export function faded(each, crime) {
+  const seen = each.map((some) => some.find((p) => !p.keeps && p.ago?.[crime])).filter(Boolean).map((p) => { const [, last, then] = p.crimes[crime]; return { p, said: change(then, p.ago[crime]), now: change(last, p.ago[crime]) }; });
+  const down = seen.filter((r) => r.said <= -0.05);
+  return { seen, down, smaller: down.filter((r) => r.now >= (2 / 3) * r.said), gone: down.filter((r) => r.now >= 0) };
+}
+
+/** The same in words: a warning about this year is worth what it would have been worth a year ago. */
+export function lastYear(rape, robbery) {
+  const many = (n) => (n ? count(n) : 'none');
+  return `We know how the drops of a year ago ended. Then, ${rape.down.length} departments had rapes down 5% or more. With the counts that they have now, ${many(rape.smaller.length)} of those drops are at least a third smaller${rape.gone.length ? `, and ${rape.gone.length} of them ${rape.gone.length === 1 ? 'is' : 'are'} gone` : ''}. In robberies, ${many(robbery.smaller.length)} of ${robbery.down.length} ${robbery.smaller.length > 1 ? 'are' : 'is'} at least a third smaller${robbery.gone.length ? `, and ${robbery.gone.length} ${robbery.gone.length === 1 ? 'is' : 'are'} gone` : robbery.smaller.length ? ', and none is gone' : ''}.`;
 }
 
 /** The drops of 5% or more, and which of any drops are not there beside the first count. */
@@ -190,4 +219,11 @@ export function national({ through, whole, crimes }) {
     + (a < 0 && b >= 0 ? ` The drop is not there${flat ? ', and a rise that small could be chance' : ''}.` : a < 0 && b - a >= 0.01 ? ` Part of the drop is only that last year has had more time to fill up${flat ? ', and the rest could be chance' : ''}.` : '')
     + (grew === null ? '' : ` The count of last year had grown in ${grew} of the ${many}.`)
     + (Math.abs(c - d) >= 0.01 ? '' : turn(c) === turn(d) ? ` Robberies are ${turn(c)} both ways.` : ` With robberies the two ways give almost the same: ${turn(c)} and ${turn(d)}.`);
+}
+
+/** How the survey of a year before ended, in the same departments. */
+export function nationalEnded({ through, crimes }) {
+  const [rape, robbery] = ['rape', 'robbery'].map((crime) => { const [, , last, then, , ago] = crimes[crime]; return [change(then, ago), change(last, ago)]; });
+  const exact = (x) => Math.abs(100 * x).toFixed(1);
+  return `The survey of a year before shows how that ends. In these same departments it had rapes ${tell(rape[0], exact)} for ${period(`${through.slice(0, 4) - 1}${through.slice(4)}`)}, and with the counts that they have sent since then, ${turned(...rape, exact)}. Robberies were ${tell(robbery[0], exact)}, and now ${turned(...robbery, exact)}.`;
 }

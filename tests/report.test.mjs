@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { THEM, alone, asPrinted, beside, both, byChance, drops, far, first, gone, half2026, headline, holding, kept, later, leap, luck, month, national, newest, part, past, period, question, title, typed } from '../docs/report.js';
+import { THEM, alone, asPrinted, beside, both, byChance, drops, ended, faded, far, first, gone, half2026, headline, holding, kept, lastYear, later, leap, luck, month, national, nationalEnded, newest, part, past, period, question, title, typed } from '../docs/report.js';
 
 const [P, N, X, FBI] = ['printed', 'survey', 'index', 'fbi'].map((name) => JSON.parse(readFileSync(new URL(`../docs/${name}.json`, import.meta.url), 'utf8')));
 const grew = (crime) => P.grew[crime].map((g) => g[2]);
@@ -58,6 +58,13 @@ test('without it, the old reports decide', () => {
   for (const crime of Object.keys(P.grew)) assert.ok(typed({ now: 100, last: 100 }, grew(crime)).verdict !== 'early', crime);
 });
 
+test('the drop of the report can be chance too', () => {
+  assert.equal(byChance(0.182, 0.004, { x: -0.128, far: 0.176 }), 'With counts of this size, chance alone moves the change by up to 18 points either way, so even the drop of 13% could be chance.');
+  assert.match(byChance(0.078, 0.054, { x: -0.047, far: 0.077 }), /, so this rise could be chance, and so could the drop of 4\.7%\.$/);
+  assert.match(byChance(0.05, -0.12, { x: -0.18, far: 0.05 }), /by up to 5 points either way\.$/);
+  assert.match(byChance(0.05, -0.02, null), /, so this drop could be chance\.$/);
+});
+
 test('a change that can be chance is not called a rise or a fall', () => {
   const says = (now, last, then, crime) => title(typed({ now, last, then }, grew(crime)));
   assert.deepEqual([says(410, 390, null, 'burglary'), says(100, 130, null, 'rape'), says(980, 1000, null, 'robbery'), says(980, 1000, 1001, 'robbery')],
@@ -100,7 +107,7 @@ test('every department of the page has words that make sense', () => {
   for (const [by, places] of [['own', P.places], ['survey', N.places], ['index', X.places]]) for (const p of places) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
     if (then === undefined || then === null) continue;
     const r = { who: p.who ?? `the ${p.name} police`, what: p.calls?.[crime] ?? THEM[crime], to: p.through, now, last, then, about: by === 'own' && from.length > 0, by };
-    for (const text of [Math.min(now, last, then) < 50 ? both(r) : beside(r), question(r)]) assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
+    for (const text of [Math.min(now, last, then) < 50 ? both(r) : beside(r), question(r), p.ago[crime] ? ended({ ...r, ago: p.ago[crime] }) : '']) assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
     assert.ok(alone(r).startsWith('The '), alone(r));
     said++;
   }
@@ -155,6 +162,27 @@ test('a count of last year that jumped is not compared: the page says why, and w
   assert.ok(many > 20, `${many}`);
 });
 
+test('how the change of a year ago ended', () => {
+  const dallas = { what: 'rapes', to: '2026-12-28', last: 266, then: 231.1, ago: 291.6 };
+  assert.equal(ended(dallas), 'It happened a year ago too: their report had rapes down 21% for the same dates of 2025, and with the count that it has now, that drop is 8.8%.');
+  assert.match(ended({ ...dallas, too: false }), /^A year ago their report had rapes down 21% .* that drop is 8\.8%\.$/, 'this year does not depend on it');
+  assert.equal(ended({ what: 'rapes', to: '2026-09-30', last: 432, then: 362, ago: 393, by: 'survey' }), 'It happened a year ago too: the national survey had rapes down 7.9% for the same dates of 2025, and with the count that it has now, they were up 9.9%.');
+  assert.match(ended({ ...dallas, last: 340, then: 310, by: 'index' }), /the Crime Index had rapes up 6\.3% .* with the count that it has now, that rise is 17%\.$/);
+  assert.match(ended({ ...dallas, last: 215 }), /^The change of a year ago moved too: .* that drop is 26%\.$/);
+  assert.match(ended({ ...dallas, what: 'robberies', last: 231, then: 231 }), /^A year ago their report had robberies down 21% .* with the count that it has now, they still are\.$/);
+  assert.match(ended({ ...dallas, last: 291.6 }), /with the count that it has now, they were the same as the year before\.$/);
+  // Of the drops of 5% or more. A place with few cases has no count of the year before last, and one that prints last year as it stood then had nothing to correct.
+  const town = (last, then, ago) => [{ crimes: { rape: [100, last, then] }, ago: { rape: ago } }];
+  const some = faded([town(90, 80, 100), town(87, 80, 100), town(86, 80, 100), town(100, 80, 100), town(110, 80, 100), town(100, 96, 100), town(140, 120, 100), [{ crimes: { rape: [100, 20, 10] }, ago: {} }], [{ keeps: true, ...town(90, 80, 100)[0] }]], 'rape');
+  assert.deepEqual([some.seen, some.down, some.smaller, some.gone].map((list) => list.length), [7, 5, 4, 2]);
+  assert.equal(lastYear(some, { down: [1, 2, 3], smaller: [], gone: [] }), 'We know how the drops of a year ago ended. Then, 5 departments had rapes down 5% or more. With the counts that they have now, 4 of those drops are at least a third smaller, and 2 of them are gone. In robberies, none of 3 is at least a third smaller.');
+  assert.match(lastYear(some, { down: [...Array(146).keys()], smaller: [1, 2, 3, 4], gone: [] }), /In robberies, 4 of 146 are at least a third smaller, and none is gone\.$/);
+  assert.match(lastYear(some, { down: [1, 2, 3], smaller: [1], gone: [1] }), /In robberies, 1 of 3 is at least a third smaller, and 1 is gone\.$/);
+  // With what the page has today: more than one in five of the drops in rapes, and hardly any in robberies.
+  const each = [P.places, N.places, X.places].flat().reduce((all, p) => ((all[`${p.name}, ${p.state}`] ??= []).push(p), all), {}), [rape, robbery] = ['rape', 'robbery'].map((crime) => faded(Object.values(each), crime));
+  assert.ok(rape.down.length > 40 && rape.smaller.length > rape.down.length / 5 && robbery.down.length > 100 && robbery.smaller.length < robbery.down.length / 15, `${rape.smaller.length} of ${rape.down.length}, ${robbery.smaller.length} of ${robbery.down.length}`);
+});
+
 test('which drops are still there beside the first count of last year', () => {
   const town = (...counts) => [{ crimes: { rape: counts } }];
   const rape = drops([town(100, 120, 98), town(100, 120, 100), town(90, 100, 92), town(80, 100, 99), town(99, 100, 97), town(130, 100, 90), town(130, 100, 110), town(30, 60, 58), town(60, 80, 49), town(60, 80)], 'rape');
@@ -207,7 +235,11 @@ test('what the national survey says, whatever it is', () => {
   assert.doesNotMatch(national(survey([56, 15582, 16194, 15377], [57, 815, 1000, 900])), /obber/, 'only when they agree');
   assert.match(national(survey([56, 15582, 16194, 15377, 43])), /could be chance\. The count of last year had grown in 43 of the 56\. Robberies are down 13% both ways\.$/);
   assert.deepEqual(['2027-03-31', '2027-06-30', '2027-09-30', '2027-12-31'].map(period), ['January to March 2027', 'January to June 2027', 'January to September 2027', '2027']);
-  for (const s of N.surveys) assert.doesNotMatch(national(s), /NaN|undefined|null|Infinity/);
+  for (const s of N.surveys) assert.doesNotMatch(national(s) + nationalEnded(s), /NaN|undefined|null|Infinity/);
+  // How the one of a year before ended.
+  const two = (rape, robbery) => nationalEnded({ through: '2026-09-30', crimes: { rape: [56, 1, ...rape.slice(0, 2), 43, rape[2]], robbery: [56, 1, ...robbery.slice(0, 2), 30, robbery[2]] } });
+  assert.equal(two([16194, 15377, 16456], [43304, 43199, 53756]), 'The survey of a year before shows how that ends. In these same departments it had rapes down 6.6% for January to September 2025, and with the counts that they have sent since then, that drop is 1.6%. Robberies were down 19.6%, and now that drop is 19.4%.');
+  assert.match(two([1010, 960, 1000], [801, 801, 1000]), /that they have sent since then, they were up 1\.0%\. Robberies were down 19\.9%, and now they still are\.$/);
 });
 
 test('the newest months of the site of the FBI', () => {

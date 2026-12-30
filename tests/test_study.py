@@ -124,6 +124,17 @@ def test_what_was_printed_a_year_before():
     assert printed.printed_then({date(2025, 8, 24): 236}, date(2026, 8, 23)) == (235, [date(2025, 8, 24)])      # one day more
 
 
+def test_what_a_change_of_a_year_ago_was_compared_with():
+    # The report of a year ago had 233 rapes beside 294. It is of three days more, so both are taken back by the same three days, and the change is still the one that was printed.
+    rows = {("Detroit", date(2025, 12, 31), "rape"): (233, 294), ("Detroit", date(2026, 12, 28), "rape"): (232, 266)}
+    pair, = printed.pairs(rows)
+    assert (pair["last_year_then"], pair["before_that"]) == (231.1, 291.6) and abs(231.1 / 291.6 - 233 / 294) < 0.0005
+    assert printed.enough(pair) and not printed.enough({**pair, "before_that": 49})
+    # Between two reports, both are the point between them.
+    rows = {("Detroit", date(2025, 11, 29), "rape"): (100, 200), ("Detroit", date(2025, 12, 13), "rape"): (120, 210), ("Detroit", date(2026, 12, 6), "rape"): (90, 115)}
+    assert [(pair["last_year_then"], pair["before_that"]) for pair in printed.pairs(rows)] == [(110, 205)]
+
+
 def test_a_count_that_falls_is_a_typing_error():
     some = [(date(2026, 3, 7), 100, 90), (date(2026, 3, 14), 10, 9), (date(2026, 3, 21), 120, 110)]
     assert printed.in_order(some) == [some[0], some[2]]
@@ -258,6 +269,9 @@ def test_the_table_of_the_national_survey_in_the_readme(monkeypatch):
     assert [out[date(year, month, day)] for month, day in ((9, 30), (6, 30), (3, 31)) for year in (2026, 2025)] == ["2026-11-12", "2025-11-03", "2026-08-01", "2025-08-01", "2026-05-06", "2025-05-05"]
     fell = [pair for pair in good if (pair["crime"], pair["through"]) == ("rape", date(2026, 9, 30)) and pair["printed"] < 0]
     assert f"In {sum(pair['same_age'] >= 0 for pair in fell)} of the {len(fell)} departments" in words
+    first, now = ({crime: 100 * (1 - survey.add_up(good, date(2026, 9, 30), crime)[k] / survey.before_that(good, date(2026, 9, 30), crime)) for crime in ("rape", "robbery")} for k in (3, 2))
+    assert f"it had rapes down {first['rape']:.1f}% for January to September 2025" in words and f"since then, that drop is {now['rape']:.1f}%" in words
+    assert f"Robberies were down {first['robbery']:.1f}%, and now that drop is {now['robbery']:.1f}%" in words
     assert f"had grown in {survey.grown(good, date(2026, 9, 30), 'rape')} of the {survey.add_up(good, date(2026, 9, 30), 'rape')[0]} departments" in words
 
 
