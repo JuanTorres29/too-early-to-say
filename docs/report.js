@@ -46,7 +46,7 @@ export function beside(r) {
   if (Math.abs(a - b) < 0.01) return asPrinted(r);
   const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`, old = r.about ? '' : `the ${count(Math.round(r.then))} `;
   return `${counted(r)}, ${way(b, `${much} more than`, `${much} fewer than`, r.about ? 'about as many as' : 'as many as', r.about ? 0.005 : 0.0005)} ${old}${by.then}.`
-    + ` ${by.now} shows ${way(a, `a rise of ${size(a)}%`, `a drop of ${size(a)}%`, 'no change')} because ${r.last > r.then ? `${its} now includes cases that were added later` : `some cases are no longer in ${its}`}.`;
+    + ` ${by.now} shows ${way(a, `a rise of ${size(a)}%`, `a drop of ${size(a)}%`, 'no change')} because ${its} has ${r.last > r.then ? 'grown' : 'gone down'} since then.`;
 }
 
 const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], few = (n) => (n < 10 ? words[n - 1] : n);
@@ -75,7 +75,35 @@ export function question({ what, to, last, then = null, about = false, by = 'own
   const both = by === 'own' ? `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one ${old ? `of ${long(old.day)}, with ${few(old.more)} more day${old.more > 1 ? 's' : ''}, had` : 'that you published a year earlier had'}`
     : `In the ${by === 'survey' ? `national survey of police chiefs of ${long(to)}` : `Crime Index of ${month(to)}`}, your department has ${count(last)} ${what} for ${dates}. In the one of a year earlier it had`;
   if (leapt) return `${both} ${count(then)}${whole === null ? '' : `, and in the one for all of ${day.slice(0, 4)} it had ${count(whole)}`}. Is the ${count(last)} a mistake, or ${changed}? If you changed it, how many were there in each of the two years, counted the same way?`;
-  return `${both} ${old ? count(old.count) : `${about ? 'about ' : ''}${count(Math.round(then))}`}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does ${to.slice(0, 4)} look beside that count?`;
+  return `${both} ${old ? count(old.count) : `${about ? 'about ' : ''}${count(Math.round(then))}`}. Why did that count ${last > then ? 'grow: late reports' : 'go down: corrections'}, cases that changed category, or a new way of counting? And how does ${to.slice(0, 4)} compare with the first count?`;
+}
+
+/** What to do with what they answer. */
+export const ANSWERS = 'If cases came in late or changed category, this year’s count will move too, and the change from the first count is the one to print. If they count another way now, neither change can be printed until they give both years counted the same way.';
+
+/**
+ * Of the drops that the departments show in one crime, which ones are still there beside last year's first count. `each` has
+ * what there is of every department, one for each source, in the order in which the page picks them. The cases that have to be
+ * enough are those of last year: a small count of this one is what a drop looks like. A department that prints last year as it
+ * stood then is left out, because its change is the one to print.
+ */
+export function drops(each, crime) {
+  const seen = each.map((some) => some.find((p) => !p.keeps && kept(p.crimes[crime]) && Math.min(p.crimes[crime][1], p.crimes[crime][2]) >= FEW)).filter(Boolean)
+    .map((p) => { const [now, last, then] = p.crimes[crime]; return { p, now, last, then, usual: change(now, last), fair: change(now, then) }; });
+  const down = seen.filter((r) => r.usual < 0), up = seen.filter((r) => r.usual > 0);
+  return { seen, down, gone: gone(down), half: down.filter((r) => r.fair < 0 && r.fair > r.usual / 2), up, more: up.filter((r) => r.fair > r.usual) };
+}
+
+/** The drops of 5% or more, and which of any drops are not there beside the first count. */
+export const far = (down) => down.filter((r) => r.usual <= -0.05), gone = (down) => down.filter((r) => r.fair >= 0);
+
+/** What the drops of all the crimes say together: that most hold up, and which ones to check. */
+export function holding(each) {
+  const sum = (many) => each.reduce((s, t) => s + many(t), 0), [rape, robbery] = ['rape', 'robbery'].map((crime) => each.find((t) => t.crime === crime)), n = rape.gone.length, held = robbery.down.length - robbery.gone.length;
+  const large = sum((t) => far(t.down).length), lost = sum((t) => gone(far(t.down)).length), ours = gone(far(rape.down)).length;
+  return [`Most do. The departments here show ${count(large)} drops of 5% or more in ${words[each.length - 1]} crimes. Beside last year’s first count, the one that they had a year earlier, ${lost ? `${count(large - lost)} of them are still there. Of the ${lost} that are not, ${ours} ${ours === 1 ? 'is' : 'are'} in rapes.` : 'all of them are still there.'}`,
+    `${ours > lost / 2 ? 'So rapes are the ones to check. ' : ''}In ${rape.down.length} departments with at least ${FEW} rapes last year, this year’s count is lower: ${n} of those drops ${n === 1 ? 'is' : 'are'} not there, and ${rape.half.length} more ${rape.half.length === 1 ? 'loses over half of its' : 'lose over half of their'} size. In robberies, ${held === robbery.down.length ? `all ${held}` : `${held} of ${robbery.down.length}`} drops are still there.`,
+    `The same gap hides rises. In ${rape.more.length} of the ${rape.up.length} departments where rapes look higher, the rise is larger beside the first count.`];
 }
 
 /**
@@ -156,9 +184,10 @@ export const period = (d) => `${{ '03': 'January to March ', '06': 'January to J
 
 /** What the last national survey says of rapes: as published, and in the departments that counted the same thing in the one of a year before. */
 export function national({ through, whole, crimes }) {
-  const [, all, before] = whole.rape, [many, now, last, then] = crimes.rape, a = change(now, last), b = change(now, then), flat = Math.abs(b) < luck(now, then);
+  const [, all, before] = whole.rape, [many, now, last, then, grew = null] = crimes.rape, a = change(now, last), b = change(now, then), flat = Math.abs(b) < luck(now, then);
   const [, held, was, had] = crimes.robbery, c = change(held, was), d = change(held, had), turn = (x) => way(x, `up ${size(x)}%`, `down ${size(x)}%`, 'the same');
   return `The survey of ${period(through)} has rapes ${turn(change(all, before))}. In the ${many} departments that counted the same thing both times they are ${turn(a)} as published, and ${turn(b)} beside the counts that the same departments had sent a year before.`
     + (a < 0 && b >= 0 ? ` The drop is not there${flat ? ', and a rise that small could be chance' : ''}.` : a < 0 && b - a >= 0.01 ? ` Part of the drop is only that last year has had more time to fill up${flat ? ', and the rest could be chance' : ''}.` : '')
+    + (grew === null ? '' : ` The count of last year had grown in ${grew} of the ${many}.`)
     + (Math.abs(c - d) >= 0.01 ? '' : turn(c) === turn(d) ? ` Robberies are ${turn(c)} both ways.` : ` With robberies the two ways give almost the same: ${turn(c)} and ${turn(d)}.`);
 }

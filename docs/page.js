@@ -1,5 +1,5 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, first, half2026, indexed, kept, later, leap, long, luck, month, monthly, national, newest, part, past, period, question, size, title, typed, upper } from './report.js';
+import { ANSWERS, MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, drops, far, first, gone, half2026, holding, indexed, kept, later, leap, long, luck, month, monthly, national, newest, part, past, period, question, size, title, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
 const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi'].map(json)), D = await json('data');
@@ -300,7 +300,7 @@ onWidth($('grew'), (W) => {
 
 const cut = ({ what, to, now, last }) => { const x = now / last - 1; return `${upper(what)} are ${Math.abs(x) < 0.0005 ? 'the same as in' : `${x > 0 ? 'up' : 'down'} ${size(x)}% from`} ${to.slice(0, 4) - 1}.`; };
 const proof = (good, bad = '', from = '') => `<div class="proof">${bad ? `<p class="cut"><s>${escape(bad)}</s></p>` : ''}<p class="sentence">${escape(good)}</p>${from && `<p class="from">${from}</p>`}<button type="button" class="copy">Copy it</button></div>`;
-const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button></div>`;
+const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button>${r.then == null || r.leapt ? '' : `<p class="after">${ANSWERS}</p>`}</div>`;
 
 const SMALL = `With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`;
 const chance = (now, then) => `<p class="text">${byChance(luck(now, then), now / then - 1)}</p>`;
@@ -356,7 +356,7 @@ function beside() {
 }
 
 { const states = Object.keys(DEPARTMENTS), all = states.flatMap((s) => Object.values(DEPARTMENTS[s])), good = all.filter((some) => some.some((p) => Object.values(p.crimes).some(kept))), of = (source) => all.filter((some) => some.some((p) => p.by === source)).length;
-  $('report-many').textContent = `There are ${all.length} departments here, in ${states.filter((s) => s !== 'DC').length} states and Washington, D.C., and ${good.length === all.length ? 'all' : good.length} of them can be compared with what they had counted a year earlier. The counts come from their own reports (${of('own')}), from the national survey of police chiefs (${of('survey')}) and from the Crime Index (${of('index')}).`; }
+  $('report-many').textContent = `There are ${all.length} departments here, in ${states.filter((s) => s !== 'DC').length} states and Washington, D.C., and ${good.length === all.length ? 'all' : good.length} of them can be compared with what they had counted a year earlier. The counts come from their own reports (${of('own')}), from the national survey of police chiefs (${of('survey')}) and from the Crime Index, formerly the Real-Time Crime Index (${of('index')}).`; }
 
 // A link can open one department and one crime: ?city=Oakland&crime=total#report. If two states have that name, it needs &state=NY. And &from=index asks for the counts of the Crime Index, and &year=2026 for those of that year while they are here.
 const linked = new URLSearchParams(location.search), DEFAULT = ['CA', 'Los Angeles'];
@@ -381,6 +381,17 @@ $('state').addEventListener('change', () => towns());
 $('department').addEventListener('change', () => pick());
 for (const id of ['sources', 'years']) $(id).addEventListener('click', ({ target: { dataset } }) => { if (dataset.by || dataset.year) { pick(dataset.by ?? shown.by, dataset.year); $(id).querySelector('[aria-pressed=true]').focus(); } });
 $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); });
+
+// --- Which drops hold up ---
+
+{ const all = Object.values(DEPARTMENTS).flatMap((towns) => Object.values(towns)), sources = all.map((some) => Object.keys(FROM).map((by) => some.filter((p) => p.by === by)).filter((years) => years.length));
+  const each = ['rape', 'murder', 'larceny', 'aggravated assault', 'burglary', 'car theft', 'robbery'].map((crime) => ({ crime, ...drops(sources.map((list) => list.map((years) => first(years, crime))), crime) }));
+  const share = (t) => t.gone.length / Math.max(1, t.down.length), part = (kind, n) => (n ? `<i class="${kind}" style="flex:${n}"></i>` : ''), lost = (list) => `<b>${gone(list).length}</b> of ${list.length}`;
+  holding(each).forEach((text, k) => { $(`drops-${k}`).textContent = text; });
+  $('stack').innerHTML = `<thead><tr><th scope="col">Drops in</th><th class="lane"></th><th scope="col">Not there</th><th scope="col" class="h">Over half is not there</th><th scope="col">Not there, of the drops of 5% or more</th></tr></thead><tbody>${each.sort((a, b) => share(b) - share(a)).map(({ crime, down, half }) => `<tr><th scope="row">${upper(THEM[crime])}</th><td class="lane"><div class="stack" aria-hidden="true">${part('g', gone(down).length)}${part('h', half.length)}${part('w', down.length - gone(down).length - half.length)}</div></td><td>${lost(down)}</td><td class="h">${half.length}</td><td>${lost(far(down))}</td></tr>`).join('')}</tbody>`;
+  const every = each.flatMap(({ crime, gone: some }) => some.sort((a, b) => b.now - a.now).map((r) => ({ ...r, crime })));
+  $('gone-many').textContent = `The ${every.length} drops that are not there, small and large`;
+  $('gone').innerHTML = `<tr><th>Department</th><th>Crime</th><th>From January 1 to</th><th>This year</th><th>Last year, as counted now</th><th>Last year, as counted a year earlier</th><th>Change, as published</th><th>Change from the first count</th></tr>${every.map(({ p, crime, now, last, then, usual, fair }) => `<tr><td><a href="?${new URLSearchParams({ city: p.name, state: p.state, crime, from: p.by, year: p.through.slice(0, 4) })}#report">${p.name}, ${p.state}</a></td><td>${upper(THEM[crime])}</td><td>${long(p.through)}</td><td>${count(now)}</td><td>${count(last)}</td><td>${count(Math.round(then))}</td><td class="quiet">${signed(usual)}</td><td><b>${signed(fair)}</b></td></tr>`).join('')}`; }
 
 // --- The numbers of a report, typed by hand ---
 

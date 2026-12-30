@@ -184,6 +184,11 @@ def add_up(some, through, crime):
     return [len(part), *(sum(pair[field] for pair in part) for field in ("this_year", "last_year", "last_year_then"))]
 
 
+def grown(some, through, crime):
+    """In how many of those departments the count of last year is higher than the one that they had sent."""
+    return sum(pair["last_year"] > pair["last_year_then"] for pair in some if pair["through"] == through and pair["crime"] == crime)
+
+
 def quarters(good, crime):
     """The comparisons with enough cases, in the surveys to March, June, September and December."""
     return [[pair for pair in good if pair["crime"] == crime and pair["through"].month == month and min(pair["last_year"], pair["last_year_then"]) >= FEW] for month in (3, 6, 9, 12)]
@@ -209,7 +214,7 @@ def report(rows, reports):
     surveys, places = [], []
     for day in sorted({pair["through"] for pair in some}):
         whole = {crime: [counts for (_, through, c), counts in rows.items() if (through, c) == (day, crime)] for crime in CRIMES}
-        surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: add_up(good, day, crime) for crime in CRIMES},
+        surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: [*add_up(good, day, crime), grown(good, day, crime)] for crime in CRIMES},
                             whole={crime: [len(counts), *map(sum, zip(*counts))] for crime, counts in whole.items()}))
     for name, day in ((name, day) for name in sorted({name for name, _, _ in rows}) for day in shown({through for place, through, _ in rows if place == name}, max(reports))):
         before = year_before(day)
@@ -249,7 +254,7 @@ if __name__ == "__main__":
         grew = [pair["grew"] for pair in good if pair["crime"] == crime and min(pair["last_year"], pair["last_year_then"]) >= FEW]
         print(f"{crime}: {len(grew)} with {FEW} cases or more; last year's count had grown in {sum(g > 0 for g in grew)} and gone down in {sum(g < 0 for g in grew)}, {statistics.median(grew):+.1%} in the middle one")
         for survey in surveys:
-            many, this, last, then = survey["crimes"][crime]
+            many, this, last, then, _ = survey["crimes"][crime]
             print(f"  {survey['through']} {many} departments: {this:,} this year, {last:,} last year, {then:,} then | published {this / last - 1:+.1%}, beside what they had sent {this / then - 1:+.1%} | grew {last / then - 1:+.1%}")
     print("rape, the last survey, if the departments are drawn again:", "from {:+.1%} to {:+.1%}".format(*margin(good, date.fromisoformat(surveys[-1]["through"]), "rape")))
     sys.exit(not fine)

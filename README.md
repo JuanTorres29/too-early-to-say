@@ -42,6 +42,31 @@ fall was 26%. The Chronicle thought that the real one could be 20% or less.
 The report is still made in the same way. The one of August 23, 2026, had crime down 20% for the year, and beside
 [the one of a year earlier](#when-the-police-only-publish-a-report) it was down 13%.
 
+## Which drops hold up
+
+Most do. We put the newest count of every department [on the page](#when-the-police-only-publish-a-report) beside last year's
+first count, the one that the same department had a year earlier. This is what was left of the drops on December 30, 2026:
+
+| Drops in | Not there | Over half is not there | Not there, of the drops of 5% or more |
+| --- | ---: | ---: | ---: |
+| Rapes | 20 of 95 | 12 | 10 of 76 |
+| Murders | 2 of 30 | 1 | 1 of 28 |
+| Larcenies | 17 of 377 | 13 | 0 of 298 |
+| Aggravated assaults | 7 of 250 | 5 | 0 of 185 |
+| Burglaries | 4 of 324 | 4 | 0 of 299 |
+| Car thefts | 3 of 329 | 3 | 0 of 310 |
+| Robberies | 1 of 156 | 1 | 0 of 145 |
+
+Of the 1,341 drops of 5% or more, 1,330 are still there, and 10 of the other 11 are in rapes. The same gap hides rises: in 38 of
+the 59 departments where rapes look higher, the rise is larger beside the first count.
+
+- A department is there once for each crime: with its own report or, if there is none, with the national survey or the Crime
+  Index. It needs at least 50 cases last year in both counts. This year's count can be smaller, because that is what a drop
+  looks like.
+- A drop that is still there can also be chance. The page says it for each department.
+- The table of [the page](https://juantorres29.github.io/too-early-to-say/#drops) is made again each Monday, and it lists the
+  drops that are not there, one by one.
+
 ## The newest months of the FBI's site
 
 The [site of the FBI](https://cde.ucr.cjis.gov) gives the crimes of each month in the whole country. This is what it had on
@@ -81,8 +106,8 @@ since 2024, or 555 for robberies. They are not the whole country, but they are t
 
 Every three months the Major Cities Chiefs Association publishes
 [what almost 70 of the largest departments](https://majorcitieschiefs.com/resources/) in the country have counted so far
-in the year, beside the same dates of last year. The news repeats its totals. In November 2026 they were
-[robberies down 13.3%, aggravated assaults 4% and rapes 3.8%](https://foxnews.com/us/murders-plunge-us-cities-americans-reclaim-streets-thugs).
+in the year, beside the same dates of last year. Its totals make national news. In November 2026 they were
+[robberies down 13.3%, aggravated assaults 4% and rapes 3.8%](https://www.axios.com/2026/11/12/violent-crime-homicide-us-cities-trump).
 
 The same departments had sent the count of last year when that year was going on, and it is in the survey of a year
 before. We read the 27 surveys from March 2020 to September 2026 and put each one beside that:
@@ -98,8 +123,9 @@ before. We read the 27 surveys from March 2020 to September 2026 and put each on
 | 2022 | 52 | -2.8% | -0.5% | +6.1% | +6.1% |
 | 2021 | 52 | +2.9% | +5.9% | -3.3% | -2.9% |
 
-The drop of 2026 is not there. In 12 of the 35 departments that published fewer rapes than last year, there were as many or
-more than they had sent for the same dates a year before.
+The drop of 2026 is not there. In the survey to September, the count of last year had grown in 43 of the 56 departments.
+In 12 of the 35 departments that published fewer rapes than last year, there were as many or more than they had sent for the
+same dates a year before.
 
 It happens every time. In the 23 surveys since 2021 that have another one to stand beside, the count of last year's rapes had
 grown, by 4.5% on average, and the one of robberies by 0.3%. It grows as late reports do, more the newer the cases are:
@@ -119,7 +145,7 @@ by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 
 - This does not say that rapes rose. If the departments are drawn again at random, the change goes from -2.5% to +5.5%.
 - The survey to September came out on November 12 in 2026 and on November 3 in 2025, so the count of 2026 had nine more days.
   Those to June came out on August 1 both years, and those to March on May 6 and May 5.
-- The surveys warn that their data are preliminary. Few of the stories that repeat them do.
+- The surveys warn that their data are preliminary.
 
 The counts of each department are in [`data/survey.csv`](data/survey.csv), the link of each survey in
 [`data/survey_reports.csv`](data/survey_reports.csv) and each comparison in [`results/survey.csv`](results/survey.csv).
@@ -127,7 +153,7 @@ Every Monday the page of the association is read, and a new survey is added on i
 
 ## The newer the months, the better they look
 
-The [Crime Index](https://crimeindex.org/) of AH Datalytics puts together every month what more than 500 departments
+The [Crime Index](https://crimeindex.org/) of AH Datalytics, formerly the Real-Time Crime Index, puts together every month what more than 500 departments
 have counted. It says that its last months are preliminary, and it keeps every old release. We read the 29 of them, from
 June 2024 to October 2026, so each one can stand beside the one of a year before, and we can see how it ended:
 
