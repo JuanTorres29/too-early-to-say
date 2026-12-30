@@ -87,10 +87,10 @@ table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-nu
 /* --- the drops that hold up --- */
 #stack { margin-top: 12px; } #stack th, #stack td { padding: 0 0 0 24px; height: 46px; vertical-align: middle; white-space: nowrap; } #stack thead th { height: auto; padding-bottom: 4px; white-space: normal; max-width: 9.5em; } #stack th:first-child { padding-left: 0; } #stack tbody th { font-size: 16px; color: var(--ink); border-top: 1px solid var(--rule); } #stack .lane { width: 56%; }
 .stack { display: flex; gap: 2px; height: 20px; } .stack i { min-width: 3px; } .stack .g, .key .g::before { background: var(--ink); } .stack .h, .key .h::before { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px var(--ink); } .stack .w, .key .w::before { background: var(--rule); }
-.key .g::before, .key .h::before, .key .w::before { width: 15px; height: 15px; vertical-align: -2px; } #gone { min-width: 920px; } #gone th:nth-child(2), #gone td:nth-child(2) { text-align: left; }
+.key .g::before, .key .h::before, .key .w::before { width: 15px; height: 15px; vertical-align: -2px; } #record-table { min-width: 0; } #record-table td + td { white-space: nowrap; } #gone { min-width: 920px; } #gone th:nth-child(2), #gone td:nth-child(2) { text-align: left; }
 #answer { margin-top: 40px; scroll-margin-top: 24px; } .verdict { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.028em; line-height: 1.05; }
 .proof { margin-top: 24px; padding: 26px 28px 28px; background: var(--paper); border-radius: 4px; max-width: 860px; } .proof p { font: 500 25px/1.42 var(--print); text-wrap: pretty; } .proof p + p { margin-top: 18px; }
-.proof .from { margin-top: 14px; font: 400 15px/1.5 var(--sans); color: var(--quiet); } .cut { color: var(--quiet); } .cut s { text-decoration: line-through var(--pencil) 2.5px; } .proof button { margin-top: 20px; }
+.proof .from { margin-top: 14px; font: 400 15px/1.5 var(--sans); color: var(--quiet); } .cut { color: var(--quiet); } .cut s { text-decoration: line-through var(--pencil) 2.5px; } .both { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .why { margin-top: 26px; display: grid; gap: 2px; } #answer .scroll { max-width: 860px; } .error { color: var(--pencil); font-weight: 600; margin-top: 16px; }
 
 .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 56px; margin-top: 36px; list-style: none; } .rules p { margin-top: 8px; }
@@ -100,7 +100,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 @media (max-width: 700px) { #watch, #watch tbody { display: block; } #watch thead { display: none; } #watch tr { display: grid; grid-template-columns: minmax(0, 1fr) 5.2em 5.2em; align-items: baseline; border-top: 1px solid var(--rule); } #watch tr.told { display: block; border: 0; } #watch tbody th, #watch td { border: 0; padding-left: 0; } #watch tbody th span { display: block; margin: -10px 0 6px; } #watch td.lane { grid-column: 1 / -1; grid-row: 2; width: auto; padding: 0; } #watch td.none { grid-column: 1 / -1; padding: 0 0 12px; height: auto; } #watch td.quiet:not(.none)::before { content: ""; display: inline-block; width: 5px; height: 12px; margin-right: 6px; background: var(--wet); vertical-align: -1px; } #watch td b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--ink); } }
 @media (max-width: 700px) { #stack, #stack thead, #stack tbody { display: block; } #stack tr { display: grid; grid-template-columns: minmax(0, 1fr) 5.6em 6.8em; align-items: baseline; border-top: 1px solid var(--rule); padding: 10px 0 14px; } #stack thead tr { border: 0; padding: 0 0 6px; align-items: end; } #stack th, #stack td, #stack tbody th { height: auto; border: 0; padding: 0; } #stack .h, #stack thead .lane { display: none; } #stack td.lane { grid-column: 1 / -1; grid-row: 2; width: auto; margin-top: 8px; } #stack .stack .h { display: block; } }
 @media (max-width: 820px) { .rules { grid-template-columns: 1fr; } .pair, .three, .even { grid-template-columns: 1fr; gap: 40px; } }
-@media (max-width: 560px) { body { font-size: 16px; } .wrap { padding: 0 18px; } .top { padding-bottom: 56px; } section, .check { padding: 56px 0; } section + .check, .check + section { padding-top: 56px; } .asof { font-size: 19px; } .proof { padding: 20px 18px 22px; } .proof p { font-size: 21px; } .headline { margin-top: 32px; } }
+@media (max-width: 560px) { body { font-size: 16px; } #record-table th, #record-table td { padding-left: 12px; } #record-table th:first-child, #record-table td:first-child { padding-left: 0; } #record-table td b { display: block; } .wrap { padding: 0 18px; } .top { padding-bottom: 56px; } section, .check { padding: 56px 0; } section + .check, .check + section { padding-top: 56px; } .asof { font-size: 19px; } .proof { padding: 20px 18px 22px; } .proof p { font-size: 21px; } .headline { margin-top: 32px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -121,7 +121,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
 
 <div class="check" id="check"><div class="wrap">
   <h2>Check a number before it runs</h2>
-  <p class="text">The police say that crime went up or down. Look up what they had counted a year earlier, or type the numbers in front of you. You get a sentence that can be printed, and what to ask them first.</p>
+  <p class="text">The police say that crime went up or down. Look up what they had counted a year earlier, or type the numbers in front of you. You get a sentence that can be printed, what to ask them first, and how often that has been right.</p>
   <h3 class="or" id="report">Look up your police department</h3>
   <p class="text" id="report-many"></p>
   <div class="pick"><select id="state" aria-label="State"></select><select id="department" aria-label="Department"></select><select id="printed-crime" aria-label="Crime"></select></div>
@@ -177,8 +177,18 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
   <p class="text" id="drops-3"></p>
   <p class="key small" style="margin-top:26px"><span class="g">not there beside last year’s first count</span><span class="h">over half of it is not there</span><span class="w">still there</span></p>
   <table id="stack"></table>
-  <p class="text small quiet" style="margin-top:18px">Each bar has all the drops in that crime. A department is here once for each crime, with its own report or, if there is none, with the national survey or the Crime Index, and only if it had at least 50 cases last year in both counts. A drop that is still there can be chance too, and the box above says it for each department.</p>
+  <p class="text small quiet" style="margin-top:18px">Each bar has all the drops in that crime. A department is here once for each crime, with its own report or, if there is none, with the national survey or the Crime Index, and only if it had at least 50 cases last year in both counts. A drop that is still there can be chance too, and the box above says it for each department. For crimes other than rape the first count is not always the better guide, so a drop that is not there can be real.</p>
   <details><summary id="gone-many"></summary><div class="scroll"><table id="gone"></table></div></details>
+</div></section>
+
+<section id="record"><div class="wrap">
+  <h2>How often this is right</h2>
+  <p class="text" id="record-0"></p>
+  <p class="text" id="record-1"></p>
+  <p class="text" id="record-2"></p>
+  <p class="text" id="record-3"></p>
+  <div class="scroll"><table id="record-table"></table></div>
+  <p class="text small quiet" style="margin-top:14px">Only the times when the two changes were a point or more apart are in the table. In the first two rows, last year’s count had grown. A department is there once for each year in its own reports, up to four times for each year in the survey and once for each month in the index, always with 50 cases or more. Every one of them is in <a href="https://github.com/JuanTorres29/too-early-to-say/blob/main/results/record.csv">a table</a>.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -279,6 +289,7 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; }
     <p>The code, the counts and the tests are <a href="https://github.com/JuanTorres29/too-early-to-say">on GitHub</a>, free to use.</p>
   </div>
   <h3 class="or" id="corrections">Corrections</h3>
+  <p class="text">December 30, 2026: Until that day, the page said that the change from last year’s first count was the one to print for every crime. We had not tried it on old numbers. It holds for rapes when last year’s count has grown. For most of the other crimes it is no better than the published change, and when last year’s count has gone down it is worse. Now the page says which change to print in each case, and <a href="#record">how often that was right</a>.</p>
   <p class="text">December 29, 2026: Until that day, the page set the rapes and the total of Chicago in 2026, and the total of Washington on December 28, beside older reports that did not count the same thing. The changes that it gave for them were wrong, and they are not here any more. Now each new report goes through two checks that look for a count that jumps and for a change of categories.</p>
   <p class="text">If you find a mistake, <a href="https://github.com/JuanTorres29/too-early-to-say/issues">tell us</a>. It will be fixed, and it will be written here.</p>
 </div></section>

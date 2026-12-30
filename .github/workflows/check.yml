@@ -30,8 +30,9 @@ jobs:
           python -m study.printed
           python -m study.survey
           python -m study.crime_index
+          python -m study.record
           python -m study.fbi
-          git diff --exit-code data/fbi.csv results docs/data.json docs/printed.json docs/survey.json docs/index.json docs/fbi.json
+          git diff --exit-code data/fbi.csv results docs/data.json docs/printed.json docs/survey.json docs/index.json docs/record.json docs/fbi.json
 
       - name: The study against a made-up city, and the words against the results
         run: pip install pytest==9.2.0 && python -m pytest -q tests

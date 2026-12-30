@@ -8,6 +8,8 @@ export const month = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 export const count = (n) => n.toLocaleString('en-US');
 export const size = (x) => { const p = Math.abs(100 * x); return p >= 9.95 ? p.toFixed(0) : p.toFixed(1); };
 export const upper = (s) => s[0].toUpperCase() + s.slice(1);
+/** A percentage with its article: a 13% drop, an 8.3% drop, an 11% drop. */
+const an = (x) => `${/^(8|11$|18$)/.test(size(x)) ? 'an' : 'a'} ${size(x)}%`;
 export const THEM = { rape: 'rapes', robbery: 'robberies', 'aggravated assault': 'aggravated assaults', murder: 'murders', burglary: 'burglaries', larceny: 'larcenies', 'car theft': 'car thefts', violent: 'violent crimes', property: 'property crimes', total: 'crimes' };
 
 /** How far chance alone can move the change between two counts, either way. */
@@ -22,9 +24,9 @@ export function byChance(far, x, printed = null) {
 
 // Who printed the numbers: the department, the national survey with what the department sent, or the Crime Index.
 const PAPERS = {
-  own: { name: 'Their report', then: 'in their report from a year earlier', now: 'The new report', a: 'report' },
-  survey: { name: 'The national survey', then: 'in the national survey from a year earlier', now: 'The new survey', a: 'survey' },
-  index: { name: 'The Crime Index', then: 'in the Crime Index from a year earlier', now: 'The new one', a: 'release' },
+  own: { name: 'Their report', then: 'had counted at the same point a year earlier', now: 'The new report', a: 'report' },
+  survey: { name: 'The national survey', then: 'had reported to the national survey a year earlier', now: 'The new survey', a: 'survey' },
+  index: { name: 'The Crime Index', then: 'the Crime Index had a year earlier', now: 'The new release', a: 'release' },
 };
 const paper = (r) => PAPERS[r.by ?? 'own'];
 
@@ -39,15 +41,18 @@ export const alone = (r) => `${counted(r)}.`;
 export const both = (r) => `${counted(r)}. ${paper(r).name} has ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}${r.then != null && Math.round(r.then) !== r.last ? `, and a year earlier it had ${r.about ? 'about ' : ''}${count(Math.round(r.then))}` : ''}.`;
 
 /** The change as the report has it. */
-export const asPrinted = (r) => { const a = change(r.now, r.last); return `${counted(r)}, ${way(a, `${size(a)}% more than`, `${size(a)}% fewer than`, 'the same as')} the ${count(r.last)} of the same dates of ${r.to.slice(0, 4) - 1}.`; };
+export const asPrinted = (r) => { const a = change(r.now, r.last); return `${counted(r)}, ${way(a, `${size(a)}% more than`, `${size(a)}% fewer than`, 'the same as')} the ${count(r.last)} for the same dates of ${r.to.slice(0, 4) - 1}.`; };
 
-/** With the report of a year earlier at hand. `about` is for a count that falls between the reports of two days, and `by` says who printed it. */
+/** The same with the first count of last year behind it, for when that one is not the better one to compare with. */
+export const asTwo = (r) => `${asPrinted(r)} The ${r.to.slice(0, 4) - 1} count was ${r.about ? 'about ' : ''}${count(Math.round(r.then))} a year earlier.`;
+
+/** The change from the first count of last year, and why the report has another one. `about` is for a count that falls between the reports of two days, and `by` says who printed it. */
 export function beside(r) {
-  const a = change(r.now, r.last), b = change(r.now, r.then), by = paper(r), its = `its number for ${r.to.slice(0, 4) - 1}`;
+  const a = change(r.now, r.last), b = change(r.now, r.then), by = paper(r), flat = Math.abs(b) < (r.about ? 0.005 : 0.0005);
   if (Math.abs(a - b) < 0.01) return asPrinted(r);
-  const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`, old = r.about ? '' : `the ${count(Math.round(r.then))} `;
-  return `${counted(r)}, ${way(b, `${much} more than`, `${much} fewer than`, r.about ? 'about as many as' : 'as many as', r.about ? 0.005 : 0.0005)} ${old}${by.then}.`
-    + ` ${by.now} shows ${way(a, `a rise of ${size(a)}%`, `a drop of ${size(a)}%`, 'no change')} because ${its} has ${r.last > r.then ? 'grown' : 'gone down'} since then.`;
+  const much = r.about ? `about ${Math.round(Math.abs(100 * b))}%` : `${size(b)}%`, whose = r.by === 'index' ? '' : / sheriff$/.test(r.who) ? 'the sheriff ' : 'they ';
+  return `${counted(r)}, ${flat ? `${r.about ? 'about ' : ''}as many as` : `${much} ${b > 0 ? 'more' : 'fewer'} than`} ${r.about || flat ? '' : `the ${count(Math.round(r.then))} `}${whose}${by.then}.`
+    + ` ${by.now} shows ${way(a, `${an(a)} rise`, `${an(a)} drop`, 'no change')} because the ${r.to.slice(0, 4) - 1} count has since ${r.last > r.then ? 'grown' : 'fallen'} to ${count(r.last)}.`;
 }
 
 const tell = (x, how = size) => way(x, `up ${how(x)}%`, `down ${how(x)}%`, 'the same as the year before');
@@ -62,7 +67,34 @@ const turned = (said, now, how = size) => (said * now <= 0 || Math.abs(now) < 0.
 export function ended({ what, to, last, then, ago, by = 'own', too = true }) {
   const said = change(then, ago), now = change(last, ago), { name } = PAPERS[by];
   const lead = !too || Math.abs(now - said) < 0.01 ? 'A year ago ' : now > said ? 'It happened a year ago too: ' : 'The change of a year ago moved too: ';
-  return `${lead}${name[0].toLowerCase()}${name.slice(1)} had ${what} ${tell(said)} for the same dates of ${to.slice(0, 4) - 1}, and with the count that it has now, ${turned(said, now)}.`;
+  return `${lead}${name[0].toLowerCase()}${name.slice(1)} had ${what} ${tell(said)} for the same dates of ${to.slice(0, 4) - 1}, and with the count it has now, ${turned(said, now)}.`;
+}
+
+/** Whether the count of the year before last grew too in its own first year. A department that changes how it counts does it once, and late cases come every year. */
+export const habitual = ({ to, habit }) => (habit >= 0.01 ? `The ${to.slice(0, 4) - 2} count grew ${size(habit)}% in its first year too, so this does not look like a one-time change in how they count.`
+  : `The ${to.slice(0, 4) - 2} count ${habit <= -0.01 ? `went down ${size(habit)}%` : 'hardly moved'} in its first year, so this may be a one-time change in how they count.`);
+
+// --- Which of the two changes to print, by what old numbers say ---
+
+const FEWEST = 7;         // with less than this many old comparisons, one source says too little of a crime
+
+/**
+ * What happened in old numbers like this one, when the two changes were a point or more apart: [the times that the change from the first
+ * count was the closer one a year later, of how many], from what source, and in what kind of case. `habit` is how much the count of the
+ * year before last had grown in its own first year, if it is known. If one source has too few of a kind, the next one answers.
+ */
+export function alike(R, { by = 'own', crime, last, then, habit = null }) {
+  const base = last > then ? 'grew' : 'fell', kind = base === 'fell' || habit === null ? base : habit >= 0.01 ? 'again' : 'once';
+  const order = by === 'own' ? [['own', kind], ['own', base], ['survey', kind], ['survey', base]] : [[by, kind], ['survey', kind], [by, base], ['survey', base]];
+  const found = [...order, ['index', base], ['own', base]].map(([source, k]) => ({ by: source, kind: k, n: R[source]?.[crime]?.[k] })).find(({ n }) => n?.[1] >= FEWEST);
+  return found ?? null;
+}
+
+/** The better one: at least six times in ten, and more than chance would give in so many tries. */
+export function better(found) {
+  if (!found) return 'neither';
+  const [won, of] = found.n, sure = Math.abs(won - of / 2) > 0.98 * Math.sqrt(of);
+  return sure && won >= 0.6 * of ? 'first' : sure && won <= 0.4 * of ? 'report' : 'neither';
 }
 
 const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], few = (n) => (n < 10 ? words[n - 1] : n);
@@ -87,15 +119,24 @@ export function later({ through, before, crimes }, crime) {
 /** What to ask the department before the story runs. `old` is that later report, and `leapt` is for a count that jumped. */
 export function question({ what, to, last, then = null, about = false, by = 'own', old = null, leapt = false, whole = null }) {
   const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`, changed = `did you change ${what === THEM.total ? 'which crimes you count' : `what you count as ${what}`}`;
-  if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since. And ${changed} in between?`;
-  const both = by === 'own' ? `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one ${old ? `of ${long(old.day)}, with ${few(old.more)} more day${old.more > 1 ? 's' : ''}, had` : 'that you published a year earlier had'}`
-    : `In the ${by === 'survey' ? `national survey of police chiefs of ${long(to)}` : `Crime Index of ${month(to)}`}, your department has ${count(last)} ${what} for ${dates}. In the one of a year earlier it had`;
-  if (leapt) return `${both} ${count(then)}${whole === null ? '' : `, and in the one for all of ${day.slice(0, 4)} it had ${count(whole)}`}. Is the ${count(last)} a mistake, or ${changed}? If you changed it, how many were there in each of the two years, counted the same way?`;
+  if (then === null) return `Could you send me the crime report you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases from those dates have come in since. And ${changed} in between?`;
+  const both = by === 'own' ? `Your ${long(to)}, report has ${count(last)} ${what} for ${dates}. The ${old ? `${long(old.day)}, report, with ${few(old.more)} more day${old.more > 1 ? 's' : ''}, had` : 'one you published a year earlier had'}`
+    : `In the ${by === 'survey' ? `national survey of police chiefs for ${period(to)}` : `Crime Index for ${period(to)}`}, your department has ${count(last)} ${what} for ${to.slice(5, 7) === '12' ? '' : 'the same dates of '}${day.slice(0, 4)}. In the one from a year earlier, it had`;
+  if (leapt) return `${both} ${count(then)}${whole === null ? '' : `, and in the one for all of ${day.slice(0, 4)}, it had ${count(whole)}`}. Is the ${count(last)} a mistake, or ${changed}? If you changed it, how many were there in each of the two years, counted the same way?`;
   return `${both} ${old ? count(old.count) : `${about ? 'about ' : ''}${count(Math.round(then))}`}. Why did that count ${last > then ? 'grow: late reports' : 'go down: corrections'}, cases that changed category, or a new way of counting? And how does ${to.slice(0, 4)} compare with the first count?`;
 }
 
-/** What to do with what they answer. */
-export const ANSWERS = 'If cases came in late or changed category, this year’s count will move too, and the change from the first count is the one to print. If they count another way now, neither change can be printed until they give both years counted the same way.';
+const PLACE = { own: 'old reports from police departments', survey: 'old national surveys', index: 'old releases of the Crime Index' };
+const KIND = { grew: (what) => `last year’s count of ${what} had grown`, again: (what) => `last year’s count of ${what} had grown, and the count of the year before had too`, once: (what) => `last year’s count of ${what} had grown, and the count of the year before had not`, fell: (what) => `last year’s count of ${what} had gone down` };
+
+/** What to do with what they answer, and how often that was right. `found` is what `alike` gives. */
+export function answers({ what, by = 'own' }, found) {
+  const best = better(found), [won, of] = found?.n ?? [], here = found ? `In ${PLACE[found.by]} where ${KIND[found.kind](what)}, ` : '', times = (n) => `${count(n)} times out of ${count(of)}.`;
+  const { own, survey, index } = { own: 'their report', survey: 'the survey', index: 'the index' }, theirs = { own, survey, index }[by];
+  return `If cases came in late or changed category, ${{ first: 'this year’s count will move too, so print the change from the first count.', report: `print the change in ${theirs}, with both counts.`, neither: `give both counts with the change in ${theirs}.` }[best]} `
+    + (found ? `${here}${{ first: `it was the better one ${times(won)}`, report: `it was the better one ${times(of - won)}`, neither: `neither change was better: the one from the first count won ${times(won)}` }[best]} ` : '')
+    + 'If they count another way now, neither change can be printed until they give you both years counted the same way.';
+}
 
 /**
  * Of the drops that the departments show in one crime, which ones are still there beside last year's first count. `each` has
@@ -135,15 +176,31 @@ export function holding(each) {
     `The same gap hides rises. In ${rape.more.length} of the ${rape.up.length} departments where rapes look higher, the rise is larger beside the first count.`];
 }
 
+const SIX = ['robbery', 'aggravated assault', 'murder', 'burglary', 'larceny', 'car theft'];
+
+/** How often the change from the first count was the better one in all the old numbers: the words, and the rows of a table with one column for each source. */
+export function tried(R) {
+  const sources = ['own', 'survey', 'index'], seven = ['rape', ...SIX], all = sources.reduce((s, source) => s + seven.reduce((n, crime) => n + (R[source][crime]?.all ?? 0), 0), 0);
+  const add = (crimes, kind) => sources.map((source) => crimes.map((crime) => R[source][crime]?.[kind] ?? [0, 0]).reduce(([a, b], [n, of]) => [a + n, b + of]));
+  const { low, middle, grew, again, once } = R.survey.rape, off = (x) => `${Math.abs(x).toFixed(1)} points too ${x < 0 ? 'low' : 'high'}`, times = ([n, of]) => `${count(n)} times out of ${count(of)}`, others = add(SIX, 'grew');
+  return {
+    texts: [`We tried it on ${count(all)} old numbers that have had a year to settle, from the departments’ own reports, the national survey and the Crime Index. For each one we took the change that was published, the change from the first count, and the change that there was a year later, with twelve more months of late cases in both years. The better of the first two is the one that came closer to the last.`,
+      `For rapes, the first count is the better guide. The changes in the survey were ${off(low[0])}, on average, and the ones from the first count were ${off(low[1])}. When last year’s count had grown and the two changes were a point or more apart, the one from the first count was the better one ${times(grew)}. It was ${times(again)} if the count of the year before had grown too, and ${times(once)} if it had not. It is still a guess: half of the time it missed by more than ${middle[1].toFixed(1)} points.`,
+      `For the other crimes it depends on how soon the number comes out. The report of a department comes out days after the last case, and there the first count was the better one ${times(others[0])}. The survey and the index wait a month or more. By then most of the late cases are in, and neither change is better. When last year’s count has gone down, the published change is usually the better one.`,
+      'So the page does not cross out every number. For each crime it says which change to print, and how often that was right.'],
+    rows: [['Rapes', ...add(['rape'], 'grew')], ['The other six crimes', ...others], ['All seven, when last year’s count had gone down', ...add(seven, 'fell')]],
+  };
+}
+
 /**
  * The numbers of any report, typed by hand. `grew` is how much the count of last year had grown when the same police printed
  * it again a year later, one for each of the old reports. A drop is gone if last year's count grew by `needed` or more.
- * `small` is a change that can be chance.
+ * `small` is a change that can be chance. `best` says which of the two changes is the one to print, when they are not the same.
  */
-export function typed({ now, last, then = null }, grew) {
+export function typed({ now, last, then = null }, grew, best = 'first') {
   const usual = change(now, last), fair = then === null ? NaN : change(now, then), small = Math.abs(then === null ? usual : fair) < luck(now, then ?? last);
   if (Math.min(now, last, then ?? last) < FEW) return { verdict: 'few', usual, fair, small };
-  if (then !== null) return { verdict: Math.abs(usual - fair) < 0.01 ? 'agree' : 'differ', usual, fair, small };
+  if (then !== null) return Math.abs(usual - fair) < 0.01 ? { verdict: 'agree', usual, fair, small } : best === 'first' ? { verdict: 'differ', usual, fair, small } : { verdict: 'two', usual, fair, small: Math.abs(usual) < luck(now, last) };
   const mean = grew.reduce((s, g) => s + g, 0) / grew.length, needed = last / now - 1, times = usual < 0 ? grew.filter((g) => g >= needed).length : 0;
   return { verdict: times >= grew.length / 10 && times ? 'early' : mean < 0.01 ? 'print' : usual < 0 ? 'less' : 'more', usual, fair, small, mean, needed, times, of: grew.length, up: grew.filter((g) => g > 0).length };
 }
@@ -172,6 +229,19 @@ export function first(years, crime) {
   return ready.find((p) => Math.min(...p.crimes[crime].slice(0, 3)) >= FEW) ?? ready[0] ?? years[0];
 }
 
+// --- The link of one answer: #san-antonio-tx-murder-survey-2026 ---
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const LINK = new RegExp(`^#?(.+)-([a-z]{2})-(${Object.keys(THEM).map(slug).join('|')})(?:-(own|survey|index))?(?:-(20[0-9]{2}))?$`);
+
+export const linkOf = ({ name, state, by, through }, crime) => `#${slug(name)}-${state.toLowerCase()}-${slug(crime)}-${by}-${through.slice(0, 4)}`;
+
+/** What a link asks for. `named` finds the department in the names of its state. */
+export function readLink(link) {
+  const found = link.match(LINK);
+  return found && { named: (names) => names.find((name) => slug(name) === found[1]), state: found[2].toUpperCase(), crime: Object.keys(THEM).find((crime) => slug(crime) === found[3]), from: found[4], year: found[5] };
+}
+
 const CLOSE = 'Too close to call';
 
 /** In one line, what the two changes say together. */
@@ -185,6 +255,7 @@ export const title = ({ verdict, usual, fair, small }) => ({
   less: small ? 'Too early to say' : 'It fell, but probably by less',
   more: small ? CLOSE : 'It rose, and probably by more',
   differ: headline(usual, fair, small),
+  two: small ? CLOSE : 'Give both counts',
   agree: small ? CLOSE : 'Good to print',
   print: small ? CLOSE : 'Good to print',
 }[verdict]);
@@ -208,8 +279,8 @@ export function newest({ version, crimes }) {
 /** What the FBI's site says now of the first half of 2026. */
 export const half2026 = ({ version, half }) => `On ${long(version)}, the same six months on its site were ${half.rape.at(-1)[1] < 0 ? 'down' : 'up'} ${size(half.rape.at(-1)[1])}% in rapes and ${half.robbery.at(-1)[1] < 0 ? 'down' : 'up'} ${size(half.robbery.at(-1)[1])}% in robberies.`;
 
-/** The dates of a national survey, which always begin in January. */
-export const period = (d) => `${{ '03': 'January to March ', '06': 'January to June ', '09': 'January to September ' }[d.slice(5, 7)] ?? ''}${d.slice(0, 4)}`;
+/** From January to the month of that day, or the whole year. */
+export const period = (d) => `${{ '01': 'January ', 12: '' }[d.slice(5, 7)] ?? `January to ${MONTHS[d.slice(5, 7) - 1]} `}${d.slice(0, 4)}`;
 
 /** What the last national survey says of rapes: as published, and in the departments that counted the same thing in the one of a year before. */
 export function national({ through, whole, crimes }) {
@@ -225,5 +296,5 @@ export function national({ through, whole, crimes }) {
 export function nationalEnded({ through, crimes }) {
   const [rape, robbery] = ['rape', 'robbery'].map((crime) => { const [, , last, then, , ago] = crimes[crime]; return [change(then, ago), change(last, ago)]; });
   const exact = (x) => Math.abs(100 * x).toFixed(1);
-  return `The survey of a year before shows how that ends. In these same departments it had rapes ${tell(rape[0], exact)} for ${period(`${through.slice(0, 4) - 1}${through.slice(4)}`)}, and with the counts that they have sent since then, ${turned(...rape, exact)}. Robberies were ${tell(robbery[0], exact)}, and now ${turned(...robbery, exact)}.`;
+  return `The survey of a year before shows how that ends. In these same departments it had rapes ${tell(rape[0], exact)} for ${period(`${through.slice(0, 4) - 1}${through.slice(4)}`)}, and with the counts they have sent since then, ${turned(...rape, exact)}. Robberies were ${tell(robbery[0], exact)}, and now ${turned(...robbery, exact)}.`;
 }

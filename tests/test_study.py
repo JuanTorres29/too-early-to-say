@@ -8,7 +8,7 @@ from datetime import date
 
 import pytest
 
-from study import crime_index, fbi, printed, survey
+from study import crime_index, fbi, printed, record, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -397,6 +397,60 @@ def test_the_table_of_the_index_in_the_readme(monkeypatch):
         assert f"For robberies they were {off('robbery', 'printed_change'):.1f} and {off('robbery', 'same_age_change'):.1f}" in words
         assert all(float(results[r, "rape"]["printed_change"]) < float(results[r, "rape"]["change_today"]) for r in then[:-1]), "always lower"
 
+
+# --- How often each change was right ---
+
+def test_an_old_number_is_settled_a_year_later():
+    first, second, third = date(2024, 9, 30), date(2025, 9, 30), date(2026, 9, 30)
+    # In the first town rapes come in late every year: 100 become 120, and nothing changed. The second one fell from 120 to 100, and its first count was short that year only.
+    rows = {("late", first, "rape"): (100, 120), ("late", second, "rape"): (100, 120), ("late", third, "rape"): (100, 120),
+            ("fell", first, "rape"): (100, 120), ("fell", second, "rape"): (100, 120), ("fell", third, "rape"): (90, 100), ("few", first, "rape"): (30, 40), ("few", second, "rape"): (30, 40), ("few", third, "rape"): (30, 40)}
+    late, fell = sorted(record.settled(list(survey.pairs(rows))), key=lambda row: row["department"], reverse=True)
+    assert [round(late[field], 3) for field in ("published", "first", "later", "grew")] == [-0.167, 0, 0, 0.2]
+    assert [round(fell[field], 3) for field in ("published", "first", "later", "grew")] == [-0.167, 0, -0.167, 0.2]
+    assert late["through"] == second and late["earlier"] is None
+    row = lambda published, first, later, grew, earlier=None: dict(department="town", published=published, first=first, later=later, grew=grew, earlier=earlier)
+    some = [row(-0.10, 0, -0.01, 0.1, 0.02), row(-0.10, 0, -0.09, 0.1, 0.0), row(-0.10, 0, -0.02, 0.1), row(0.10, 0, 0.09, -0.1), row(0.050, 0.055, 0.2, 0.1)]
+    score = record.score(some)
+    assert (score["grew"], score["again"], score["once"], score["fell"], score["all"]) == ([2, 3], [1, 1], [0, 1], [0, 1], 5), "the last one has less than a point between the two"
+
+
+def test_how_much_a_count_had_grown_the_year_before():
+    pair = lambda day, last, then: dict(department="town", crime="rape", through=day, last_year=last, last_year_then=then)
+    some = [pair(date(2025, 12, 20), 110, 100), pair(date(2025, 11, 1), 200, 100), pair(date(2025, 1, 5), 300, 100), pair(date(2024, 12, 27), 400, 100)]
+    assert printed.habit(some, "town", date(2026, 12, 28)) == {"habit": 0.1}, "the nearest day of that year"
+    assert printed.habit(some, "town", date(2026, 8, 1)) == {} and printed.habit(some, "other", date(2026, 12, 28)) == {}
+    assert printed.habit(some, "town", date(2026, 1, 1)) == {"habit": 2}, "not the one of five days before, which is of the year that had just ended"
+    assert printed.habit([pair(date(2025, 12, 20), 55, 49)], "town", date(2026, 12, 28)) == {}, "with few cases it says nothing"
+
+
+def test_how_often_each_change_was_right_in_the_readme(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    words = " ".join(README.split())
+    rows, reports = printed.load()
+    until = lambda rows, day: {key: counts for key, counts in rows.items() if key[1] <= day}
+    old = record.settle({key: counts for key, counts in rows.items() if reports[key[:2]][1] <= "2026-12-30"}, until(survey.load()[0], date(2026, 9, 30)), until(crime_index.load()[0], date(2026, 10, 31)))      # each Monday adds more
+    seven = ("rape", "murder", "aggravated assault", "robbery", "burglary", "larceny", "car theft")
+    of = lambda source, crime: record.score([row for row in old[source] if row["crime"] == crime]) if any(row["crime"] == crime for row in old[source]) else None
+    scores = {(source, crime): of(source, crime) for source in old for crime in seven}
+    assert f"There are {sum(s['all'] for s in scores.values() if s):,} that have had a year to settle" in words
+    says = lambda pair: f"{pair[0]:,} of {pair[1]:,}"
+    for crime, name in zip(seven, ("Rapes", "Murders", "Aggravated assaults", "Robberies", "Burglaries", "Larcenies", "Car thefts")):
+        assert " ".join(f"| {name} | {' | '.join(says(scores[source, crime]['grew']) if scores[source, crime] else '' for source in old)} |".split()) in words, name
+    fell = [[sum(s["fell"][k] for (where, _), s in scores.items() if where == source and s) for k in (0, 1)] for source in old]
+    assert f"in any of the seven | {' | '.join(map(says, fell))} |" in README
+    rape = scores["survey", "rape"]
+    assert f"were {-rape['low'][0]:.1f} points too low, on average, and the ones from the first count were {-rape['low'][1]:.1f} points too low" in words
+    assert f"missed by more than {rape['middle'][1]:.1f} points" in words
+    assert "the first count was better {} times out of {}. If it had not, it was better {} times out of {}".format(*rape["again"], *rape["once"]) in words
+    # With other limits for what counts as having grown the year before.
+    known = [row for row in old["survey"] if row["crime"] == "rape" and row["earlier"] is not None and row["grew"] > 0 and abs(row["published"] - row["first"]) >= record.APART]
+    share = lambda rows: 100 * record.better(rows)[0] / len(rows)
+    groups = [[share([row for row in known if (row["earlier"] >= limit) == side]) for limit in (0, 0.01, 0.02, 0.03, 0.05)] for side in (True, False)]
+    assert "from {:.0f}% to {:.0f}% in the first group, and from {:.0f}% to {:.0f}% in the second".format(*(f(group) for group in groups for f in (min, max))) in words
+
+
+# --- The FBI's site ---
 
 def an_answer(day, cases, people):
     rates = {when: None if n is None else round(1e5 * n / max(people[when], 1), 2) for when, n in cases.items()}
