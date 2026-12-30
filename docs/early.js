@@ -33,7 +33,7 @@ function whole(list, from) {
 }
 
 /**
- * Reads one comparison the usual way and at the same age, and tries both on the years before.
+ * Reads one comparison the usual way and with last year as it stood then, and tries both on the years before.
  * periods[k] has the cases of the same dates k years back; reading is the day after the last one in the data;
  * start is the day from which the data keep the date each case came in; from is the first of the dates, this year.
  * A load of old cases is a change in the records, not people who reported late, so it counts as if it had been there from the

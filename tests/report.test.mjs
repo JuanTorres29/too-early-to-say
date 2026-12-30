@@ -1,0 +1,96 @@
+// The words for the report that the police print, and what is said of a change when nobody kept the report of a year ago.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { alone, asPrinted, beside, both, byChance, headline, luck, question, title, typed } from '../docs/report.js';
+
+const P = JSON.parse(readFileSync(new URL('../docs/printed.json', import.meta.url), 'utf8'));
+const grew = (crime) => P.grew[crime].map((g) => g[2]);
+const houston = { who: 'the Houston police', what: 'rapes', to: '2026-06-30', now: 397, last: 428, then: 384 };
+const angeles = { who: 'the Los Angeles police', what: 'rapes', to: '2026-12-19', now: 1264, last: 1326, then: 1199.1, about: true };
+
+test('what can be printed says what the police say, and what they had said a year before', () => {
+  assert.equal(beside(houston), 'The Houston police had counted 397 rapes in 2026 by June 30. Their report calls that a drop of 7.2%, but the 2025 count in it has grown since they first printed it. A year ago their report had 384 for the same dates, and from that number rapes are up 3.4%.');
+  // A count that falls between two reports is about right, and so is its change.
+  assert.equal(beside(angeles), 'The Los Angeles police had counted 1,264 rapes in 2026 by December 19. Their report calls that a drop of 4.7%, but the 2025 count in it has grown since they first printed it. A year ago their report had about 1,199 for the same dates, and from that number rapes are up about 5%.');
+  assert.match(beside({ ...houston, now: 384, last: 400 }), /and from that number rapes are the same\.$/);
+  assert.match(beside({ ...angeles, now: 1200 }), /and from that number rapes are about the same\.$/);
+  assert.match(beside({ ...houston, last: 397 }), /Their report shows no change, but the 2025 count/);
+  assert.match(beside({ ...houston, last: 350 }), /a rise of 13%, but the 2025 count in it has gone down since they first printed it.*up 3\.4%\.$/);
+});
+
+test('when the count of last year did not move, the change goes as it was printed', () => {
+  assert.equal(beside({ ...houston, now: 300, last: 400, then: 401 }), 'The Houston police had counted 300 rapes in 2026 by June 30, 25% fewer than the 400 of the same dates of 2025.');
+  assert.equal(asPrinted({ ...houston, now: 440, last: 400 }), 'The Houston police had counted 440 rapes in 2026 by June 30, 10% more than the 400 of the same dates of 2025.');
+  assert.match(asPrinted({ ...houston, now: 400, last: 400 }), /, the same as the 400 of the same dates of 2025\.$/);
+});
+
+test('a handful of cases gets both counts and no percentage', () => {
+  const town = { who: 'the Springfield police', what: 'rapes', to: '2026-12-19', now: 22, last: 25, then: null };
+  assert.equal(typed(town, grew('rape')).verdict, 'few');
+  assert.equal(both(town), 'The Springfield police had counted 22 rapes in 2026 by December 19. Their report has 25 for the same dates of 2025.');
+  assert.match(both({ ...town, then: 21 }), /2025, and a year ago it had 21\.$/);
+  assert.match(both({ ...town, then: 25 }), /25 for the same dates of 2025\.$/);
+  assert.equal(typed({ now: 60, last: 70, then: 49 }, grew('rape')).verdict, 'few');
+  assert.equal(typed({ now: 0, last: 70, then: null }, grew('rape')).verdict, 'few');
+});
+
+test('with the report of a year ago, that one decides', () => {
+  assert.equal(typed(houston, grew('rape')).verdict, 'differ');
+  assert.equal(typed({ now: 300, last: 400, then: 401 }, grew('robbery')).verdict, 'agree');
+  const say = (now, last, then) => headline(now / last - 1, now / then - 1);
+  assert.deepEqual([say(397, 428, 384), say(90, 120, 100), say(90, 100, 120), say(120, 110, 100), say(110, 100, 105), say(110, 100, 120)],
+    ['It did not fall', 'It fell by less', 'It fell by more', 'It rose by more', 'It rose by less', 'It did not rise']);
+  assert.deepEqual([headline(-0.1, -0.02, true), headline(0.1, 0.02, true), headline(-0.1, 0.02, true)], ['Too close to call', 'Too close to call', 'It did not fall']);
+  assert.ok(Math.abs(luck(1264, 1199.1) - 0.079) < 0.001, 'in Los Angeles, eight points');
+});
+
+test('without it, the old reports decide', () => {
+  const rape = typed({ now: 1264, last: 1326 }, grew('rape'));                  // the drop that Los Angeles printed
+  assert.equal(rape.verdict, 'early');
+  assert.ok(rape.of >= 47);
+  assert.equal(rape.times, P.grew.rape.filter(([, , g]) => 1264 / (1326 / (1 + g)) >= 1).length, 'the times that the drop would not have been one');
+  const gone = (drop) => { const c = typed({ now: 1000 * (1 - drop), last: 1000 }, grew('rape')); return c.times / c.of; };
+  assert.ok(gone(0.05) > 0.4 && gone(0.05) < 0.6 && gone(0.2) === 0, 'what the README says of a drop of 5% and of 20%');
+  assert.equal(typed({ now: 100, last: 130 }, grew('rape')).verdict, 'less');    // no old report grew that much
+  assert.equal(typed({ now: 130, last: 100 }, grew('rape')).verdict, 'more');
+  assert.equal(typed({ now: 900, last: 1000 }, grew('robbery')).verdict, 'print');
+  assert.equal(typed({ now: 1000, last: 900 }, grew('robbery')).verdict, 'print');
+  assert.equal(typed({ now: 999, last: 1000 }, grew('robbery')).verdict, 'early'); // a drop of a tenth of a point
+  for (const crime of Object.keys(P.grew)) assert.ok(typed({ now: 100, last: 100 }, grew(crime)).verdict !== 'early', crime);
+});
+
+test('a change that can be chance is not called a rise or a fall', () => {
+  const says = (now, last, then, crime) => title(typed({ now, last, then }, grew(crime)));
+  assert.deepEqual([says(410, 390, null, 'burglary'), says(100, 130, null, 'rape'), says(980, 1000, null, 'robbery'), says(980, 1000, 1001, 'robbery')],
+    ['Too close to call', 'Too early to say', 'Too close to call', 'Too close to call']);
+  assert.deepEqual([says(600, 500, null, 'rape'), says(300, 400, null, 'rape'), says(800, 1000, null, 'robbery'), says(800, 1000, 1001, 'robbery'), says(1264, 1326, null, 'rape'), says(397, 428, 384, 'rape'), says(20, 25, null, 'rape')],
+    ['It rose, and probably by more', 'It fell, but probably by less', 'Good to print', 'Good to print', 'Too early to say', 'It did not fall', 'Too few cases for a percentage']);
+  assert.equal(byChance(luck(1264, 1199.1), 1264 / 1199.1 - 1), 'With counts of this size, chance alone moves the change by up to 8 points either way, so this rise could be chance.');
+  assert.match(byChance(0.09, -0.02), /by up to 9 points either way, so this drop could be chance\.$/);
+  assert.match(byChance(0.09, -0.2), /either way\.$/);
+  assert.match(byChance(0.09, 0), /either way\.$/);
+  assert.match(byChance(0.012, 0.3), /by up to a point either way\.$/);
+  assert.match(byChance(0.003, 0.3), /by less than a point either way\.$/);
+});
+
+test('what to ask the police', () => {
+  assert.equal(question(houston), 'Your report of June 30, 2026 has 428 rapes for January 1 to June 30, 2025. The one that you published a year ago had 384. Are the others cases that were reported later, or did they change category? And how does this year look beside the count of a year ago?');
+  assert.match(question({ ...houston, last: 350 }), /Were those cases removed, or did they change category\?/);
+  assert.equal(question({ what: 'rapes', to: '2026-12-19', last: 25 }), 'Could you send me the crime report that you published around December 19, 2025? If nobody kept it, how many rapes did you have that day for January 1 to December 19, 2025? I need the count as it stood then, because more cases of those dates have come in since.');
+  assert.match(question({ what: 'rapes', to: '2028-02-29', last: 25 }), /around February 28, 2027/);
+});
+
+test('every department of the page has words that make sense', () => {
+  let said = 0;
+  for (const p of P.places) for (const [crime, [now, last, then, ...from]] of Object.entries(p.crimes)) {
+    if (!then) continue;
+    const text = beside({ who: p.who, what: p.calls?.[crime] ?? crime, to: p.through, now, last, then, about: from.length > 0 });
+    assert.doesNotMatch(text, /NaN|undefined|null|Infinity/, `${p.name}, ${crime}: ${text}`);
+    assert.ok(text.startsWith('The '), text);
+    said++;
+  }
+  assert.ok(said > 80, `${said}`);
+  assert.equal(alone({ who: 'the police', what: 'murders', to: '2026-01-05', now: 1 }), 'The police had counted 1 murder in 2026 by January 5.');
+  assert.match(alone({ who: 'the police', what: 'robberies', to: '2026-01-05', now: 1 }), /1 robbery in/);
+});
