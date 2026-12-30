@@ -41,9 +41,9 @@ export function beside(r) {
 
 /** What to ask the department before the story runs. */
 export function question({ what, to, last, then = null, about = false }) {
-  const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`;
-  if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since.`;
-  return `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year ago had ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later, or did they change category?' : 'Were those cases removed, or did they change category?'} And how does this year look beside the count of a year ago?`;
+  const day = plusYears(to, -1), dates = `January 1 to ${long(day)}`, changed = `did you change ${what === THEM.total ? 'which crimes you count' : `what you count as ${what}`}`;
+  if (then === null) return `Could you send me the crime report that you published around ${long(day)}? If nobody kept it, how many ${what} did you have that day for ${dates}? I need the count as it stood then, because more cases of those dates have come in since. And ${changed} in between?`;
+  return `Your report of ${long(to)} has ${count(last)} ${what} for ${dates}. The one that you published a year ago had ${about ? 'about ' : ''}${count(Math.round(then))}. ${last > then ? 'Are the others cases that were reported later' : 'Were those cases removed'}, or ${changed}? And how does this year look beside the count of a year ago?`;
 }
 
 /**

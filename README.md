@@ -130,18 +130,19 @@ department in each year:
 
 | | Comparisons | The count of last year had grown | By how much, on average | Change, as printed | Change from what it printed then | Pointed the wrong way |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Rape | 47 | 43 | +5.9% | -7.5% | -2.3% | 5 |
+| Rape | 46 | 42 | +5.8% | -7.7% | -2.6% | 5 |
 | Aggravated assault | 49 | 44 | +1.5% | -2.1% | -0.6% | 3 |
 | Burglary | 43 | 38 | +1.4% | -8.2% | -7.0% | 2 |
 | Robbery | 49 | 38 | +0.6% | -8.7% | -8.2% | 0 |
-| All in the report | 36 | 30 | +1.4% | -5.3% | -4.0% | 3 |
+| All in the report | 35 | 29 | +1.4% | -5.4% | -4.2% | 2 |
 
 The count of rapes is the one that moves. The count of robberies hardly does, so its printed change can be trusted.
 
 On December 19, 2026, the Los Angeles police printed that rapes were down 4.7%, with 1,264 since January 1. Their
 own reports of a year earlier had about 1,199 for the same dates, so they were up 5.4%.
 [The page](https://juantorres29.github.io/too-early-to-say/#printed) does the same for each department, with the newest
-report that has another one to stand beside.
+report that has another one to stand beside. A link can open one city and one crime, as in
+[Oakland](https://juantorres29.github.io/too-early-to-say/?city=Oakland&crime=total#report).
 
 It can be printed right. The Los Angeles County sheriff sets this year beside last year as it stood then: in the
 10 reports that we could compare, from 2022 to 2026, the total is the same as in the report of a year
@@ -154,9 +155,18 @@ before, or one case less. That department is not in the table.
   in proportion to the days.
 - The reports of January and February are not in the table, and neither are the counts under 50.
 - A department that changes its categories cannot be compared with what it had printed. Baltimore did it in 2025, and
-  in July 2024 for rape. Los Angeles did it in 2026 for all but rape, robbery and aggravated assault.
+  in July 2024 for rape. Los Angeles did it in 2026 for all but rape, robbery and aggravated assault, and Chicago for
+  rape and aggravated battery.
+- Some reports also print the count of two years ago, which tells late cases from a change of categories. Few cases
+  come in after so long, but new categories move every year alike. In Los Angeles the count of rapes of 2025 grew
+  10.6% by December 2026, and the one of 2024 grew 2.5% in the same months. In Detroit they grew 11.1% and 1.2%. In
+  Chicago the counts of 2022, 2023 and 2024 grew by 8 to 10%, so its rapes and its total of 2026 are left out.
+- Late cases come in little by little. When the count of last year jumps from one report to the next, and the reports
+  of a year ago do not, that comparison is left out too: it happened in 62 of 11,659.
 - A count can also move because cases are reclassified, and the reports do not say how many were. In Baltimore the
   count of rapes went down when it was printed again.
+- **Correction.** Until December 29, 2026, the page showed the rapes and the total of Chicago in 2026, and the total of
+  Washington on December 28, beside reports that did not count the same thing. The two checks above came from that.
 
 Every Monday the newest report of 12 of them is read and its counts are added to
 [`data/printed.csv`](data/printed.csv). The link of each report is in
@@ -176,7 +186,8 @@ last year's count in the report of a year ago.
 - With fewer than 50 cases, it gives both counts and no percentage.
 
 When chance alone can move counts of that size by more than the change, it says so and leaves the percentage out. And it
-writes the question for the department, because a story like this should not run before asking them.
+writes the question for the department, because a story like this should not run before asking them. The page cannot see
+whether they changed what they count between the two reports, so the question asks for that too.
 [`docs/report.js`](docs/report.js) has the rules and the words.
 
 ## The check of a city's data

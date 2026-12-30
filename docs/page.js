@@ -243,10 +243,12 @@ function beside() {
   const cells = rows.map(([c, v]) => `<tr${c === crime ? ' class="on"' : ''}><td>${upper(p.calls?.[c] ?? THEM[c])}</td><td>${count(v[0])}</td><td>${count(v[1])}</td><td>${v[2] ? count(Math.round(v[2])) : ''}</td>${v[2] && !few(v) ? `<td class="quiet">${signed(v[0] / v[1] - 1)}</td><td><b>${signed(v[0] / v[2] - 1)}</b></td>` : `<td colspan="2" class="quiet small">${v[2] ? 'too few cases' : 'not comparable'}</td>`}</tr>`).join('');
   $('beside').innerHTML = `<div class="scroll"><table><tr><th>January 1 to ${long(p.through)}</th><th>This year</th><th>Last year, as printed now</th><th>Last year, as printed then</th><th>Change, as printed</th><th>Change from what it printed then</th></tr>${cells}</table></div>`
     + (then && !few([now, last, then]) ? proof(sideBySide(r), Math.abs(a - b) >= 0.01 ? cut(r) : '') + `<div class="why">${chance(now, then)}</div>` + (Math.abs(a - b) >= 0.01 ? ask(r) : '') : '')
-    + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints last year’s count as it stood then, so its change can be printed as it is.</p>` : '') + `<p class="text small quiet" style="margin-top:16px">From <a href="${escape(p.report)}">the report of ${day0}</a>${p.before.length ? ` and ${p.before.map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`).join(' and ')}${between ? '. No report was found for the same day, so the count is the point between those two' : near ? '. No report was found for the same day, so the count of that one was adjusted in proportion to the days' : ''}` : ''}.${rows.some(([, v]) => !v[2]) ? ` ${p.why ?? 'Where a cell is empty, the report of a year ago was not found.'}` : ''}</p>`;
+    + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints last year’s count as it stood then, so its change can be printed as it is.</p>` : '') + `<p class="text small quiet" style="margin-top:16px">From <a href="${escape(p.report)}">the report of ${day0}</a>${p.before.length ? ` and ${p.before.map(([d, link]) => `<a href="${escape(link)}">${long(d)}</a>`).join(' and ')}${between ? '. No report was found for the same day, so the count is the point between those two' : near ? '. No report was found for the same day, so the count of that one was adjusted in proportion to the days' : ''}` : ''}.${rows.some(([, v]) => !v[2]) ? ` ${p.why ?? `Where a cell is empty, the report of a year ago was not found${p.jumped.length ? ', or the count of last year jumped from one report to the next, as it does when a department changes what it counts' : ''}.`}` : ''}</p>`;
 }
-options($('department'), P.places.filter((p) => Object.values(p.crimes).some((v) => v[2])).map((p) => [p.name, `${p.name}, ${p.state}`]), 'Los Angeles');
-let wanted = 'rape';
+// A link can open one city: ?city=Oakland&crime=total#report
+const linked = new URLSearchParams(location.search), PRINT = P.places.filter((p) => Object.values(p.crimes).some((v) => v[2]));
+options($('department'), PRINT.map((p) => [p.name, `${p.name}, ${p.state}`]), PRINT.some((p) => p.name === linked.get('city')) ? linked.get('city') : 'Los Angeles');
+let wanted = linked.get('crime') ?? 'rape';
 function crimes() { const list = Object.entries(P.places.find((q) => q.name === $('department').value).crimes).filter(([, v]) => v[2]).map(([c]) => c); options($('printed-crime'), list.map((c) => [c, upper(THEM[c])]), list.includes(wanted) ? wanted : list[0]); beside(); }
 $('department').addEventListener('change', crimes);
 $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime').value; beside(); });
@@ -280,7 +282,7 @@ $('typed').addEventListener('submit', (e) => {
   const parts = {
     few: () => [proof(both(r)), line(`With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`)],
     agree: () => [change, line('Last year’s count is about the same as when they first printed it, so the two can be compared.') + chance(now, then)],
-    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then) + ask(r)],
+    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then) + line('The two counts can be compared only if the department counts the same thing in both reports.') + ask(r)],
     early: () => [proof(alone(r), cut(r)), line(`${old(c, crime)} ${until}`) + ask(r)],
     less: () => [proof(alone(r), cut(r)), line(`${old(c, crime)} ${until}`) + (c.small ? chance(now, last) : '') + ask(r)],
     more: () => [change, line(old(c, crime)) + chance(now, last) + ask(r)],
@@ -426,3 +428,12 @@ $('file').addEventListener('change', async (e) => {
   } catch (error) { $('columns').hidden = true; fail(explain(error)); }
   e.target.value = '';
 });
+
+// The page grows while it is drawn, so the place that a link asks for moves. It is followed for a moment, or until the reader moves.
+const goal = location.hash.length > 1 && $(location.hash.slice(1));
+if (goal) {
+  const follow = new ResizeObserver(() => goal.scrollIntoView({ behavior: 'instant' })), stop = () => follow.disconnect();
+  follow.observe(document.body);
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(event, stop, { once: true, passive: true });
+  setTimeout(stop, 3000);
+}

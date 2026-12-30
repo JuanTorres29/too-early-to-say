@@ -48,7 +48,7 @@ test('with the report of a year ago, that one decides', () => {
 test('without it, the old reports decide', () => {
   const rape = typed({ now: 1264, last: 1326 }, grew('rape'));                  // the drop that Los Angeles printed
   assert.equal(rape.verdict, 'early');
-  assert.ok(rape.of >= 47);
+  assert.ok(rape.of >= 46);
   assert.equal(rape.times, P.grew.rape.filter(([, , g]) => 1264 / (1326 / (1 + g)) >= 1).length, 'the times that the drop would not have been one');
   const gone = (drop) => { const c = typed({ now: 1000 * (1 - drop), last: 1000 }, grew('rape')); return c.times / c.of; };
   assert.ok(gone(0.05) > 0.4 && gone(0.05) < 0.6 && gone(0.2) === 0, 'what the README says of a drop of 5% and of 20%');
@@ -75,9 +75,10 @@ test('a change that can be chance is not called a rise or a fall', () => {
 });
 
 test('what to ask the police', () => {
-  assert.equal(question(houston), 'Your report of June 30, 2026 has 428 rapes for January 1 to June 30, 2025. The one that you published a year ago had 384. Are the others cases that were reported later, or did they change category? And how does this year look beside the count of a year ago?');
-  assert.match(question({ ...houston, last: 350 }), /Were those cases removed, or did they change category\?/);
-  assert.equal(question({ what: 'rapes', to: '2026-12-19', last: 25 }), 'Could you send me the crime report that you published around December 19, 2025? If nobody kept it, how many rapes did you have that day for January 1 to December 19, 2025? I need the count as it stood then, because more cases of those dates have come in since.');
+  assert.equal(question(houston), 'Your report of June 30, 2026 has 428 rapes for January 1 to June 30, 2025. The one that you published a year ago had 384. Are the others cases that were reported later, or did you change what you count as rapes? And how does this year look beside the count of a year ago?');
+  assert.match(question({ ...houston, last: 350 }), /Were those cases removed, or did you change what you count as rapes\?/);
+  assert.equal(question({ what: 'rapes', to: '2026-12-19', last: 25 }), 'Could you send me the crime report that you published around December 19, 2025? If nobody kept it, how many rapes did you have that day for January 1 to December 19, 2025? I need the count as it stood then, because more cases of those dates have come in since. And did you change what you count as rapes in between?');
+  assert.match(question({ what: 'crimes', to: '2026-12-19', last: 25 }), /And did you change which crimes you count in between\?$/);
   assert.match(question({ what: 'rapes', to: '2028-02-29', last: 25 }), /around February 28, 2027/);
 });
 
