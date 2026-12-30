@@ -67,6 +67,27 @@ the 59 departments where rapes look higher, the rise is larger beside the first 
 - The table of [the page](https://juantorres29.github.io/too-early-to-say/#drops) is made again each Monday, and it lists the
   drops that are not there, one by one.
 
+### How the drops of a year ago ended
+
+A warning about this year is worth what it would have been worth a year ago, and that can be checked. A year ago each of
+these departments had a published change too, in its own report, in the survey or in the Crime Index. We take it again with
+the count that last year has now in the place of its first one. The year before is left as it stood then, so each of the two
+has had one year for late cases to come in. On December 30, 2026, this was left of the drops of 5% or more:
+
+| Drops of a year ago in | Drops | At least a third smaller now | Of those, gone |
+| --- | ---: | ---: | ---: |
+| Rapes | 73 | 27 | 4 |
+| Murders | 25 | 2 | 0 |
+| Robberies | 146 | 4 | 0 |
+| Aggravated assaults | 239 | 11 | 1 |
+| Burglaries | 303 | 11 | 0 |
+| Larcenies | 337 | 13 | 0 |
+| Car thefts | 331 | 2 | 0 |
+
+On December 31, 2025, the report of the Dallas police had rapes down 21%. With the cases that it has now for those dates,
+that drop is 8.8%. In Los Angeles it was 18% and now it is 9.4%, and in Detroit it was 20% and now it is 11%. The page says
+it for each department that had at least 50 cases in the three counts.
+
 ## The newest months of the FBI's site
 
 The [site of the FBI](https://cde.ucr.cjis.gov) gives the crimes of each month in the whole country. This is what it had on
@@ -126,6 +147,10 @@ before. We read the 27 surveys from March 2020 to September 2026 and put each on
 The drop of 2026 is not there. In the survey to September, the count of last year had grown in 43 of the 56 departments.
 In 12 of the 35 departments that published fewer rapes than last year, there were as many or more than they had sent for the
 same dates a year before.
+
+The survey of a year before shows how that ends. In the same 56 departments it had rapes down 6.6% for January to September
+2025, and with the counts that they have sent since then, that drop is 1.6%. Robberies were down 19.6%, and now that drop is
+19.4%.
 
 It happens every time. In the 23 surveys since 2021 that have another one to stand beside, the count of last year's rapes had
 grown, by 4.5% on average, and the one of robberies by 0.3%. It grows as late reports do, more the newer the cases are:

@@ -16,7 +16,7 @@ import re
 import sys
 from datetime import date
 
-from study.printed import FEW, get, month_end, shown, year_before
+from study.printed import FEW, enough, get, month_end, shown, year_before
 from study.survey import MOVED, TIMES, add_up, leaps
 
 CRIMES = {"murder": "murder", "rape": "rape", "robbery": "robbery", "assault": "aggravated assault", "burglary": "burglary", "theft": "larceny", "motor": "car theft"}     # its names and the ones of this study
@@ -141,7 +141,7 @@ def fetch(rows, today, departments, releases, open_file=None):
 def pairs(rows):
     for (name, through, crime), (this, last) in sorted(rows.items()):
         if before := rows.get((name, year_before(through), crime)):
-            yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=before[0])
+            yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=before[0], before_that=before[1])
 
 
 def unlike(pair):
@@ -190,12 +190,14 @@ def report(rows, today, departments, releases):
         if not name or not mine.keys() & set(days[-2:]):         # some state programs send theirs a month later. If a department left the index before that, its last counts there may have only a part
             continue
         for day in shown(mine, days[-1]):
-            crimes = {crime: [*rows[code, day, crime]] for crime in SHOWN if (code, day, crime) in rows}
+            crimes, ago = {crime: [*rows[code, day, crime]] for crime in SHOWN if (code, day, crime) in rows}, {}
             for pair in mine[day]:
                 if (code, day, pair["crime"]) in alike:
                     crimes[pair["crime"]].append(pair["last_year_then"])
+                    if enough(pair):
+                        ago[pair["crime"]] = pair["before_that"]
             moved = leaps(mine[day], rows, unlike)
-            places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": moved} if moved else {})))
+            places.append(dict(name=name, state=state, through=str(day), source=source, crimes=crimes, ago=ago, **({"sheriff": True} if sheriff(code, name, state) else {}), **({"moved": moved} if moved else {})))
     drawn = [dict(month=f"{day:%Y-%m}", **{crime: [*table[day, crime][0], *table[day, crime][1]] for crime in DRAWN}) for day in days]
     pathlib.Path("docs/index.json").write_text(json.dumps(dict(releases=drawn, out=len([name for day, name in out if day == days[-1]]), places=places), separators=(",", ":")) + "\n", encoding="utf-8")
     return some, good, table

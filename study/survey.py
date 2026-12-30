@@ -19,7 +19,7 @@ import tempfile
 import urllib.parse
 from datetime import date
 
-from study.printed import FEW, a_day, get, shown, year_before
+from study.printed import FEW, a_day, enough, get, shown, year_before
 
 STATES = {
     "Albuquerque": "NM", "Arlington": "TX", "Atlanta": "GA", "Aurora": "CO", "Austin": "TX", "Baltimore": "MD", "Baltimore County": "MD", "Boston": "MA", "Buffalo": "NY",
@@ -152,9 +152,9 @@ def fetch(rows, reports):
 
 def pairs(rows):
     for (name, through, crime), (this, last) in sorted(rows.items()):
-        then = rows.get((name, year_before(through), crime), (0,))[0]
+        then, before_that = rows.get((name, year_before(through), crime), (0, 0))
         if last and then:
-            yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=then, printed=this / last - 1, same_age=this / then - 1, grew=last / then - 1)
+            yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=then, before_that=before_that, printed=this / last - 1, same_age=this / then - 1, grew=last / then - 1)
 
 
 def moved(some, limit=MOVED):
@@ -182,6 +182,11 @@ def add_up(some, through, crime):
     """How many departments, and their cases of this year, of last year as it stands now and of last year as it stood then."""
     part = [pair for pair in some if pair["through"] == through and pair["crime"] == crime]
     return [len(part), *(sum(pair[field] for pair in part) for field in ("this_year", "last_year", "last_year_then"))]
+
+
+def before_that(some, through, crime):
+    """The cases of the year before last in the same departments, as the survey of a year ago had them. It was the count to compare with then, so it says what was published a year ago, and what that change is now."""
+    return sum(pair["before_that"] for pair in some if pair["through"] == through and pair["crime"] == crime)
 
 
 def grown(some, through, crime):
@@ -214,7 +219,7 @@ def report(rows, reports):
     surveys, places = [], []
     for day in sorted({pair["through"] for pair in some}):
         whole = {crime: [counts for (_, through, c), counts in rows.items() if (through, c) == (day, crime)] for crime in CRIMES}
-        surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: [*add_up(good, day, crime), grown(good, day, crime)] for crime in CRIMES},
+        surveys.append(dict(through=str(day), report=link[day], published=[reports[day][1], reports[year_before(day)][1]], out=len([name for when, name in out if when == day]), crimes={crime: [*add_up(good, day, crime), grown(good, day, crime), before_that(good, day, crime)] for crime in CRIMES},
                             whole={crime: [len(counts), *map(sum, zip(*counts))] for crime, counts in whole.items()}))
     for name, day in ((name, day) for name in sorted({name for name, _, _ in rows}) for day in shown({through for place, through, _ in rows if place == name}, max(reports))):
         before = year_before(day)
@@ -222,11 +227,14 @@ def report(rows, reports):
             continue
         crimes = {crime: [*rows[name, day, crime]] for crime in ("rape", "robbery", "aggravated assault", "murder") if (name, day, crime) in rows}
         mine = [pair for pair in some if (pair["department"], pair["through"]) == (name, day)]
+        ago = {}
         for pair in mine:
             if (day, name) not in unlike and not jumped(pair):
                 crimes[pair["crime"]] += [pair["last_year_then"], str(before)]
+                if enough(pair):
+                    ago[pair["crime"]] = pair["before_that"]
         leapt = leaps(mine, rows, lambda pair: jumped(pair) or pair["crime"] in STEADY and abs(pair["grew"]) > MOVED)
-        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, moved=leapt,
+        places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, ago=ago, moved=leapt,
                            **({"whole": link[date(day.year - 1, 12, 31)]} if any(whole for _, whole in leapt.values()) else {})))
     # How much last year's count had grown, in tenths of a point: what the page knows of a report when nobody kept the one of a year ago.
     parts = {crime: quarters(good, crime) for crime in CRIMES}
@@ -254,7 +262,7 @@ if __name__ == "__main__":
         grew = [pair["grew"] for pair in good if pair["crime"] == crime and min(pair["last_year"], pair["last_year_then"]) >= FEW]
         print(f"{crime}: {len(grew)} with {FEW} cases or more; last year's count had grown in {sum(g > 0 for g in grew)} and gone down in {sum(g < 0 for g in grew)}, {statistics.median(grew):+.1%} in the middle one")
         for survey in surveys:
-            many, this, last, then, _ = survey["crimes"][crime]
-            print(f"  {survey['through']} {many} departments: {this:,} this year, {last:,} last year, {then:,} then | published {this / last - 1:+.1%}, beside what they had sent {this / then - 1:+.1%} | grew {last / then - 1:+.1%}")
+            many, this, last, then, _, ago = survey["crimes"][crime]
+            print(f"  {survey['through']} {many} departments: {this:,} this year, {last:,} last year, {then:,} then | published {this / last - 1:+.1%}, beside what they had sent {this / then - 1:+.1%} | grew {last / then - 1:+.1%} | a year ago {then / ago - 1:+.1%}, now {last / ago - 1:+.1%}")
     print("rape, the last survey, if the departments are drawn again:", "from {:+.1%} to {:+.1%}".format(*margin(good, date.fromisoformat(surveys[-1]["through"]), "rape")))
     sys.exit(not fine)

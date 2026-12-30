@@ -534,6 +534,11 @@ def steady(some):
     return sorted(kept, key=lambda pair: (pair["department"], pair["through"], pair["crime"]))
 
 
+def enough(pair):
+    """Whether there are cases to say how the change of a year ago ended: what was published then, and what it is with the count that last year has now."""
+    return min(pair["last_year"], pair["last_year_then"], pair["before_that"]) >= FEW
+
+
 def pairs(rows):
     """Each report beside the one of a year earlier, if the two count the same thing."""
     return steady(beside(rows))
@@ -544,14 +549,15 @@ def beside(rows):
     for (name, through, crime), (this, last) in rows.items():
         series[name, crime, through.year].append((through, this, last))
     good = {(name, through, crime): (this, last) for (name, crime, _), some in series.items() for through, this, last in in_order(some)}
-    counts = defaultdict(dict)
-    for (name, through, crime), (this, _) in good.items():
-        counts[name, crime][through] = this
+    counts, lasts = defaultdict(dict), defaultdict(dict)
+    for (name, through, crime), (this, last) in good.items():
+        counts[name, crime][through], lasts[name, crime][through] = this, last
     for (name, through, crime), (this, last) in sorted(good.items()):
         then = printed_then(counts[name, crime], through)
         changes = CHANGED.get((name, crime), []) + CHANGED.get((name, None), [])
         if then and then[0] and last and not any(then[1][0] < day <= through for day in changes):
             yield dict(department=name, crime=crime, through=through, this_year=this, last_year=last, last_year_then=round(then[0], 1), read_from=then[1],
+                       before_that=round(printed_then(lasts[name, crime], through)[0], 1),             # the year before last, in the same old reports: a year ago, that was the count to compare with
                        printed=this / last - 1, same_age=this / then[0] - 1, grew=last / then[0] - 1)
 
 
@@ -585,13 +591,15 @@ def report(rows, reports):
     for name, how in DEPARTMENTS.items():
         days = shown(compared[name], newest) if name in compared else sorted(through for place, through in reports if place == name)[-1:]      # those that have another one to stand beside or, if there is none, the last one
         for through in days:
-            crimes = {crime: [*rows[name, through, crime]] for crime in CRIMES if (name, through, crime) in rows}
+            crimes, ago = {crime: [*rows[name, through, crime]] for crime in CRIMES if (name, through, crime) in rows}, {}
             for pair in some:
                 if pair["department"] == name and pair["through"] == through:
                     crimes[pair["crime"]] += [pair["last_year_then"], *(str(day) for day in pair["read_from"])]
+                    if enough(pair):
+                        ago[pair["crime"]] = pair["before_that"]
             places.append(dict(name=name, state=how["state"], every=how["every"], who=how.get("who", f"the {name} police"), calls=how.get("calls", {}), why=how.get("why"), keeps=how.get("keeps", False),
                                jumped=[crime for crime, counts in crimes.items() if len(counts) == 2 and (name, through, crime) in before],
-                               through=str(through), report=reports[name, through][0], crimes=crimes,
+                               through=str(through), report=reports[name, through][0], crimes=crimes, ago=ago,
                                before=[[day, reports[name, date.fromisoformat(day)][0], {crime: rows[name, date.fromisoformat(day), crime][0] for crime, counts in crimes.items() if day in counts[3:]}]
                                        for day in sorted({day for counts in crimes.values() for day in counts[3:]})]))      # the reports of a year earlier, and what they had counted
     grew = {crime: [[pair["department"], pair["through"].year, *(round(pair[field], 4) for field in ("grew", "printed", "same_age"))] for pair in by_year(some, crime)] for crime in CRIMES}

@@ -1,5 +1,5 @@
 import { ENTERED, FEW, caught, check, day, fromTable, guess, iso, open, periods, plusDays, span, table, yearAt } from './early.js';
-import { ANSWERS, MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, drops, far, first, gone, half2026, holding, indexed, kept, later, leap, long, luck, month, monthly, national, newest, part, past, period, question, size, title, typed, upper } from './report.js';
+import { ANSWERS, MONTHS, THEM, alone, asPrinted, beside as sideBySide, both, byChance, count, drops, ended, faded, far, first, gone, half2026, holding, indexed, kept, lastYear, later, leap, long, luck, month, monthly, national, nationalEnded, newest, part, past, period, question, size, title, typed, upper } from './report.js';
 
 const $ = (id) => document.getElementById(id), json = async (name) => (await fetch(`${name}.json`)).json();
 const rest = Promise.all(['survey', 'index', 'printed', 'half', 'watch', 'places', 'fbi'].map(json)), D = await json('data');
@@ -185,6 +185,7 @@ $('fbi').innerHTML = [['rape', 'Rape'], ['robbery', 'Robbery']].map(([crime, tit
 const TOLD = [['rape', 'Rape'], ['robbery', 'Robbery'], ['aggravated assault', 'Aggravated assault'], ['murder', 'Murder']];
 const surveyed = (crime) => N.surveys.map(({ through, crimes }) => { const [many, now, last, then] = crimes[crime]; return { through, many, now, last, then, published: now / last - 1, fair: now / then - 1 }; });
 $('survey-says').textContent = national(N.surveys.at(-1));
+$('survey-ended').textContent = nationalEnded(N.surveys.at(-1));
 { const many = N.surveys.map((s) => s.crimes.rape[0]), rape = surveyed('rape').map((s) => s.last / s.then - 1), robbery = surveyed('robbery').map((s) => s.last / s.then - 1), up = rape.filter((g) => g > 0).length;
   $('survey-many').textContent = `from ${Math.min(...many)} to ${Math.max(...many)} in each survey`;
   const [now, then] = N.surveys.at(-1).published, days = (new Date(now) - new Date(`${now.slice(0, 4)}${then.slice(4)}`)) / 864e5;          // two surveys do not come out on the same day of the year
@@ -303,7 +304,7 @@ const proof = (good, bad = '', from = '') => `<div class="proof">${bad ? `<p cla
 const ask = (r) => `<div class="ask-them"><h4>Ask them before it runs</h4><p class="sentence">${escape(question(r))}</p><button type="button" class="copy">Copy the question</button>${r.then == null || r.leapt ? '' : `<p class="after">${ANSWERS}</p>`}</div>`;
 
 const SMALL = `With fewer than ${FEW} cases, a few more or a few less can change the story. Give the counts, and let the reader see how small they are.`;
-const chance = (now, then) => `<p class="text">${byChance(luck(now, then), now / then - 1)}</p>`;
+const chance = (now, then, last = then) => `<p class="text">${byChance(luck(now, then), now / then - 1, Math.abs(now / last - now / then) < 0.01 ? null : { x: now / last - 1, far: luck(now, last) })}</p>`;
 
 // --- One department ---
 
@@ -350,7 +351,7 @@ function beside() {
   const careful = worse ? `<p class="text">Careful with the ${what} in ${the(worse)}: the ${year - 1} count was ${count(worse.moved[crime][0])} a year earlier and now it is ${count(worse.crimes[crime][1])}. ${go(worse, 'See what to ask')}.</p>` : '';
   $('beside').innerHTML = (jump ? `${proof(alone(r), cut(r), `Check it in ${papers}.`)}<div class="why"><p class="text"><b>Print the count, and leave the change out until they explain it.</b> ${leap([jump])}</p>${instead}</div>${ask({ ...r, ...jump })}`
       : !can ? `<p class="text" style="margin-top:22px"><b>These counts cannot be compared.</b> ${why}</p>${instead}` : few([now, last, then]) ? `${proof(both(r), '', `Check it in ${papers}.`)}<div class="why"><p class="text">${SMALL}</p>${careful}</div>`
-      : `${proof(sideBySide(r), apart ? cut(r) : '', `Check it in ${papers}.`)}<div class="why">${chance(now, then)}${careful}</div>${apart ? ask(r) : ''}`)
+      : `${proof(sideBySide(r), apart ? cut(r) : '', `Check it in ${papers}.`)}<div class="why">${p.ago?.[crime] ? `<p class="text">${ended({ ...r, ago: p.ago[crime], too: apart })}</p>` : ''}${chance(now, then, last)}${careful}</div>${apart ? ask(r) : ''}`)
     + (p.keeps ? `<p class="text" style="margin-top:18px">This department already does it: it prints the ${year - 1} count as it stood then, so its change can be printed as it is.</p>` : '')
     + `<div class="scroll"><table><tr><th>January 1 to ${long(p.through, false)}</th>${head.map((h) => `<th>${h}</th>`).join('')}</tr>${cells}</table></div><p class="text small quiet" style="margin-top:14px">${[can || jump ? '' : `These counts are in ${papers}.`, note, can ? why : ''].filter(Boolean).join(' ')}</p>`;
 }
@@ -385,9 +386,9 @@ $('printed-crime').addEventListener('change', () => { wanted = $('printed-crime'
 // --- Which drops hold up ---
 
 { const all = Object.values(DEPARTMENTS).flatMap((towns) => Object.values(towns)), sources = all.map((some) => Object.keys(FROM).map((by) => some.filter((p) => p.by === by)).filter((years) => years.length));
-  const each = ['rape', 'murder', 'larceny', 'aggravated assault', 'burglary', 'car theft', 'robbery'].map((crime) => ({ crime, ...drops(sources.map((list) => list.map((years) => first(years, crime))), crime) }));
+  const those = (crime) => sources.map((list) => list.map((years) => first(years, crime))), each = ['rape', 'murder', 'larceny', 'aggravated assault', 'burglary', 'car theft', 'robbery'].map((crime) => ({ crime, ...drops(those(crime), crime) }));
   const share = (t) => t.gone.length / Math.max(1, t.down.length), part = (kind, n) => (n ? `<i class="${kind}" style="flex:${n}"></i>` : ''), lost = (list) => `<b>${gone(list).length}</b> of ${list.length}`;
-  holding(each).forEach((text, k) => { $(`drops-${k}`).textContent = text; });
+  [...holding(each), lastYear(...['rape', 'robbery'].map((crime) => faded(those(crime), crime)))].forEach((text, k) => { $(`drops-${k}`).textContent = text; });
   $('stack').innerHTML = `<thead><tr><th scope="col">Drops in</th><th class="lane"></th><th scope="col">Not there</th><th scope="col" class="h">Over half is not there</th><th scope="col">Not there, of the drops of 5% or more</th></tr></thead><tbody>${each.sort((a, b) => share(b) - share(a)).map(({ crime, down, half }) => `<tr><th scope="row">${upper(THEM[crime])}</th><td class="lane"><div class="stack" aria-hidden="true">${part('g', gone(down).length)}${part('h', half.length)}${part('w', down.length - gone(down).length - half.length)}</div></td><td>${lost(down)}</td><td class="h">${half.length}</td><td>${lost(far(down))}</td></tr>`).join('')}</tbody>`;
   const every = each.flatMap(({ crime, gone: some }) => some.sort((a, b) => b.now - a.now).map((r) => ({ ...r, crime })));
   $('gone-many').textContent = `The ${every.length} drops that are not there, small and large`;
@@ -420,7 +421,7 @@ $('typed').addEventListener('submit', (e) => {
   const parts = {
     few: () => [proof(both(r)), line(SMALL)],
     agree: () => [change, line(`The ${r.to.slice(0, 4) - 1} count is about the same as when they first printed it, so the two can be compared.`) + chance(now, then)],
-    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then) + line('The two counts can be compared only if the department counts the same thing in both reports.') + ask(r)],
+    differ: () => [proof(sideBySide(r), cut(r)), chance(now, then, last) + line('The two counts can be compared only if the department counts the same thing in both reports.') + ask(r)],
     early: () => [proof(alone(r), cut(r)), line(`${old} ${until}`) + ask(r)],
     less: () => [proof(alone(r), cut(r)), line(`${old} ${until}`) + (c.small ? chance(now, last) : '') + ask(r)],
     more: () => [change, line(old) + chance(now, last) + ask(r)],
