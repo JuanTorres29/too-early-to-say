@@ -356,6 +356,12 @@ def test_every_agency_of_the_fbi_comes_in_several_readings(monkeypatch, tmp_path
     busy.add("MO0000002")
     day[0] = "03/16/2027"
     assert read() == [] and not fbi_everyone.load(date(2027, 3, 16))         # when the site does not even say which version it has, nothing changes
+    waits = []
+    def down(place, crime, since, until, key, some):
+        waits.append(sum(some) / 60)
+        raise TimeoutError
+    fbi_everyone.fetch("key", answers=down, lists=lists, slow=0)
+    assert len(waits) == 1 and 300 < waits[0] < 330                          # it goes on asking until the time is up, because the next reading is hours away
     assert fbi_everyone.left(towns, {"MO0000001": {}}, "one day")[:2] == ["MO0000005", "MO0000004"] and sorted(fbi_everyone.left(towns, {"MO0000005": {}}, "one day")) == towns[:4]
 
 

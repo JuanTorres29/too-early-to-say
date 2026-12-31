@@ -101,7 +101,7 @@ def fetch(key, minutes=330, answers=ask, lists=get, slow=SLOW):
     today, end = date.today(), time.monotonic() + 60 * minutes
     question = lambda some, waits=SOON: answers(f"agency/{some}", "rape", date(today.year - 3, 1, 1), today, key, waits)
     try:
-        day = version(question(fbi_departments.SURVEY["New York"], (10, 60, 300)))
+        day = version(question(fbi_departments.SURVEY["New York"], (10, 60, 300, *[600] * (int(minutes // 10) - 1))))  # some days the site is down for hours
     except OSError as error:
         return print("The site did not answer:", error)
     here, page = load(day), fbi_departments.load()
