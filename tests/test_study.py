@@ -2,13 +2,14 @@
 import calendar
 import csv
 import json
+import math
 import pathlib
 import re
 from datetime import date
 
 import pytest
 
-from study import crime_index, fbi, printed, record, survey
+from study import crime_index, fbi, fbi_departments, printed, record, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -247,9 +248,9 @@ def test_a_department_that_counts_something_else_is_out_for_every_crime():
     assert ("Reno", "rape") in {(pair["department"], pair["crime"]) for pair in good} and "murder" not in {pair["crime"] for pair in good} and (new, "Reno") not in out
 
 
-def national(through, limit=survey.MOVED, times=survey.TIMES, crime="rape"):
+def national(through, limit=survey.MOVED, times=survey.TIMES, same=survey.SAME, crime="rape"):
     rows, _ = survey.load()
-    good, _ = survey.compared(list(survey.pairs(rows)), limit, times)
+    good, _ = survey.compared(list(survey.pairs(rows)), limit, times, same)
     many, this, last, then = survey.add_up(good, through, crime)
     return many, 100 * (this / last - 1), 100 * (this / then - 1), good
 
@@ -277,12 +278,82 @@ def test_the_table_of_the_national_survey_in_the_readme(monkeypatch):
 
 def test_the_drop_of_2026_is_not_there_with_any_limit(monkeypatch):
     monkeypatch.chdir(ROOT)
-    limits = ((0.05, 1.25), (0.05, 1.5), (0.10, 1.35), (0.15, 2), (99, 99))
+    limits = ((0.05, 1.25), (0.05, 1.5), (0.10, 1.35), (0.15, 2), (0.10, 1.5, 1.15), (0.10, 1.5, 1.5), (0.10, 1.5, math.inf), (99, 99, math.inf))
     for through in (date(2026, 3, 31), date(2026, 6, 30), date(2026, 9, 30)):
         for limit in limits:
             _, published, same_age, _ = national(through, *limit)
             assert published < 0 < same_age, (through, limit)
-    assert "rapes are up {:.1f}%, {:.1f}%, {:.1f}% and {:.1f}%, and {:.1f}%".format(*(national(date(2026, 9, 30), *limit)[2] for limit in limits)) in README.replace("\n", " ")
+    words = " ".join(README.split())
+    assert "rapes are up {:.1f}%, {:.1f}%, {:.1f}% and {:.1f}%. Without the rule of the FBI they are up {:.1f}%, and {:.1f}% with every department".format(*(national(date(2026, 9, 30), *limit)[2] for limit in (*limits[:4], *limits[-2:]))) in words
+
+
+def test_a_department_that_sends_another_part_of_its_cases_is_out(monkeypatch):
+    """San Jose and Fort Worth moved less than the other limits, and the FBI's numbers say that they count something else."""
+    monkeypatch.chdir(ROOT)
+    words, day = " ".join(README.split()), date(2026, 9, 30)
+    base = [pair for pair in survey.compared(list(survey.pairs(survey.load()[0])), same=math.inf)[0] if pair["crime"] == "rape"]
+    these = {pair["department"]: pair for pair in base if pair["through"] == day}
+    assert survey.of_the_fbi(these["San Jose"]) == [(393, 583), (432, 441)] and "393 rapes for January to September 2024, or 67 for every 100" in words and "now sent 432, or 98 for every 100, so its first count of them, 362," in words
+    gone, now = [pair for pair in base if survey.resent(pair)], {name for name, pair in these.items() if survey.resent(pair)}
+    assert now == {"San Jose", "Fort Worth", "Arlington", "Baltimore County", "Minneapolis", "San Antonio", "Virginia Beach"} and all(name in words for name in now)
+    assert f"It happened in {len(gone)} of {len(base):,} comparisons" in words
+    # In the direction in which the count did not move, that part moves as far by chance.
+    part = lambda pair: math.log(found[1][0] / found[1][1] / (found[0][0] / found[0][1])) if (found := survey.of_the_fbi(pair)) else 0
+    other = [pair for pair in base if abs(math.log(1 + pair["grew"])) > math.log(survey.GREW) and part(pair) * pair["grew"] < 0 and abs(part(pair)) > math.log(survey.SAME)]
+    assert f"In another {len(other)} that part moved as far" in words
+    still = [abs(part(pair)) > math.log(survey.SAME) for pair in base if abs(pair["grew"]) < 0.02 and survey.of_the_fbi(pair)]
+    assert round(100 * sum(still) / 2 / len(still)) == 5          # what the program says of its limit
+    # What the correction says of the two of them.
+    site = fbi_departments.load()[date(2026, 12, 15)]
+    for name, first, now in (("San Jose", -3, -18), ("Fort Worth", -27, 21)):
+        months = site[fbi_departments.SURVEY[name], "rape"]
+        this, last = (sum(months[year, month] for month in range(1, 10)) for year in (2026, 2025))
+        assert (round(100 * these[name]["same_age"]), round(100 * (this / last - 1))) == (first, now)
+    assert "down 3% in San Jose, where the FBI's site has them down 18%, and down 27% in Fort Worth, where it has them up 21%" in words
+
+
+def test_the_fbi_is_asked_for_one_department_at_a_time(monkeypatch, tmp_path):
+    """Those of the survey go first, one that does not answer is left for the next reading, and a reading goes on from where the one before stopped."""
+    monkeypatch.setattr(fbi_departments, "KEPT", tmp_path / "kept.csv")
+    asked, minute = [], iter(range(10**6))
+    monkeypatch.setattr(fbi_departments.time, "monotonic", lambda: 60 * next(minute))      # each department takes a minute
+    def answers(place, crime, since, until, key, waits):
+        asked.append(place.removeprefix("agency/"))
+        if len(asked) == 2:
+            raise TimeoutError
+        cases = {} if len(asked) == 3 else {"A Police Department Offenses": {"11-2025": 5, "12-2025": None, "01-2026": 0, "02-2026": 7}, "A Police Department Clearances": {"11-2025": 1}, "United States Offenses": {"11-2025": 9}}
+        return {"cde_properties": {"last_refresh_date": {"UCR": "01/15/2027"}}, "offenses": {"actuals": cases}}
+    first, day = list(fbi_departments.SURVEY.values()), date(2027, 1, 15)
+    versions = {date(2026, 12, 15): {(first[0], "rape"): {(2025, 11): 4}}}
+    assert not fbi_departments.fetch(versions, "key", minutes=5, answers=answers) and asked == first[:5]
+    fbi_departments.save(versions)
+    kept = fbi_departments.load()
+    assert kept[date(2026, 12, 15)] == {(first[0], "rape"): {(2025, 11): 4}}
+    assert kept[day] == {(first[k], "rape"): {(2025, 11): 5, (2026, 1): 0, (2026, 2): 7} for k in (0, 3, 4)}      # what the site leaves out is not a zero
+    asked[:] = ["again"] * 5
+    fbi_departments.fetch(kept, "key", minutes=4, answers=answers)
+    assert asked[5:] == [first[0], first[1], first[2], first[5]]          # the first one says which version it is
+
+
+def test_what_came_in_is_late_cases(monkeypatch):
+    """The part of the FBI's cases that the counts of last year had at first, the one that they had a year later, and the one of the year before when it was that old."""
+    monkeypatch.chdir(ROOT)
+    def parts(same):
+        base, found = [pair for pair in survey.compared(list(survey.pairs(survey.load()[0])), same=same)[0] if pair["crime"] == "rape"], {}
+        for day in sorted({pair["through"] for pair in base}):
+            known = [(pair, both) for pair in base if pair["through"] == day and (both := survey.of_the_fbi(pair))]
+            before, its, last, theirs = (sum(both[year][k] for _, both in known) for year in (0, 1) for k in (0, 1))
+            found[day] = 100 * sum(pair["last_year_then"] for pair, _ in known) / theirs, 100 * last / theirs, 100 * before / its
+        return found
+    every, clear = parts(math.inf), parts(survey.SAME)
+    first, later, old = (round(sum(some) / len(some)) for some in zip(*every.values()))
+    assert len(every) == 23 and all(a < b for a, b, _ in every.values())
+    apart = {day: b - c for day, (_, b, c) in every.items()}
+    assert round(max(map(abs, apart.values()))) == 6 and min(apart.values()) < 0 < max(apart.values()) and {round(apart[day]) for day in apart if day.year == 2026} == {4, 5}
+    assert max(round(clear[day][1] - clear[day][2]) for day in clear if day.year == 2026) == 3
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8").replace("’", "'")
+    for text in (" ".join(README.split()), page):
+        assert f"they had {first} rapes for every 100 that the FBI's site has now for the same months, on average. A year later they had {later}, and the counts of the year before had {old} when they were that old." in text
 
 
 def test_late_cases_weigh_more_early_in_the_year(monkeypatch):

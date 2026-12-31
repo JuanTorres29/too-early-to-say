@@ -331,7 +331,7 @@ const DEPARTMENTS = {};                                  // state, name: what th
 for (const p of COUNTED) ((DEPARTMENTS[p.state] ??= {})[p.name] ??= []).push(p);
 const chosen = () => DEPARTMENTS[$('state').value][$('department').value];
 const able = (p) => { const all = Object.entries(p.crimes), good = all.filter(([, v]) => kept(v)); return (good.length ? good : all).map(([c]) => c); };          // the crimes to pick from: those that can be compared or, if none can, all of them
-const jumps = (p) => Object.entries(p.moved ?? {}).map(([crime, [then, whole]]) => ({ crime, what: THEM[crime], to: p.through, last: p.crimes[crime][1], then, whole, by: p.by, leapt: true }));   // the counts of last year that are too far from what they were
+const jumps = (p) => Object.entries(p.moved ?? {}).map(([crime, [then, whole, fbi]]) => ({ crime, what: THEM[crime], to: p.through, last: p.crimes[crime][1], then, whole, fbi, by: p.by, leapt: true }));   // the counts of last year that are too far from what they were
 let shown;                                               // whose counts are on the page, and of what year
 
 function beside() {
