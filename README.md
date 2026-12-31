@@ -172,8 +172,10 @@ index are those of the 549 departments of its last release that have every month
 not the whole country, but they are the same ones in every month.
 
 The site also has the months of each department. [`data/fbi_departments.csv`](data/fbi_departments.csv) keeps the rapes of the
-ones in the national survey, from 2018 on, and those of the ones in the index are added as the site answers. From one version to
-the next they will say which departments sent more cases, and which ones had not sent theirs.
+ones in the national survey, from 2018 on, and those of the ones in the index. From one version to the next they will say which
+departments sent more cases, and which ones had not sent theirs. [`data/fbi`](data/fbi) has the same for every agency that the
+site lists, one file for each version, and [`data/fbi/names.csv`](data/fbi/names.csv) says who they are. The site gives one agency
+at a time and there are almost 20,000, so a version takes a day or two to come in.
 
 ## The survey of the largest departments
 
@@ -536,7 +538,7 @@ python -m study.crime_index fetch           # adds the new releases of the index
 python -m study.record                      # how often each change was right: results/record.csv and docs/record.json
 python -m study.fbi                         # the FBI's site, month by month: docs/fbi.json
 python -m study.fbi fetch                   # adds its new version to data/fbi.csv, with a free key in FBI_KEY
-python -m study.fbi_departments fetch       # the same for the rapes of each department: data/fbi_departments.csv
+python -m study.fbi_everyone 330            # the rapes of every agency, for 330 minutes: data/fbi and data/fbi_departments.csv
 node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json

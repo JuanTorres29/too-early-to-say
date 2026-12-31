@@ -5,11 +5,12 @@ import json
 import math
 import pathlib
 import re
+import urllib.error
 from datetime import date
 
 import pytest
 
-from study import crime_index, fbi, fbi_departments, printed, record, survey
+from study import crime_index, fbi, fbi_departments, fbi_everyone, printed, record, survey
 from study.download import half_month
 from study.method import change, compare, half_months, load, on_record
 from study.weekly import describe, lines
@@ -312,27 +313,58 @@ def test_a_department_that_sends_another_part_of_its_cases_is_out(monkeypatch):
     assert "down 3% in San Jose, where the FBI's site has them down 18%, and down 27% in Fort Worth, where it has them up 21%" in words
 
 
-def test_the_fbi_is_asked_for_one_department_at_a_time(monkeypatch, tmp_path):
-    """Those of the survey go first, one that does not answer is left for the next reading, and a reading goes on from where the one before stopped."""
+def test_every_agency_of_the_fbi_comes_in_several_readings(monkeypatch, tmp_path):
+    """A reading asks for what is missing, what does not answer is left for the next one, and a new version begins again in another file. The departments of the page go first."""
+    monkeypatch.setattr(fbi_everyone, "FOLDER", tmp_path / "fbi")
+    monkeypatch.setattr(fbi_everyone, "STATES", ["KS", "MO"])
     monkeypatch.setattr(fbi_departments, "KEPT", tmp_path / "kept.csv")
-    asked, minute = [], iter(range(10**6))
-    monkeypatch.setattr(fbi_departments.time, "monotonic", lambda: 60 * next(minute))      # each department takes a minute
+    monkeypatch.setattr(fbi_departments, "followed", lambda: ["MO0000005", "MO0000004"])
+    towns, asked, busy, day = [f"MO000000{k}" for k in range(1, 6)], [], {"MO0000002", "KS"}, ["01/15/2027"]
+    def lists(path, key, waits):
+        if path.endswith("KS"):
+            if "KS" in busy:
+                raise TimeoutError
+            return {"RILEY": [{"ori": "KS0000001", "agency_name": "Little Apple", "agency_type_name": "City", "counties": "RILEY", "state_abbr": "KS"}]}
+        return {"BOONE": [{"ori": some, "agency_name": f"Town, {some[-1]}", "agency_type_name": "City", "counties": "BOONE", "state_abbr": "MO", "latitude": 1} for some in towns]}
     def answers(place, crime, since, until, key, waits):
         asked.append(place.removeprefix("agency/"))
-        if len(asked) == 2:
+        if asked[-1] in busy:
             raise TimeoutError
-        cases = {} if len(asked) == 3 else {"A Police Department Offenses": {"11-2025": 5, "12-2025": None, "01-2026": 0, "02-2026": 7}, "A Police Department Clearances": {"11-2025": 1}, "United States Offenses": {"11-2025": 9}}
-        return {"cde_properties": {"last_refresh_date": {"UCR": "01/15/2027"}}, "offenses": {"actuals": cases}}
-    first, day = list(fbi_departments.SURVEY.values()), date(2027, 1, 15)
-    versions = {date(2026, 12, 15): {(first[0], "rape"): {(2025, 11): 4}}}
-    assert not fbi_departments.fetch(versions, "key", minutes=5, answers=answers) and asked == first[:5]
-    fbi_departments.save(versions)
-    kept = fbi_departments.load()
-    assert kept[date(2026, 12, 15)] == {(first[0], "rape"): {(2025, 11): 4}}
-    assert kept[day] == {(first[k], "rape"): {(2025, 11): 5, (2026, 1): 0, (2026, 2): 7} for k in (0, 3, 4)}      # what the site leaves out is not a zero
-    asked[:] = ["again"] * 5
-    fbi_departments.fetch(kept, "key", minutes=4, answers=answers)
-    assert asked[5:] == [first[0], first[1], first[2], first[5]]          # the first one says which version it is
+        if asked[-1] == "MO0000003":
+            raise urllib.error.HTTPError("https://example.org", 404, "", {}, None)
+        return {"cde_properties": {"last_refresh_date": {"UCR": day[0]}}, "offenses": {"actuals": {"Town Offenses": {"12-2025": 2, "01-2026": None, "02-2026": 0}}}}
+    def read():
+        asked.clear()
+        fbi_everyone.fetch("key", minutes=1, answers=answers, lists=lists, slow=0)
+        return sorted(asked[1:])                                             # the first question is what version the site has
+    cases = {(2025, 12): 2, (2026, 2): 0}                                    # what the site leaves out is not a zero
+    fbi_departments.save({date(2027, 1, 15): {("MO0000005", "rape"): {(2025, 12): 9}}})
+    assert read() == towns[:4]                                               # the fifth one was already in the other file
+    page = {("MO0000004", "rape"): cases, ("MO0000005", "rape"): {(2025, 12): 9}}
+    assert fbi_departments.load() == {date(2027, 1, 15): page}
+    first = {"MO0000001": cases, "MO0000003": {}, "MO0000004": cases, "MO0000005": {(2025, 12): 9}}
+    assert fbi_everyone.load(date(2027, 1, 15)) == first
+    assert [row["name"] for row in fbi_everyone.rows(tmp_path / "fbi" / "names.csv")] == [f"Town, {k}" for k in range(1, 6)]
+    busy.clear()
+    whole = {**first, "MO0000002": cases, "KS0000001": cases}
+    assert read() == ["KS0000001", "MO0000002"] and fbi_everyone.load(date(2027, 1, 15)) == whole
+    assert read() == []
+    day[0] = "02/16/2027"
+    assert read() == ["KS0000001", *towns] and len(fbi_everyone.load(date(2027, 2, 16))) == 6 and fbi_everyone.load(date(2027, 1, 15)) == whole
+    assert fbi_departments.load() == {date(2027, 1, 15): page, date(2027, 2, 16): dict.fromkeys(page, cases)}
+    monkeypatch.setitem(fbi_departments.SURVEY, "New York", "MO0000002")
+    busy.add("MO0000002")
+    day[0] = "03/16/2027"
+    assert read() == [] and not fbi_everyone.load(date(2027, 3, 16))         # when the site does not even say which version it has, nothing changes
+    assert fbi_everyone.left(towns, {"MO0000001": {}}, "one day")[:2] == ["MO0000005", "MO0000004"] and sorted(fbi_everyone.left(towns, {"MO0000005": {}}, "one day")) == towns[:4]
+
+
+def test_every_agency_that_is_kept_has_a_name():
+    numbers = {row["department"] for row in fbi_everyone.rows(fbi_everyone.FOLDER / "names.csv")}
+    assert len(numbers) > 19000 and {row["state"] for row in fbi_everyone.rows(fbi_everyone.FOLDER / "names.csv")} >= set(fbi_everyone.STATES)
+    for file in fbi_everyone.FOLDER.glob("20*.csv"):
+        some = [row["department"] for row in fbi_everyone.rows(file)]
+        assert len(some) == len(set(some)) and set(some) <= numbers | set(fbi_departments.followed()), file.name
 
 
 def test_what_came_in_is_late_cases(monkeypatch):
