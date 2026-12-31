@@ -228,6 +228,10 @@ test('a count of last year that jumped is not compared: the page says why, and w
   assert.equal(question(murders), 'In the national survey of police chiefs for January to September 2026, your department has 126 murders for the same dates of 2025. In the one from a year earlier, it had 83, and in the one for all of 2025, it had 106. Is the 126 a mistake, or did you change what you count as murders? If you changed it, how many were there in each of the two years, counted the same way?');
   assert.match(leap([{ ...murders, whole: 130 }]), /or it is a mistake\.$/, 'the year has more than its first nine months, as it should');
   assert.match(leap([{ ...murders, whole: null }]), /or it is a mistake\.$/);
+  // San Jose: a count that moved as late cases could, and the FBI's numbers say that it is something else.
+  const rapes = { what: 'rapes', to: '2026-09-30', last: 432, then: 362, whole: 456, by: 'survey', fbi: [[393, 583], [432, 441]] }, says = 'The 2025 count of rapes was 362 in the survey of a year earlier and it is 432 in this survey. By the FBI’s numbers, the department sends something else now: the earlier survey had 67 rapes for every 100 that the FBI has for the same dates of 2024, and this one has 98 for every 100 in 2025.';
+  assert.equal(leap([rapes]), says);
+  assert.equal(leap([rapes, murders]), `${leap([murders])} ${says}`);
   assert.match(question({ ...murders, whole: null }), /it had 83\. Is the 126 a mistake/);
   assert.equal(leap([{ ...murders, by: 'index', to: '2026-10-31' }, { what: 'rapes', to: '2026-10-31', last: 65, then: 29, by: 'index' }]), 'The 2025 count of murders was 83 in the release of a year earlier and it is 126 in this release, and the one of rapes was 29 and it is 65. They moved too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake.');
   let many = 0;
@@ -336,7 +340,7 @@ test('the newest months of the site of the FBI', () => {
 
 test('each survey has the same departments for every crime, but for one that could not send one of them, and last year had grown in all', () => {
   for (const { through, crimes, whole } of N.surveys) {
-    assert.ok(crimes.rape[0] >= 40 && crimes.robbery[0] - crimes['aggravated assault'][0] <= 1 && whole.rape[0] >= crimes.rape[0], through);
+    assert.ok(crimes.rape[0] >= 35 && crimes.robbery[0] - crimes['aggravated assault'][0] <= 1 && whole.rape[0] >= crimes.rape[0], through);
     assert.ok(crimes.rape[2] > crimes.rape[3], through);
   }
   // Robberies or aggravated assaults that jumped leave out the whole department.

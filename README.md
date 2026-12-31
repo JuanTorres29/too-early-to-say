@@ -45,11 +45,11 @@ The report is still made in the same way. The one of August 23, 2026, had crime 
 ## Which drops hold up
 
 Most do. We put the newest count of every department [on the page](#when-the-police-only-publish-a-report) beside last year's
-first count, the one that the same department had a year earlier. This is what was left of the drops on December 30, 2026:
+first count, the one that the same department had a year earlier. This is what was left of the drops on December 31, 2026:
 
 | Drops in | Not there | Over half is not there | Not there, of the drops of 5% or more |
 | --- | ---: | ---: | ---: |
-| Rapes | 20 of 95 | 12 | 10 of 76 |
+| Rapes | 19 of 93 | 11 | 8 of 74 |
 | Murders | 2 of 30 | 1 | 1 of 28 |
 | Larcenies | 17 of 377 | 13 | 0 of 298 |
 | Aggravated assaults | 7 of 250 | 5 | 0 of 185 |
@@ -57,8 +57,8 @@ first count, the one that the same department had a year earlier. This is what w
 | Car thefts | 3 of 329 | 3 | 0 of 310 |
 | Robberies | 1 of 156 | 1 | 0 of 145 |
 
-Of the 1,341 drops of 5% or more, 1,330 are still there, and 10 of the other 11 are in rapes. The same gap hides rises: in 38 of
-the 59 departments where rapes look higher, the rise is larger beside the first count.
+Of the 1,339 drops of 5% or more, 1,330 are still there, and 8 of the other 9 are in rapes. The same gap hides rises: in 40 of
+the 61 departments where rapes look higher, the rise is larger beside the first count.
 
 - A department is there once for each crime: with its own report or, if there is none, with the national survey or the Crime
   Index. It needs at least 50 cases last year in both counts. This year's count can be smaller, because that is what a drop
@@ -74,11 +74,11 @@ the 59 departments where rapes look higher, the rise is larger beside the first 
 A warning about this year is worth what it would have been worth a year ago, and that can be checked. A year ago each of
 these departments had a published change too, in its own report, in the survey or in the Crime Index. We take it again with
 the count that last year has now in the place of its first one. The year before is left as it stood then, so each of the two
-has had one year for late cases to come in. On December 30, 2026, this was left of the drops of 5% or more:
+has had one year for late cases to come in. On December 31, 2026, this was left of the drops of 5% or more:
 
 | Drops of a year ago in | Drops | At least a third smaller now | Of those, gone |
 | --- | ---: | ---: | ---: |
-| Rapes | 73 | 27 | 4 |
+| Rapes | 76 | 29 | 3 |
 | Murders | 25 | 2 | 0 |
 | Robberies | 146 | 4 | 0 |
 | Aggravated assaults | 239 | 11 | 1 |
@@ -93,7 +93,7 @@ it for each department that had at least 50 cases in the three counts.
 ## How often this is right
 
 A published change and the one from last year's first count are two guesses of the same thing, and old numbers say which one
-is better. There are 5,897 that have had a year to settle, from the reports of the departments, the national survey and the
+is better. There are 5,696 that have had a year to settle, from the reports of the departments, the national survey and the
 Crime Index. Each one has three changes:
 
 - the one that was published, with last year as it was counted that day;
@@ -105,17 +105,17 @@ when the two were a point or more apart:
 
 | Last year's count had grown | In their own reports | In the national survey | In the Crime Index |
 | --- | ---: | ---: | ---: |
-| Rapes | 18 of 20 | 274 of 389 | 87 of 137 |
-| Murders | 8 of 10 | 52 of 106 | 12 of 20 |
-| Aggravated assaults | 9 of 13 | 107 of 200 | 52 of 186 |
-| Robberies | 1 of 5 | 57 of 128 | 18 of 50 |
+| Rapes | 18 of 20 | 259 of 361 | 87 of 137 |
+| Murders | 8 of 10 | 50 of 99 | 12 of 20 |
+| Aggravated assaults | 9 of 13 | 94 of 177 | 52 of 186 |
+| Robberies | 1 of 5 | 51 of 112 | 18 of 50 |
 | Burglaries | 8 of 11 | | 81 of 220 |
 | Larcenies | 4 of 4 | | 217 of 392 |
 | Car thefts | 2 of 2 | | 56 of 128 |
-| **It had gone down**, in any of the seven | 2 of 5 | 67 of 291 | 27 of 229 |
+| **It had gone down**, in any of the seven | 2 of 5 | 62 of 259 | 27 of 229 |
 
-For rapes it is the better one in the three of them. The changes that the survey published were 5.2 points too low, on average,
-and the ones from the first count were 0.6 points too low. It is still a guess: half of the time it missed by more than 2.9
+For rapes it is the better one in the three of them. The changes that the survey published were 4.8 points too low, on average,
+and the ones from the first count were 0.4 points too low. It is still a guess: half of the time it missed by more than 2.4
 points.
 
 For the other crimes it depends on how soon the number comes out. The report of a department comes out days after the last
@@ -123,9 +123,9 @@ case, so this year's count is missing about as many late cases as the first coun
 a month or more. By then most of the late robberies and burglaries are in, and neither change is better.
 
 - A department that changes how it counts does it once, and late cases come every year. In the survey, if the count of rapes
-  of the year before had grown too in its own first year, by 1% or more, the first count was better 153 times out of 196. If
-  it had not, it was better 27 times out of 53. With limits from 0 to 5% it goes from 76% to 81% in the first group, and from
-  51% to 63% in the second.
+  of the year before had grown too in its own first year, by 1% or more, the first count was better 142 times out of 180. If
+  it had not, it was better 23 times out of 45. With limits from 0 to 5% it goes from 77% to 82% in the first group, and from
+  50% to 65% in the second.
 - So the page says for each crime which change to print, and how often that was right in old numbers like that one. It takes
   the one from the first count only if it was better at least six times in ten, and more often than chance would give in so
   many tries. If a source has fewer than seven old numbers of a kind, the next one answers.
@@ -171,6 +171,10 @@ robberies, aggravated assaults and murders, and in each version, from the one of
 index are those of the 549 departments of its last release that have every month since 2024, or 555 for robberies. They are
 not the whole country, but they are the same ones in every month.
 
+The site also has the months of each department. [`data/fbi_departments.csv`](data/fbi_departments.csv) keeps the rapes of the
+ones in the national survey, from 2018 on, and those of the ones in the index are added as the site answers. From one version to
+the next they will say which departments sent more cases, and which ones had not sent theirs.
+
 ## The survey of the largest departments
 
 Every three months the Major Cities Chiefs Association publishes
@@ -183,26 +187,36 @@ before. We read the 27 surveys from March 2020 to September 2026 and put each on
 
 | The survey of | Departments | Rape, as published | Rape, beside what they had sent | Robbery, as published | Robbery, beside what they had sent |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| January to September 2026 | 56 | -3.8% | +1.3% | -13.1% | -12.9% |
-| January to June 2026 | 54 | -5.5% | +1.9% | -17.1% | -16.5% |
-| January to March 2026 | 48 | -3.4% | +6.1% | -18.6% | -18.3% |
-| 2025 | 57 | -8.3% | -4.2% | -22.2% | -21.9% |
-| 2024 | 55 | -5.6% | -3.2% | -10.2% | -9.7% |
-| 2023 | 48 | -6.5% | -2.9% | +2.2% | +2.4% |
+| January to September 2026 | 49 | -3.5% | +1.2% | -12.6% | -12.4% |
+| January to June 2026 | 46 | -4.2% | +2.2% | -16.4% | -16.0% |
+| January to March 2026 | 43 | -2.4% | +6.3% | -18.2% | -18.0% |
+| 2025 | 55 | -8.2% | -4.5% | -21.7% | -21.4% |
+| 2024 | 53 | -5.4% | -1.0% | -11.3% | -10.7% |
+| 2023 | 47 | -6.2% | -2.1% | +2.2% | +2.4% |
 | 2022 | 52 | -2.8% | -0.5% | +6.1% | +6.1% |
 | 2021 | 52 | +2.9% | +5.9% | -3.3% | -2.9% |
 
-The drop of 2026 is not there. In the survey to September, the count of last year had grown in 43 of the 56 departments.
-In 12 of the 35 departments that published fewer rapes than last year, there were as many or more than they had sent for the
+The drop of 2026 is not there. In the survey to September, the count of last year had grown in 37 of the 49 departments.
+In 10 of the 30 departments that published fewer rapes than last year, there were as many or more than they had sent for the
 same dates a year before.
 
-The survey of a year before shows how that ends. In the same 56 departments it had rapes down 6.6% for January to September
-2025, and with the counts that they have sent since then, that drop is 1.6%. Robberies were down 19.6%, and now that drop is
+The survey of a year before shows how that ends. In the same 49 departments it had rapes down 6.9% for January to September
+2025, and with the counts that they have sent since then, that drop is 2.3%. Robberies were down 19.6%, and now that drop is
 19.4%.
 
 It happens every time. In the 23 surveys since 2021 that have another one to stand beside, the count of last year's rapes had
-grown, by 4.5% on average, and the one of robberies by 0.3%. It grows as late reports do, more the newer the cases are:
-by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 3.2% in those of the whole year.
+grown, by 4.6% on average, and the one of robberies by 0.3%. It grows as late reports do, more the newer the cases are:
+by 5.9% on average in the surveys to March, 4.9% to June, 4.0% to September and 3.7% in those of the whole year.
+
+The FBI has the months of each department too, and it can tell late reports from another way of counting. Take the counts of last
+year in those 23 surveys. When the departments first sent them, they had 89 rapes for every 100 that the FBI's site has now for the
+same months, on average. A year later they had 93, and the counts of the year before had 94 when they were that old. So what
+came in was late cases.
+
+A single survey is not that clean. The last two of those numbers have been up to 6 points apart, in one direction or the other. In
+the three surveys of 2026, last year's counts had 4 or 5 rapes more for every 100 of the FBI's than the counts of the year before
+at that age. So part of what came in this year can be something else, or the FBI's 2025 still lacks late cases of its own. The
+third rule below takes out the departments where it is clear, and then those surveys are 3 points apart at most.
 
 - A survey is kept only if its departments add up to the totals of its first page. They may be 2% apart, because one survey
   left a department out of its totals and others have a digit wrong.
@@ -210,15 +224,25 @@ by 5.8% on average in the surveys to March, 5.0% to June, 3.9% to September and 
   come in late. If last year's count of either is more than 10% away from what a department had sent, it counts something
   else now or had sent only a part, and it is left out. So is a department whose rapes were multiplied or divided by more than 1.5.
   When that happens with 50 murders or more, only the murders are left out.
+- A department can also change what it sends without a jump like those. San Jose had sent 393 rapes for January to September
+  2024, or 67 for every 100 that the FBI has. For the same months of 2025 it has now sent 432, or 98 for every 100, so its first
+  count of them, 362, was of something else. A department is left out if last year's count of rapes moved by more than 10% and
+  its part of the FBI's cases was multiplied or divided by more than 1.25, in the same direction. It happened in 61 of 1,139
+  comparisons. In another 11 that part moved as far in the opposite direction, so some of the 61 can be chance.
 - The page does not hide a count that jumped. It says how far it moved, leaves the change out and gives the question for the
   department. In the survey to September 2026, one of them has more murders in the first nine months of 2025 than it had
   sent for the whole year.
 - Those limits do not decide the result. For January to September 2026, with limits of 5% and 1.25, 5% and 1.5, 10% and
-  1.35, and 15% and 2, rapes are up 2.0%, 1.0%, 1.3% and 2.6%, and 2.8% with every department that is in both surveys.
-- This does not say that rapes rose. If the departments are drawn again at random, the change goes from -2.5% to +5.5%.
+  1.35, and 15% and 2, rapes are up 1.1%, 1.1%, 1.2% and 0.8%. Without the rule of the FBI they are up 1.3%, and 2.8% with every
+  department that is in both surveys.
+- This does not say that rapes rose. If the departments are drawn again at random, the change goes from -2.4% to +4.9%.
 - The survey to September came out on November 12 in 2026 and on November 3 in 2025, so the count of 2026 had nine more days.
   Those to June came out on August 1 both years, and those to March on May 6 and May 5.
 - The surveys warn that their data are preliminary.
+- **Correction.** Until December 31, 2026, the page set the rapes of San Jose, Fort Worth, Arlington, Baltimore County,
+  Minneapolis, San Antonio and Virginia Beach in 2026 beside a first count that was of something else. It had rapes down 3% in
+  San Jose, where the FBI's site has them down 18%, and down 27% in Fort Worth, where it has them up 21%. With the seven out,
+  the change of the survey to September went from +1.3% to +1.2%.
 
 The counts of each department are in [`data/survey.csv`](data/survey.csv), the link of each survey in
 [`data/survey_reports.csv`](data/survey_reports.csv) and each comparison in [`results/survey.csv`](results/survey.csv).
@@ -417,8 +441,8 @@ last year's count in the report of a year ago.
   report, whichever [was right more often](#how-often-this-is-right) in old numbers of that crime.
 - With two, it looks at how much that count has grown before. For rape, robbery, aggravated assault and murder it takes what
   the departments of the national survey had sent for the same part of the year, and for the rest, the old reports of the
-  table above. At the end of March, a drop of 5% in rapes would be gone in 44% of those comparisons, and one of 20% in 10%. At
-  the end of the year it is 36% and 4%. It says so, and it writes the request for the report that is missing.
+  table above. At the end of March, a drop of 5% in rapes would be gone in 43% of those comparisons, and one of 20% in 8%. At
+  the end of the year it is 35% and 4%. It says so, and it writes the request for the report that is missing.
 - With fewer than 50 cases, it gives both counts and no percentage.
 
 When chance alone can move counts of that size by more than the change, it says so and leaves the percentage out. And it
@@ -512,6 +536,7 @@ python -m study.crime_index fetch           # adds the new releases of the index
 python -m study.record                      # how often each change was right: results/record.csv and docs/record.json
 python -m study.fbi                         # the FBI's site, month by month: docs/fbi.json
 python -m study.fbi fetch                   # adds its new version to data/fbi.csv, with a free key in FBI_KEY
+python -m study.fbi_departments fetch       # the same for the rapes of each department: data/fbi_departments.csv
 node --test tests/*.test.mjs                 # what runs in the browser
 node study/watch.mjs                        # the 31 places as they stand today: docs/watch.json and results/readings.csv
 node study/half.mjs                         # the first half of 2026, week by week: results/first-half-2026.csv and docs/half.json

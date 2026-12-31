@@ -18,7 +18,9 @@ import sys
 import tempfile
 import urllib.parse
 from datetime import date
+from functools import cache
 
+from study import fbi_departments
 from study.printed import FEW, a_day, enough, get, habit, shown, year_before
 
 STATES = {
@@ -42,6 +44,11 @@ CELL = rf"(?:{NUMBER}|N/A)"
 MOVED = 0.10
 # And late cases do not multiply a count of rapes by this, or divide it. Nor one of murders, but then only the murders are left out.
 TIMES = 1.5
+# A department can also change what it sends without a jump that large. The FBI's site has the cases of each month too, and it tells the two apart: once a count is a year old,
+# it should have about the same part of the FBI's cases as the count of the year before had at that age. If last year's count of rapes moved by more than GREW, and that part
+# moved the same way by more than SAME, the department sends something else. The part moves on its own too, because what the FBI gets also changes. In the counts that did
+# not move from one survey to the next it went this far 5 times in 100 in each direction, and that is why it takes the two things.
+GREW, SAME = 1.10, 1.25
 
 
 def department(text):
@@ -162,8 +169,32 @@ def moved(some, limit=MOVED):
     return {(pair["through"], pair["department"]): pair for pair in some if pair["crime"] in STEADY and abs(pair["grew"]) > limit}
 
 
-def jumped(pair, times=TIMES):
-    return (pair["crime"] == "rape" or pair["crime"] == "murder" and max(pair["last_year"], pair["last_year_then"]) >= FEW) and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
+@cache
+def seen():
+    """The rapes that the FBI has of the departments of the survey, in each version that was kept, the oldest one first: [(day, {department: {(year, month): cases}})]."""
+    return [(day, {name: some[number, "rape"] for name, number in fbi_departments.SURVEY.items() if (number, "rape") in some}) for day, some in sorted(fbi_departments.load().items())]
+
+
+def of_the_fbi(pair):
+    """The count of the year before last and the one of last year, each of them a year later, with what the FBI has of the same months: [(survey, FBI), (survey, FBI)].
+    It is None if the FBI has a month with nothing. It takes the first version after the last day of the survey, so what is said of an old survey does not move with each new version."""
+    year, last = pair["through"].year, pair["through"].month
+    some = next((some for day, some in seen() if day > pair["through"]), seen()[-1][1] if seen() else {}).get(pair["department"], {})
+    before, now = ([some.get((when, month)) for month in range(1, last + 1)] for when in (year - 2, year - 1))
+    return [(pair["before_that"], sum(before)), (pair["last_year"], sum(now))] if pair["crime"] == "rape" and pair["before_that"] and all(before + now) else None
+
+
+def resent(pair, same=SAME, grew=GREW):
+    """Whether the FBI's numbers say that the count of last year moved because the department sends something else."""
+    if not (found := of_the_fbi(pair)):
+        return False
+    (old, its), (new, theirs) = found
+    part, count = math.log(new / theirs / (old / its)), math.log(pair["last_year"] / pair["last_year_then"])
+    return part * count > 0 and abs(part) > math.log(same) and abs(count) > math.log(grew)
+
+
+def jumped(pair, times=TIMES, same=SAME):
+    return resent(pair, same) or (pair["crime"] == "rape" or pair["crime"] == "murder" and max(pair["last_year"], pair["last_year_then"]) >= FEW) and abs(math.log(pair["last_year"] / pair["last_year_then"])) > math.log(times)
 
 
 def leaps(mine, rows, far):
@@ -172,10 +203,10 @@ def leaps(mine, rows, far):
     return {pair["crime"]: [pair["last_year_then"], end(pair)] for pair in sorted(filter(far, mine), key=lambda pair: pair["crime"] not in ("rape", *STEADY))}
 
 
-def compared(some, limit=MOVED, times=TIMES):
+def compared(some, limit=MOVED, times=TIMES, same=SAME):
     """What counts the same thing in the two surveys, and the departments that are left out of each one. They are out for all the crimes, so that the totals of a survey are of the same departments."""
-    out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if pair["crime"] == "rape" and jumped(pair, times)}
-    return [pair for pair in some if (pair["through"], pair["department"]) not in out and not jumped(pair, times)], out
+    out = moved(some, limit).keys() | {(pair["through"], pair["department"]) for pair in some if pair["crime"] == "rape" and jumped(pair, times, same)}
+    return [pair for pair in some if (pair["through"], pair["department"]) not in out and not jumped(pair, times, same)], out
 
 
 def add_up(some, through, crime):
@@ -234,8 +265,11 @@ def report(rows, reports):
                 if enough(pair):
                     ago[pair["crime"]] = pair["before_that"]
         leapt = leaps(mine, rows, lambda pair: jumped(pair) or pair["crime"] in STEADY and abs(pair["grew"]) > MOVED)
+        for pair in mine:
+            if resent(pair) and not jumped(pair, same=math.inf):          # it is only the FBI that says it, so the page says why
+                leapt[pair["crime"]].append(of_the_fbi(pair))
         places.append(dict(name=name, state=STATES[name], who=f"the {name} {'sheriff' if name in SHERIFFS else 'police'}", through=str(day), report=link[day], before=[[str(before), link[before]]], crimes=crimes, ago=ago, moved=leapt, **(habit(good, name, day) if "rape" in ago else {}),
-                           **({"whole": link[date(day.year - 1, 12, 31)]} if any(whole for _, whole in leapt.values()) else {})))
+                           **({"whole": link[date(day.year - 1, 12, 31)]} if any(whole for _, whole, *_ in leapt.values()) else {})))
     # How much last year's count had grown, in tenths of a point: what the page knows of a report when nobody kept the one of a year ago.
     parts = {crime: quarters(good, crime) for crime in CRIMES}
     grew = {crime: [sorted(round(1000 * pair["grew"]) for pair in part) for part in some] for crime, some in parts.items()}

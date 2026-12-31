@@ -103,11 +103,20 @@ const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', '
  * Counts of last year that jumped from one time to the next: late cases do not explain them, so there is no change to print.
  * `whole` is what the department had for all of that year. If a part of the year has more, the number cannot be right.
  */
-export function leap(some) {
+function tooFar(some) {
   const [{ to, last, whole = null }] = some, year = to.slice(0, 4) - 1, { a } = paper(some[0]);
   const each = some.map((r, k) => (k ? `the one of ${r.what} was ${count(r.then)} and it is ${count(r.last)}` : `The ${year} count of ${r.what} was ${count(r.then)} in the ${a} of a year earlier and it is ${count(r.last)} in this ${a}`));
   return `${each.length > 1 ? `${each.slice(0, -1).join(', ')}, and ${each.at(-1)}` : each[0]}. ${some.length > 1 ? 'They moved' : 'That is'} too far for late cases: the department counts something else, one of the two has only a part, or it is a mistake.`
     + (some.length === 1 && whole !== null && last > whole ? ` The ${a} of the whole year had ${count(whole)}, fewer in twelve months than this one has in ${words[to.slice(5, 7) - 1]}.` : '');
+}
+
+/** A count that moved no more than late cases could move it, but its part of the FBI's cases says that the department sends something else. `fbi` has the counts of two years, each of them a year later, beside the FBI's. */
+const resent = ({ what, to, last, then, fbi: [[old, its], [, theirs]] }) => `The ${to.slice(0, 4) - 1} count of ${what} was ${count(then)} in the survey of a year earlier and it is ${count(last)} in this survey. By the FBI’s numbers, the department sends something else now: the earlier survey had ${Math.round((100 * old) / its)} ${what} for every 100 that the FBI has for the same dates of ${to.slice(0, 4) - 2}, and this one has ${Math.round((100 * last) / theirs)} for every 100 in ${to.slice(0, 4) - 1}.`;
+
+/** Why there is no change to print. */
+export function leap(some) {
+  const own = some.filter((r) => !r.fbi);
+  return [...(own.length ? [tooFar(own)] : []), ...some.filter((r) => r.fbi).map(resent)].join(' ');
 }
 
 /** With no report of the same day a year earlier, the one of some days later. If it had fewer cases with more days, the question can have its count, and nobody has to trust an estimate. */

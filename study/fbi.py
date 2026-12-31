@@ -14,39 +14,23 @@ import json
 import os
 import pathlib
 import sys
-import time
-import urllib.error
-import urllib.request
-from datetime import date, datetime
+from datetime import date
 
 from study import crime_index
 from study.crime_index import write
+from study.fbi_departments import ask, version
 
-API = "https://api.usa.gov/crime/fbi/cde/summarized/national"
 CRIMES = {"rape": "rape", "robbery": "robbery", "aggravated-assault": "aggravated assault", "homicide": "murder"}                 # its names and the ones of this study
 DRAWN = ("rape", "robbery")
 COUNTRY = "United States Offenses"
 KEPT = pathlib.Path("data/fbi.csv")
 
 
-def ask(crime, since, until, key):
-    """An answer of the API. At times it is busy for some seconds."""
-    request = urllib.request.Request(f"{API}/{crime}?from={since:%m-%Y}&to={until:%m-%Y}", headers={"User-Agent": "reading-notes/1.0", "X-Api-Key": key})
-    for wait in (10, 60, 300, None):
-        try:
-            return json.load(urllib.request.urlopen(request, timeout=60))
-        except urllib.error.HTTPError as error:
-            if error.code < 500 or wait is None:
-                raise
-            time.sleep(wait)
-
-
 def months(answer):
     """The day of the version and, for each month, its rate, its cases and the people of the places that sent it: (day, {(year, month): (rate, cases, people)}).
     The answer about a single department has the rates of the country too, but not its cases."""
     rates, cases, people = answer["offenses"]["rates"][COUNTRY], answer["offenses"]["actuals"].get(COUNTRY, {}), answer["populations"]["participated_population"]["United States"]
-    day = datetime.strptime(answer["cde_properties"]["last_refresh_date"]["UCR"], "%m/%d/%Y").date()
-    return day, {(int(when[3:]), int(when[:2])): (n, cases.get(when), people[when]) for when, n in rates.items() if n is not None and people.get(when)}
+    return version(answer), {(int(when[3:]), int(when[:2])): (n, cases.get(when), people[when]) for when, n in rates.items() if n is not None and people.get(when)}
 
 
 def load():
@@ -129,7 +113,7 @@ if __name__ == "__main__":
         fetch(kept, lambda crime: json.loads(path.read_text(encoding="utf-8")) if (path := pathlib.Path(sys.argv[2]) / f"{crime}.json").exists() else None)
     elif sys.argv[1:2] == ["fetch"] and os.environ.get("FBI_KEY"):
         today = date.today()
-        fetch(kept, lambda crime: ask(crime, date(today.year - 3, 1, 1), today, os.environ["FBI_KEY"]))
+        fetch(kept, lambda crime: ask("national", crime, date(today.year - 3, 1, 1), today, os.environ["FBI_KEY"]))
     elif sys.argv[1:2] == ["fetch"]:
         print("There is no key for the FBI's site in FBI_KEY, so it is not read")
     save(kept)
