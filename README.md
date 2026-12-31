@@ -166,10 +166,10 @@ preliminary data (Stateline, August 18, 2026). On December 15 the rates of those
 rapes and 16% in robberies. Nobody outside the FBI can say how much of that gap is cases that came in late and how much is
 departments that had not sent theirs, because its site keeps only its last version.
 
-So [`data/fbi.csv`](data/fbi.csv) keeps them: the rate of each month, its cases and the people that they cover, in each
-version, from the one of December 15, 2026 on. Of the robberies of that first one we only have the rates, which the site
-rounds to two decimals. The numbers of the index are those of the 549 departments of its last release that have every month
-since 2024, or 555 for robberies. They are not the whole country, but they are the same ones in every month.
+So [`data/fbi.csv`](data/fbi.csv) keeps them: the rate of each month, its cases and the people that they cover, in rapes,
+robberies, aggravated assaults and murders, and in each version, from the one of December 15, 2026 on. The numbers of the
+index are those of the 549 departments of its last release that have every month since 2024, or 555 for robberies. They are
+not the whole country, but they are the same ones in every month.
 
 ## The survey of the largest departments
 
