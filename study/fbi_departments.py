@@ -1,24 +1,21 @@
-"""What the FBI's site has of each month in each department, kept as it was. The site has only its last version.
+"""What the FBI's site has of each month in the departments of the page, kept as it was. The site has only its last version.
 
-    python -m study.fbi_departments fetch [MINUTES]    adds the version that the site has now to data/fbi_departments.csv. It needs a key in FBI_KEY, free at https://api.data.gov/signup/
-    python -m study.fbi_departments                    what is kept
+    python -m study.fbi_departments    what is kept in data/fbi_departments.csv
 
 It has the rapes of the departments of the national survey and those of the Crime Index: three years and what goes of this one, and from 2018 on in the first
-version of the survey's. The site is asked for one department at a time and it is often busy, so a reading can stop halfway. The next one goes on from there.
+version of the survey's. study.fbi_everyone reads them before every other agency of the country.
 
 Source: Crime Data Explorer, FBI, https://cde.ucr.cjis.gov, through https://api.usa.gov/crime/fbi/cde.
 """
 import csv
 import json
-import os
 import pathlib
-import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime
 
-API = "https://api.usa.gov/crime/fbi/cde/summarized"
+API = "https://api.usa.gov/crime/fbi/cde"
 HERE = pathlib.Path(__file__).parent.parent / "data"
 KEPT, INDEX = HERE / "fbi_departments.csv", HERE / "index_departments.csv"
 
@@ -40,9 +37,9 @@ SURVEY = {
 }
 
 
-def ask(place, crime, since, until, key, waits=(10, 60, 300)):
-    """An answer of the API about the country or about a department. When it is busy it breaks, or it says that it is forbidden, and some seconds later it answers."""
-    request = urllib.request.Request(f"{API}/{place}/{crime}?from={since:%m-%Y}&to={until:%m-%Y}", headers={"User-Agent": "reading-notes/1.0", "X-Api-Key": key})
+def get(path, key, waits=(10, 60, 300)):
+    """An answer of the API. When it is busy it breaks, or it says that it is forbidden, and some seconds later it answers."""
+    request = urllib.request.Request(f"{API}/{path}", headers={"User-Agent": "reading-notes/1.0", "X-Api-Key": key})
     for wait in (*waits, None):
         try:
             return json.load(urllib.request.urlopen(request, timeout=60))
@@ -50,6 +47,11 @@ def ask(place, crime, since, until, key, waits=(10, 60, 300)):
             if wait is None or getattr(error, "code", 503) not in (403, *range(500, 600)):
                 raise
             time.sleep(wait)
+
+
+def ask(place, crime, since, until, key, waits=(10, 60, 300)):
+    """The months of the country or of a department."""
+    return get(f"summarized/{place}/{crime}?from={since:%m-%Y}&to={until:%m-%Y}", key, waits)
 
 
 def version(answer):
@@ -63,61 +65,50 @@ def months(answer):
     return {(int(when[3:]), int(when[:2])): n for when, n in some[0].items() if n is not None} if len(some) == 1 else {}
 
 
+def as_text(counts):
+    """The cases of some months as they are kept: the first month and the cases one after the other, with a dash where the site had none."""
+    if not counts:
+        return "", ""
+    first, last = min(counts), max(counts)
+    every = [(year, month) for year in range(first[0], last[0] + 1) for month in range(1, 13) if first <= (year, month) <= last]
+    return "%d-%02d" % first, " ".join(str(counts.get(when, "-")) for when in every)
+
+
+def as_counts(since, cases):
+    """The same, read back: {(year, month): cases}."""
+    if not since:
+        return {}
+    year, month = map(int, since.split("-"))
+    return {(year + (month - 1 + k) // 12, (month - 1 + k) % 12 + 1): int(n) for k, n in enumerate(cases.split()) if n != "-"}
+
+
 def load():
     """Every version that was kept: {day: {(number of the department, crime): {(year, month): cases}}}."""
     versions = {}
     if KEPT.exists():
         with open(KEPT, encoding="utf-8") as file:
             for row in csv.DictReader(file):
-                year, month = map(int, row["since"].split("-"))
-                counts = {(year + (month - 1 + k) // 12, (month - 1 + k) % 12 + 1): int(n) for k, n in enumerate(row["cases"].split()) if n != "-"}
-                versions.setdefault(date.fromisoformat(row["version"]), {})[row["department"], row["crime"]] = counts
+                versions.setdefault(date.fromisoformat(row["version"]), {})[row["department"], row["crime"]] = as_counts(row["since"], row["cases"])
     return versions
 
 
 def save(versions):
-    """One row for each department in each version: its cases month by month, with a dash where the site had none."""
+    """One row for each department in each version: its cases month by month."""
     with open(KEPT, "w", newline="", encoding="utf-8") as file:
         write = csv.writer(file, lineterminator="\n")
         write.writerow(["version", "department", "crime", "since", "cases"])
         for day in sorted(versions):
             for (some, crime), counts in sorted(versions[day].items()):
                 if counts:
-                    first, last = min(counts), max(counts)
-                    every = [(year, month) for year in range(first[0], last[0] + 1) for month in range(1, 13) if first <= (year, month) <= last]
-                    write.writerow([day, some, crime, "%d-%02d" % first, " ".join(str(counts.get(when, "-")) for when in every)])
+                    write.writerow([day, some, crime, *as_text(counts)])
 
 
-def fetch(versions, key, minutes=30, crime="rape", answers=ask):
-    """Adds the departments that are not here yet in the version that the site has now, those of the survey first. It stops after some minutes."""
+def followed():
+    """The numbers of the departments of the page, those of the survey first."""
     with open(INDEX, encoding="utf-8") as file:
-        everyone = list(dict.fromkeys([*SURVEY.values(), *(row["id"] for row in csv.DictReader(file))]))
-    today, end, last, silent = date.today(), time.monotonic() + 60 * minutes, None, []
-    for some in everyone:
-        if last and (some, crime) in versions.get(last, {}):
-            continue
-        if time.monotonic() > end:
-            break
-        try:
-            answer = answers(f"agency/{some}", crime, date(today.year - 3, 1, 1), today, key, (10, 20, 30))
-        except (urllib.error.URLError, TimeoutError):
-            silent.append(some)
-            continue
-        last = version(answer)
-        those = versions.setdefault(last, {})
-        those[some, crime] = {**those.get((some, crime), {}), **months(answer)}
-        time.sleep(3 if answers is ask else 0)
-    here = sum(which == crime for _, which in versions.get(last, {}))
-    print(f"Version of {last}: {here} of {len(everyone)} departments" + (f", and {len(silent)} did not answer" if silent else ""))
-    return here == len(everyone)
+        return list(dict.fromkeys([*SURVEY.values(), *(row["id"] for row in csv.DictReader(file))]))
 
 
 if __name__ == "__main__":
-    kept = load()
-    if sys.argv[1:2] == ["fetch"] and os.environ.get("FBI_KEY"):
-        fetch(kept, os.environ["FBI_KEY"], float(sys.argv[2]) if sys.argv[2:] else 30)
-        save(kept)
-    elif sys.argv[1:2] == ["fetch"]:
-        print("There is no key for the FBI's site in FBI_KEY, so it is not read")
-    for day, some in sorted(kept.items()):
+    for day, some in sorted(load().items()):
         print(day, len(some), "departments, from", "%d-%02d" % min(min(counts) for counts in some.values()), "to", "%d-%02d" % max(max(counts) for counts in some.values()))

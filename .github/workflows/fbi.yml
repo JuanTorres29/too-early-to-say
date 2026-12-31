@@ -2,11 +2,12 @@ name: What the FBI's site has of each department
 
 on:
   schedule:
-    - cron: "41 2 16-28/3 * *"         # the numbers change about the middle of each month, and one reading goes on from where the last one stopped
+    - cron: "41 2,14 16-28/2 * *"      # the numbers change about the middle of each month, and one reading goes on from where the last one stopped
+    - cron: "41 */6 1-12 1 *"          # the first version that is kept whole
   workflow_dispatch:
 
 concurrency:
-  group: weekly                      # so that it does not save at the same time as the reading of a Monday
+  group: fbi                         # one at a time, because they share a key
 
 permissions: {}
 
@@ -22,16 +23,17 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Read them, one at a time
+      - name: Read the ones of the page, and then every other agency until the time is up
         env:
           FBI_KEY: ${{ secrets.FBI_KEY }}
-        run: python -m study.fbi_departments fetch 340
+        run: python -m study.fbi_everyone 330
 
       - name: Save what came in
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fbi_departments.csv
+          git add data/fbi_departments.csv data/fbi
           git diff --cached --quiet && exit 0
           git commit -m "What the FBI's site has of each department on $(date -u +%F)"
           git pull --rebase

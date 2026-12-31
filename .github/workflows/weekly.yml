@@ -69,6 +69,7 @@ jobs:
           git add docs/watch.json results/readings.csv data/printed.csv data/printed_reports.csv results/printed.csv docs/printed.json data/survey.csv data/survey_reports.csv results/survey.csv docs/survey.json data/index*.csv results/index.csv docs/index.json results/record.csv docs/record.json data/fbi.csv docs/fbi.json
           git diff --cached --quiet && exit 0
           git commit -m "The reading of $(date -u +%F)"
+          git pull --rebase            # a reading of the FBI's site can save at the same time
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
