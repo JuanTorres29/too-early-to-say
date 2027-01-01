@@ -1505,6 +1505,13 @@ Baltimore,2026-12-12,murder,115,130
 Baltimore,2026-12-12,rape,273,274
 Baltimore,2026-12-12,robbery,1943,2228
 Baltimore,2026-12-12,total,30817,29219
+Baltimore,2026-12-19,aggravated assault,5264,4764
+Baltimore,2026-12-19,burglary,2605,3007
+Baltimore,2026-12-19,larceny,16446,14957
+Baltimore,2026-12-19,murder,119,134
+Baltimore,2026-12-19,rape,279,277
+Baltimore,2026-12-19,robbery,1976,2288
+Baltimore,2026-12-19,total,31446,29813
 Baltimore,2026-12-26,aggravated assault,5356,4829
 Baltimore,2026-12-26,burglary,2646,3057
 Baltimore,2026-12-26,larceny,16680,15230
@@ -3947,6 +3954,11 @@ Dallas,2026-12-30,murder,125,143
 Dallas,2026-12-30,rape,234,267
 Dallas,2026-12-30,robbery,1679,2024
 Dallas,2026-12-30,total,44381,49487
+Dallas,2026-12-31,aggravated assault,4987,5253
+Dallas,2026-12-31,murder,125,143
+Dallas,2026-12-31,rape,232,267
+Dallas,2026-12-31,robbery,1686,2028
+Dallas,2026-12-31,total,44500,49609
 Detroit,2023-01-08,aggravated assault,233,191
 Detroit,2023-01-08,burglary,87,95
 Detroit,2023-01-08,car theft,201,126
@@ -6149,6 +6161,16 @@ Los Angeles,2026-12-19,rape,1264,1326
 Los Angeles,2026-12-19,robbery,6651,7073
 Los Angeles,2026-12-19,total,97839,107822
 Los Angeles,2026-12-19,violent,22340,23527
+Los Angeles,2026-12-26,aggravated assault,14401,15093
+Los Angeles,2026-12-26,burglary,8532,11524
+Los Angeles,2026-12-26,car theft,15613,19714
+Los Angeles,2026-12-26,larceny,30974,30691
+Los Angeles,2026-12-26,murder,281,331
+Los Angeles,2026-12-26,property,76871,85908
+Los Angeles,2026-12-26,rape,1294,1346
+Los Angeles,2026-12-26,robbery,6758,7201
+Los Angeles,2026-12-26,total,99605,109879
+Los Angeles,2026-12-26,violent,22734,23971
 Los Angeles County,2018-05-31,aggravated assault,3611,3790
 Los Angeles County,2018-05-31,burglary,4910,5531
 Los Angeles County,2018-05-31,car theft,4687,5441
@@ -16599,3 +16621,12 @@ Washington,2026-12-29,rape,101,107
 Washington,2026-12-29,robbery,1311,1321
 Washington,2026-12-29,total,22877,24827
 Washington,2026-12-29,violent,2779,2479
+Washington,2026-12-31,aggravated assault,1276,933
+Washington,2026-12-31,burglary,851,722
+Washington,2026-12-31,car theft,2403,3928
+Washington,2026-12-31,murder,92,127
+Washington,2026-12-31,property,20197,22454
+Washington,2026-12-31,rape,101,107
+Washington,2026-12-31,robbery,1316,1323
+Washington,2026-12-31,total,22982,24944
+Washington,2026-12-31,violent,2785,2490

@@ -271,6 +271,7 @@ Baltimore,2026-11-21,https://www.arcgis.com/sharing/rest/content/items/49d4abf4d
 Baltimore,2026-11-28,https://www.arcgis.com/sharing/rest/content/items/49d75e129aaf41df9ad7e998ca311acd/data,2026-12-26
 Baltimore,2026-12-05,https://www.arcgis.com/sharing/rest/content/items/b1f8237ede6944b18c6378276c66f791/data,2026-12-26
 Baltimore,2026-12-12,https://www.arcgis.com/sharing/rest/content/items/d8137160a0114b34b96fabd82addb3b3/data,2026-12-26
+Baltimore,2026-12-19,https://www.arcgis.com/sharing/rest/content/items/1281fc8fbb5841699448ca38efd90f80/data,2027-01-01
 Baltimore,2026-12-26,https://www.arcgis.com/sharing/rest/content/items/d4163f6ca9294ed898048ff275ef9d24/data,2026-12-30
 Birmingham,2025-01-06,https://data.birminghamal.gov/dataset/0beebbd3-4326-4bf3-aa5a-528318055cc2/resource/38a2c9a5-7cd1-4f39-b2d4-7b457d91fb78/download/2025.1.6.ytd-part-i-offenses.pdf,2026-12-26
 Birmingham,2025-01-13,https://data.birminghamal.gov/dataset/0beebbd3-4326-4bf3-aa5a-528318055cc2/resource/88041a77-9390-4916-a717-bd936af03df5/download/2025.1.13.ytd-part-i-offenses.pdf,2026-12-26
@@ -648,6 +649,7 @@ Dallas,2026-12-26,https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT
 Dallas,2026-12-27,https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf,2026-12-28
 Dallas,2026-12-28,https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf,2026-12-30
 Dallas,2026-12-30,https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf,2027-01-01
+Dallas,2026-12-31,https://dallaspolice.net/resources/CrimeReports/NIBRS%20REPORT%20Compstat%20Daily%20V1.pdf,2027-01-01
 Detroit,2023-01-08,https://detroitmi.gov/sites/detroitmi.localhost/files/events/2023-01/230109%20DPD%20Weekly%20Stats.pdf,2026-12-26
 Detroit,2023-01-15,https://detroitmi.gov/sites/detroitmi.localhost/files/events/2023-01/230116%20DPD%20Weekly%20Stats.pdf,2026-12-26
 Detroit,2023-01-29,https://detroitmi.gov/sites/detroitmi.localhost/files/events/2023-02/230130%20DPD%20Weekly%20Stats.pdf,2026-12-26
@@ -934,6 +936,7 @@ Los Angeles,2026-11-21,https://web.archive.org/web/20261129221143/https://lapdon
 Los Angeles,2026-11-28,https://web.archive.org/web/20261207062931/https://lapdonlinestrgeacc.blob.core.usgovcloudapi.net/lapdonlinemedia/cityprof.pdf,2026-12-26
 Los Angeles,2026-12-05,https://web.archive.org/web/20261220153635/https://lapdonlinestrgeacc.blob.core.usgovcloudapi.net/lapdonlinemedia/cityprof.pdf,2026-12-26
 Los Angeles,2026-12-19,https://lapdonlinestrgeacc.blob.core.usgovcloudapi.net/lapdonlinemedia/cityprof.pdf,2026-12-26
+Los Angeles,2026-12-26,https://lapdonlinestrgeacc.blob.core.usgovcloudapi.net/lapdonlinemedia/cityprof.pdf,2027-01-01
 Los Angeles County,2018-05-31,https://web.archive.org/web/20180714115142/http://shq.lasdnews.net/CrimeStats/CAASS/Department-CurrentMonth-YTD.PDF,2026-12-26
 Los Angeles County,2018-10-31,https://web.archive.org/web/20181222130758/http://shq.lasdnews.net/CrimeStats/CAASS/Department-CurrentMonth-YTD.PDF,2026-12-26
 Los Angeles County,2019-11-30,https://web.archive.org/web/20200110065354/http://shq.lasdnews.net/CrimeStats/CAASS/Department-CurrentMonth-YTD.PDF,2026-12-26
@@ -2280,3 +2283,4 @@ Washington,2026-12-18,https://web.archive.org/web/20261221115719/https://mpdc.dc
 Washington,2026-12-23,https://mpdc.dc.gov/dailycrime,2026-12-26
 Washington,2026-12-28,https://mpdc.dc.gov/dailycrime,2026-12-28
 Washington,2026-12-29,https://mpdc.dc.gov/dailycrime,2026-12-30
+Washington,2026-12-31,https://mpdc.dc.gov/dailycrime,2027-01-01
